@@ -29,3 +29,5 @@ Thumbs.db
 # Backup folders
 backup/
 .backup/
+scratch/
+
