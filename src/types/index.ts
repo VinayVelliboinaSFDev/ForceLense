@@ -36,6 +36,10 @@ export interface TargetUser {
   profileName: string;
   userRoleId?: string;
   userRoleName?: string;
+  userType?: string;
+  userPermissionsMarketingUser?: boolean;
+  userPermissionsSupportUser?: boolean;
+  userPermissionsKnowledgeUser?: boolean;
 }
 
 export type EvidenceCategory = "record" | "object" | "field" | "sharing" | "restriction" | "ui";
@@ -90,7 +94,19 @@ export interface FieldPermissionResult {
 }
 
 export interface SharingFinding {
-  type: "ownership" | "share_row" | "group" | "role" | "hierarchy" | "owd" | "special";
+  type:
+    | "ownership"
+    | "share_row"
+    | "group"
+    | "role"
+    | "hierarchy"
+    | "owd"
+    | "special"
+    | "view_all"
+    | "modify_all"
+    | "implicit_child"
+    | "implicit_parent"
+    | "controlled_by_parent";
   label: string;
   accessLevel: string;
   rowCause?: string;
@@ -98,6 +114,37 @@ export interface SharingFinding {
   source: string;
   status: EvidenceStatus;
   details?: Record<string, unknown>;
+  stage?: number;
+}
+
+export type ProvenanceSourceType =
+  | 'VIEW_ALL'
+  | 'MODIFY_ALL'
+  | 'OWD'
+  | 'OWNER'
+  | 'SHARE_ROW'
+  | 'SHARE_RULE'
+  | 'SHARE_MANUAL'
+  | 'SHARE_TEAM'
+  | 'SHARE_APEX'
+  | 'ROLE_HIERARCHY'
+  | 'IMPLICIT_CHILD'
+  | 'IMPLICIT_PARENT'
+  | 'CONTROLLED_BY_PARENT';
+
+export interface ProvenanceGrant {
+  sourceType: ProvenanceSourceType;
+  accessLevel: string;
+  label: string;
+  entityId?: string;
+  chain: string[];
+  stage: number;
+}
+
+export interface ProvenanceBlocker {
+  capability: 'Read' | 'Edit' | 'Delete' | 'Transfer';
+  reason: string;
+  detail: string;
 }
 
 export interface AnalysisCoverage {
@@ -126,6 +173,9 @@ export interface AnalysisResult {
   coverage: AnalysisCoverage;
   overallStatus: "complete" | "partial" | "failed";
   limitations: string[];
+  owd?: string;
+  provenanceGrants?: ProvenanceGrant[];
+  provenanceBlockers?: ProvenanceBlocker[];
 }
 
 export interface AnalysisRequest {

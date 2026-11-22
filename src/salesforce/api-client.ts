@@ -1,6 +1,6 @@
 import { getTokens, getClientConfig } from '../auth/token-store';
 import { refreshAccessToken } from '../auth/oauth';
-import { QueryResult, SObjectDescribe, UserRecord } from './types';
+import { QueryResult, SObjectDescribe, UserRecord, CompositeSubRequest, CompositeSubResponse, CompositeResponse } from './types';
 import { TargetUser } from '../types';
 
 export class SalesforceApiClient {
@@ -123,6 +123,23 @@ export class SalesforceApiClient {
     );
   }
 
+  public async composite<T = unknown>(
+    requests: CompositeSubRequest[]
+  ): Promise<CompositeSubResponse<T>[]> {
+    if (!requests || requests.length === 0) return [];
+    const { apiVersion } = await this.getAuthContext();
+    const endpoint = `/services/data/${apiVersion}/composite`;
+    const payload = {
+      allOrNone: false,
+      compositeRequest: requests,
+    };
+    const response = await this.request<CompositeResponse<T>>(endpoint, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    return response.compositeResponse || [];
+  }
+
   private profileCache = new Map<string, string>();
 
   public async getProfileName(profileId: string): Promise<string> {
@@ -153,14 +170,16 @@ export class SalesforceApiClient {
 
     if (isId) {
       soql = `
-        SELECT Id, Name, Username, Email, IsActive, ProfileId, Profile.Name, UserRoleId, UserRole.Name
+        SELECT Id, Name, Username, Email, IsActive, ProfileId, Profile.Name, UserRoleId, UserRole.Name,
+               UserType, UserPermissionsMarketingUser, UserPermissionsSupportUser
         FROM User
         WHERE Id = '${cleanTerm}'
         LIMIT 10
       `;
     } else {
       soql = `
-        SELECT Id, Name, Username, Email, IsActive, ProfileId, Profile.Name, UserRoleId, UserRole.Name
+        SELECT Id, Name, Username, Email, IsActive, ProfileId, Profile.Name, UserRoleId, UserRole.Name,
+               UserType, UserPermissionsMarketingUser, UserPermissionsSupportUser
         FROM User
         WHERE IsActive = true
           AND (Name LIKE '%${cleanTerm}%' OR Username LIKE '%${cleanTerm}%' OR Email LIKE '%${cleanTerm}%')
@@ -180,12 +199,16 @@ export class SalesforceApiClient {
       profileName: u.Profile?.Name || 'Unknown Profile',
       userRoleId: u.UserRoleId,
       userRoleName: u.UserRole?.Name,
+      userType: u.UserType,
+      userPermissionsMarketingUser: u.UserPermissionsMarketingUser,
+      userPermissionsSupportUser: u.UserPermissionsSupportUser,
     }));
   }
 
   public async getUserById(userId: string): Promise<TargetUser | null> {
     const soql = `
-      SELECT Id, Name, Username, Email, IsActive, ProfileId, Profile.Name, UserRoleId, UserRole.Name
+      SELECT Id, Name, Username, Email, IsActive, ProfileId, Profile.Name, UserRoleId, UserRole.Name,
+             UserType, UserPermissionsMarketingUser, UserPermissionsSupportUser
       FROM User
       WHERE Id = '${userId}'
       LIMIT 1
@@ -203,6 +226,9 @@ export class SalesforceApiClient {
       profileName: u.Profile?.Name || 'Unknown Profile',
       userRoleId: u.UserRoleId,
       userRoleName: u.UserRole?.Name,
+      userType: u.UserType,
+      userPermissionsMarketingUser: u.UserPermissionsMarketingUser,
+      userPermissionsSupportUser: u.UserPermissionsSupportUser,
     };
   }
 }

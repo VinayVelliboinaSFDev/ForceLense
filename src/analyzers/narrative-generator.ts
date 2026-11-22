@@ -77,6 +77,7 @@ export function generateNarrativeSummary(result: AnalysisResult): ExactAccessPro
 
   // 2. Sharing & Group Membership Fact
   let sharingRowFact = '';
+  const bypassFinding = sharingFindings.find((f) => f.type === 'modify_all' || f.type === 'view_all');
   const isDirectOwner = sharingFindings.some(
     (f) => f.type === 'ownership' && (f.label === 'Direct Record Owner' || f.label.includes(targetUserName))
   );
@@ -87,9 +88,14 @@ export function generateNarrativeSummary(result: AnalysisResult): ExactAccessPro
   const roleShare = sharingFindings.find((f) => f.type === 'role');
   const groupShare = sharingFindings.find((f) => f.type === 'group');
   const hierarchyShare = sharingFindings.find((f) => f.type === 'hierarchy');
+  const implicitChildFinding = sharingFindings.find((f) => f.type === 'implicit_child');
+  const implicitParentFinding = sharingFindings.find((f) => f.type === 'implicit_parent');
+  const controlledParentFinding = sharingFindings.find((f) => f.type === 'controlled_by_parent');
   const owdFinding = sharingFindings.find((f) => f.type === 'owd');
 
-  if (isDirectOwner) {
+  if (bypassFinding) {
+    sharingRowFact = `System / Object Override: ${bypassFinding.label} grants ${bypassFinding.accessLevel} access across all records of ${objectApiName}.`;
+  } else if (isDirectOwner) {
     sharingRowFact = `Ownership: ${targetUserName} is the verified OwnerId on this record (grants All access).`;
   } else if (queueOwnerFinding) {
     const path = queueOwnerFinding.path && queueOwnerFinding.path.length > 0 ? ` [Chain: ${queueOwnerFinding.path.join(' → ')}]` : '';
@@ -105,6 +111,12 @@ export function generateNarrativeSummary(result: AnalysisResult): ExactAccessPro
   } else if (hierarchyShare) {
     const path = hierarchyShare.path && hierarchyShare.path.length > 0 ? ` [Role Path: ${hierarchyShare.path.join(' → ')}]` : '';
     sharingRowFact = `Role Hierarchy: Inherited access because user's role is above record owner's role in UserRole hierarchy${path}.`;
+  } else if (implicitChildFinding) {
+    sharingRowFact = `Implicit Child Sharing: User has active access to the parent Account, which automatically cascades as Read access on this child ${objectApiName}.`;
+  } else if (implicitParentFinding) {
+    sharingRowFact = `Implicit Parent Sharing: User has access to a child record associated with this Account, which automatically cascades as Read access on the parent Account.`;
+  } else if (controlledParentFinding) {
+    sharingRowFact = `Master-Detail Inheritance: Sharing is ControlledByParent on ${objectApiName} and inherited directly from the parent record.`;
   } else if (owdFinding) {
     sharingRowFact = `OWD Baseline: EntityDefinition confirms InternalSharingModel is ${owdFinding.label}.`;
   } else {
@@ -138,7 +150,9 @@ export function generateNarrativeSummary(result: AnalysisResult): ExactAccessPro
 
   // 5. Exact Blocker Fact
   let blockerFact: string | undefined = undefined;
-  if (canRead && !canEdit && objectPermissions.edit) {
+  if (result.provenanceBlockers && result.provenanceBlockers.length > 0) {
+    blockerFact = result.provenanceBlockers.map((b) => b.detail).join(' ');
+  } else if (canRead && !canEdit && objectPermissions.edit) {
     blockerFact = `Record Edit blocked: User has object-level Edit on ${objectApiName}, but lacks an Edit grant on this specific record (no Read/Write share row, not record owner).`;
   } else if (!canRead && objectPermissions.read) {
     blockerFact = `Record Read blocked: User has object-level Read on ${objectApiName}, but the record has not been shared with them under the current sharing model.`;

@@ -22,12 +22,10 @@ export async function runFullAnalysis(options: RunAnalysisOptions): Promise<Anal
   const allEvidence: EvidenceItem[] = [];
   const limitations: string[] = [];
 
-  // Run Analyzers in parallel where independent, maintaining needed dependencies
-  // 1. Record Access & Sharing run concurrently with Object Permissions
-  const [recAccessRes, objPermRes, sharingRes] = await Promise.allSettled([
+  // 1. Run Record Access & Object Permissions in parallel
+  const [recAccessRes, objPermRes] = await Promise.allSettled([
     analyzeRecordAccess(targetUser.id, recordId, objectApiName),
     analyzeObjectPermissions(targetUser, objectApiName),
-    analyzeSharingEvidence(targetUser, recordId, objectApiName),
   ]);
 
   // Process Record Access
@@ -66,18 +64,33 @@ export async function runFullAnalysis(options: RunAnalysisOptions): Promise<Anal
     limitations.push(`Object permissions analyzer encountered an error: ${objPermRes.reason?.message || 'Unknown'}`);
   }
 
-  // Process Sharing Evidence
+  // 2. Run Deterministic 7-Stage Sharing Evidence & Provenance Analyzer
+  // Aware of Object Permissions and Record Access flags for exact Stage 1-7 provenance & blocker calculation!
   let sharingFindings: SharingFinding[] = [];
   let recordName: string | undefined = undefined;
+  let owd: string | undefined = undefined;
+  let provenanceGrants: AnalysisResult['provenanceGrants'] = [];
+  let provenanceBlockers: AnalysisResult['provenanceBlockers'] = [];
 
-  if (sharingRes.status === 'fulfilled') {
-    sharingFindings = sharingRes.value.findings;
-    recordName = sharingRes.value.recordName;
-    allEvidence.push(...sharingRes.value.evidence);
-    completedSections.push('Sharing Evidence (Owner, Share Rows & Groups)');
-  } else {
+  try {
+    const sharingRes = await analyzeSharingEvidence(
+      targetUser,
+      recordId,
+      objectApiName,
+      objectPermissions,
+      recordAccessFlags
+    );
+    sharingFindings = sharingRes.findings;
+    recordName = sharingRes.recordName;
+    owd = sharingRes.owd;
+    provenanceGrants = sharingRes.provenanceGrants;
+    provenanceBlockers = sharingRes.provenanceBlockers;
+    allEvidence.push(...sharingRes.evidence);
+    completedSections.push('Sharing Evidence & 7-Stage Provenance');
+  } catch (sharingErr: unknown) {
     unavailableSections.push('Sharing Evidence');
-    limitations.push(`Sharing evidence analyzer encountered an error: ${sharingRes.reason?.message || 'Unknown'}`);
+    const msg = sharingErr instanceof Error ? sharingErr.message : String(sharingErr);
+    limitations.push(`Sharing evidence analyzer encountered an error: ${msg}`);
   }
 
   // Process Field Permissions (FLS) using retrieved permissionSetIds
@@ -131,5 +144,8 @@ export async function runFullAnalysis(options: RunAnalysisOptions): Promise<Anal
     },
     overallStatus,
     limitations,
+    owd,
+    provenanceGrants,
+    provenanceBlockers,
   };
 }

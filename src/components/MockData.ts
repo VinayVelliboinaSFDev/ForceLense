@@ -29,6 +29,10 @@ export const MOCK_TARGET_USERS: TargetUser[] = [
     profileName: 'Standard Support Agent',
     userRoleId: '00E7Q000000RoleT1',
     userRoleName: 'Tier 1 Support Specialist',
+    userType: 'Standard',
+    userPermissionsMarketingUser: false,
+    userPermissionsSupportUser: true,
+    userPermissionsKnowledgeUser: false,
   },
   {
     id: '0057Q000000SarahAdmin',
@@ -40,6 +44,10 @@ export const MOCK_TARGET_USERS: TargetUser[] = [
     profileName: 'System Administrator',
     userRoleId: '00E7Q000000RoleVP',
     userRoleName: 'VP of Customer Success',
+    userType: 'Standard',
+    userPermissionsMarketingUser: true,
+    userPermissionsSupportUser: true,
+    userPermissionsKnowledgeUser: true,
   },
   {
     id: '0057Q000000Contractor',
@@ -51,6 +59,10 @@ export const MOCK_TARGET_USERS: TargetUser[] = [
     profileName: 'External Support Vendor',
     userRoleId: undefined,
     userRoleName: undefined,
+    userType: 'PowerPartner',
+    userPermissionsMarketingUser: false,
+    userPermissionsSupportUser: false,
+    userPermissionsKnowledgeUser: false,
   },
 ];
 
@@ -99,6 +111,7 @@ export const MOCK_ANALYSIS_RESULT: AnalysisResult = {
       rowCause: 'Owner',
       source: 'Case.OwnerId',
       status: 'confirmed',
+      stage: 3,
     },
     {
       type: 'group',
@@ -108,6 +121,60 @@ export const MOCK_ANALYSIS_RESULT: AnalysisResult = {
       path: ['Global Support Tier 1', 'Role: Tier 1 Support Specialist', '0057Q000000AlexDev'],
       source: 'CaseShare -> GroupMember',
       status: 'supported',
+      stage: 4,
+    },
+    {
+      type: 'implicit_child',
+      label: 'Implicit Child Sharing (via Parent Account: 0017Q000000Acct01)',
+      accessLevel: 'Read',
+      path: [
+        'User: Alex Rivera (0057Q000000AlexDev)',
+        'Parent Account Access: Read/Edit (0017Q000000Acct01)',
+        'Implicit Child Cascade: Read Only on Case (5007Q00000abc12345)',
+      ],
+      source: 'Implicit Child Sharing via Parent Account',
+      status: 'confirmed',
+      stage: 5,
+    },
+  ],
+  owd: 'Private',
+  provenanceGrants: [
+    {
+      sourceType: 'SHARE_RULE',
+      accessLevel: 'Read',
+      label: 'Criteria-Based Sharing Rule via Public Group (Global Support Tier 1)',
+      entityId: '00G7Q000000T1Group',
+      chain: [
+        'User: Alex Rivera (0057Q000000AlexDev)',
+        'Role: Tier 1 Support Specialist (00E7Q000000RoleT1)',
+        'Public Group: Global Support Tier 1 (00G7Q000000T1Group)',
+        'CaseShare: Read via Rule',
+      ],
+      stage: 4,
+    },
+    {
+      sourceType: 'IMPLICIT_CHILD',
+      accessLevel: 'Read',
+      label: 'Implicit Child Sharing (via Parent Account)',
+      entityId: '0017Q000000Acct01',
+      chain: [
+        'User: Alex Rivera (0057Q000000AlexDev)',
+        'Parent Account Access: Read/Edit (0017Q000000Acct01)',
+        'Implicit Child Cascade: Read Only on Case (5007Q00000abc12345)',
+      ],
+      stage: 5,
+    },
+  ],
+  provenanceBlockers: [
+    {
+      capability: 'Edit',
+      reason: 'SHARING_CEILING',
+      detail: 'Object CRUD grants Edit (true), but highest record-level grant is Read (Implicit Child Sharing & Group Share only grant Read).',
+    },
+    {
+      capability: 'Delete',
+      reason: 'OBJECT_CRUD_AND_OWNERSHIP',
+      detail: 'Profile lacks Object Delete (false) AND user is not Record Owner.',
     },
   ],
   evidence: [

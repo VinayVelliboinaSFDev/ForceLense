@@ -59,6 +59,28 @@ export interface UserRecord {
   UserRole?: {
     Name: string;
   };
+  UserType?: string;
+  UserPermissionsMarketingUser?: boolean;
+  UserPermissionsSupportUser?: boolean;
+  UserPermissionsKnowledgeUser?: boolean;
+}
+
+export interface CompositeSubRequest {
+  method: 'GET' | 'POST' | 'PATCH' | 'DELETE';
+  url: string;
+  referenceId: string;
+  body?: unknown;
+}
+
+export interface CompositeSubResponse<T = unknown> {
+  body: T;
+  httpHeaders: Record<string, string>;
+  httpStatusCode: number;
+  referenceId: string;
+}
+
+export interface CompositeResponse<T = unknown> {
+  compositeResponse: CompositeSubResponse<T>[];
 }
 
 export interface PermissionSetAssignmentRecord {

@@ -489,6 +489,9 @@ export const SidePanelApp: React.FC = () => {
               <SharingEvidenceList
                 findings={analysisResult.sharingFindings}
                 objectApiName={analysisResult.objectApiName}
+                provenanceGrants={analysisResult.provenanceGrants}
+                provenanceBlockers={analysisResult.provenanceBlockers}
+                owd={analysisResult.owd}
               />
             )}
 
