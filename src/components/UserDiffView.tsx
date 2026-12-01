@@ -735,8 +735,6 @@ export const UserDiffView: React.FC<UserDiffViewProps> = ({
           )}
         </div>
       ) : null}
-        </div>
-      ) : null}
     </div>
   );
 };

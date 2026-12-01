@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { AlertTriangle, GitBranch, SlidersHorizontal } from 'lucide-react';
-import { OrgConnection, SalesforceRecordContext } from '../../../types';
-import { sfApi } from '../../../salesforce/api-client';
-import { detectObjectFromUrl } from '../../../content/record-detector';
+import { OrgConnection, SalesforceRecordContext } from '../../types';
+import { sfApi } from '../../salesforce/api-client';
+import { detectObjectFromUrl } from '../../content/record-detector';
 import {
   ConstraintProfile,
   ExecutionResult,
@@ -14,22 +14,22 @@ import {
   StudioSession,
   StudioStage,
   StudioTabId,
-} from '../types/studio.types';
+} from './types/studio.types';
 import {
   getStudioSessions,
   markSessionRolledBack,
-} from '../store/studio-storage';
-import { inspectObjectConstraints } from '../services/metadata-inspector';
-import { buildDependencyGraph } from '../services/dependency-graph-builder';
+} from './store/studio-storage';
+import { inspectObjectConstraints } from './services/metadata-inspector';
+import { buildDependencyGraph } from './services/dependency-graph-builder';
 import {
   seedBlueprintFromRecordId,
   synthesizeBlueprintWithAi,
   synthesizeDeterministicBlueprint,
-} from '../services/constraint-synthesizer';
+} from './services/constraint-synthesizer';
 import {
   executeBlueprintWithHealing,
   rollbackStudioSession,
-} from '../services/composite-executor';
+} from './services/composite-executor';
 import {
   getMockBlueprint,
   getMockConstraintProfile,
