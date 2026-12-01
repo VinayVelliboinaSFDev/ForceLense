@@ -32,8 +32,10 @@ export function buildCompositeGraphPayload(
   const compositeRequest: CompositeGraphSubRequest[] = [];
 
   // 1. Add AUTO_CREATE parent & junction nodes once per graph
+  const usedRefIds = new Set<string>();
   for (const node of blueprint.parentNodes) {
     if (node.mode !== 'AUTO_CREATE') continue;
+    usedRefIds.add(node.referenceId);
     compositeRequest.push({
       url: `/services/data/${apiVersion}/sobjects/${node.objectApiName}`,
       method: 'POST',
@@ -42,8 +44,16 @@ export function buildCompositeGraphPayload(
     });
   }
 
-  // 2. Add target object records (1..5)
+  // 2. Add target object records (1..5), ensuring referenceIds never collide with parent nodes
+  let targetIndexOffset = 0;
   for (let i = 0; i < safeCount; i++) {
+    let refId = buildCompositeRefId(blueprint.targetObject, i + targetIndexOffset);
+    while (usedRefIds.has(refId)) {
+      targetIndexOffset += 1;
+      refId = buildCompositeRefId(blueprint.targetObject, i + targetIndexOffset);
+    }
+    usedRefIds.add(refId);
+
     const body: Record<string, unknown> = { ...blueprint.fieldValues };
     if (safeCount > 1 && typeof body.Name === 'string') {
       body.Name = `${body.Name}_${i + 1}`;
@@ -55,7 +65,7 @@ export function buildCompositeGraphPayload(
     compositeRequest.push({
       url: `/services/data/${apiVersion}/sobjects/${blueprint.targetObject}`,
       method: 'POST',
-      referenceId: buildCompositeRefId(blueprint.targetObject, i),
+      referenceId: refId,
       body,
     });
   }
@@ -76,7 +86,9 @@ function extractCompositeError(
     httpStatusCode: number;
     referenceId: string;
   }>
-): { errorCode: string; errorMessage: string; failingFields: string[] } {
+): { errorCode: string; errorMessage: string; failingFields: string[]; referenceId?: string } {
+  let fallbackError: { errorCode: string; errorMessage: string; failingFields: string[]; referenceId?: string } | null = null;
+
   for (const node of nodes) {
     if (node.httpStatusCode >= 400 && Array.isArray(node.body) && node.body.length > 0) {
       const firstErr = node.body[0] as {
@@ -84,18 +96,30 @@ function extractCompositeError(
         message?: string;
         fields?: string[];
       };
-      return {
+      const extracted = {
         errorCode: firstErr.errorCode || 'DML_ERROR',
         errorMessage: firstErr.message || `HTTP ${node.httpStatusCode} on ${node.referenceId}`,
         failingFields: Array.isArray(firstErr.fields) ? firstErr.fields : [],
+        referenceId: node.referenceId,
       };
+
+      // Skip rolled-back PROCESSING_HALTED nodes so we report & heal the actual root cause
+      if (extracted.errorCode !== 'PROCESSING_HALTED') {
+        return extracted;
+      }
+      if (!fallbackError) {
+        fallbackError = extracted;
+      }
     }
   }
-  return {
-    errorCode: 'COMPOSITE_GRAPH_ERROR',
-    errorMessage: 'Composite Graph execution returned an unsuccessful status.',
-    failingFields: [],
-  };
+
+  return (
+    fallbackError || {
+      errorCode: 'COMPOSITE_GRAPH_ERROR',
+      errorMessage: 'Composite Graph execution returned an unsuccessful status.',
+      failingFields: [],
+    }
+  );
 }
 
 export interface ExecuteBlueprintOptions {

@@ -91,6 +91,14 @@ export async function getCachedConstraintProfile(
     return null;
   }
 
+  // Invalidate profiles cached before relationshipOrder: null normalization fix
+  const hasStaleNullRelationshipOrder = Object.values(entry.profile.fields || {}).some(
+    (f) => f.relationshipOrder === null
+  );
+  if (hasStaleNullRelationshipOrder) {
+    return null;
+  }
+
   return entry.profile;
 }
 

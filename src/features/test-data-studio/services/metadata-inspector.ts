@@ -338,7 +338,7 @@ function buildDescribeConstraintMap(
       dependentPicklist: f.dependentPicklist,
       controllerName: f.controllerName,
       referenceTo: f.referenceTo,
-      relationshipOrder: f.relationshipOrder,
+      relationshipOrder: typeof f.relationshipOrder === 'number' ? f.relationshipOrder : undefined,
       filteredLookupInfo: f.filteredLookupInfo,
       isPolymorphic: (f.referenceTo?.length || 0) > 1,
       validForMap: Object.keys(validForMap).length > 0 ? validForMap : undefined,
@@ -583,7 +583,7 @@ export async function inspectObjectConstraints(options: InspectOptions): Promise
 
   const rollUpCascades: RollUpCascadeRule[] = [];
   const masterDetailParents = Object.values(fields).filter(
-    (f) => f.createable && f.relationshipOrder !== undefined && (f.referenceTo?.length || 0) > 0
+    (f) => f.createable && typeof f.relationshipOrder === 'number' && (f.referenceTo?.length || 0) > 0
   );
 
   for (const mdField of masterDetailParents) {

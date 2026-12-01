@@ -51,7 +51,7 @@ export interface FieldDescribe {
   picklistValues?: PicklistValueDescribe[];
   filteredLookupInfo?: FilteredLookupInfo | null;
   referenceTo?: string[];
-  relationshipOrder?: number;
+  relationshipOrder?: number | null;
   cascadeDelete?: boolean;
 }
 

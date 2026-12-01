@@ -48,7 +48,7 @@ export interface StudioFieldConstraint {
   dependentPicklist?: boolean;
   controllerName?: string | null;
   referenceTo?: string[];
-  relationshipOrder?: number;
+  relationshipOrder?: number | null;
   filteredLookupInfo?: FilteredLookupInfo | null;
   isPolymorphic?: boolean;
   validForMap?: Record<string, string[]>;

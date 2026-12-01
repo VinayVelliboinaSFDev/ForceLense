@@ -185,6 +185,73 @@ describe('Test Data Studio Engine', () => {
     // Build Composite Graph payload clamped 1..5
     const graph = buildCompositeGraphPayload(bp, 3, 'v60.0');
     expect(graph.graphs[0].compositeRequest).toHaveLength(4); // 1 parent + 3 Opportunities
+
+    // Ensure self-referential parent + target nodes never share duplicate referenceIds
+    const selfRefBp = {
+      ...bp,
+      targetObject: 'Account',
+      parentNodes: [
+        {
+          referenceId: 'tds_ref_Account_0',
+          fieldApiName: 'ParentId',
+          objectApiName: 'Account',
+          relationshipLabel: 'Parent Account',
+          required: true,
+          mode: 'AUTO_CREATE' as const,
+          fieldValues: { Name: 'Parent_Acc' },
+        },
+      ],
+    };
+    const selfRefGraph = buildCompositeGraphPayload(selfRefBp, 2, 'v60.0');
+    const refIds = selfRefGraph.graphs[0].compositeRequest.map((r) => r.referenceId);
+    expect(new Set(refIds).size).toBe(refIds.length);
+  });
+
+  it('ignores optional lookups where relationshipOrder is null', () => {
+    const profile = getMockConstraintProfile('Opportunity');
+    profile.objectApiName = 'Account';
+    profile.validationRules = [];
+    profile.flows = [];
+    profile.apexGuards = [];
+    profile.fields = {
+      Name: {
+        apiName: 'Name',
+        label: 'Account Name',
+        type: 'string',
+        required: true,
+        createable: true,
+        updateable: true,
+        nillable: false,
+        defaultedOnCreate: false,
+      },
+      ParentId: {
+        apiName: 'ParentId',
+        label: 'Parent Account',
+        type: 'reference',
+        required: false,
+        createable: true,
+        updateable: true,
+        nillable: true,
+        defaultedOnCreate: false,
+        referenceTo: ['Account'],
+        relationshipOrder: null,
+      },
+      OperatingHoursId: {
+        apiName: 'OperatingHoursId',
+        label: 'Operating Hours',
+        type: 'reference',
+        required: false,
+        createable: true,
+        updateable: true,
+        nillable: true,
+        defaultedOnCreate: false,
+        referenceTo: ['OperatingHours'],
+        relationshipOrder: null,
+      },
+    };
+
+    const nodes = buildDependencyGraph(profile, 'AUTO_CREATE');
+    expect(nodes).toHaveLength(0);
   });
 
   it('manages ConstraintProfile cache TTL/modstamp and Session Ledger persistence', async () => {

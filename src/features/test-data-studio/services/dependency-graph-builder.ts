@@ -82,14 +82,20 @@ export function buildDependencyGraph(
     if (field.apiName === 'OwnerId' && !ruleReferencedFields.has('OwnerId')) continue;
     if (field.apiName === 'RecordTypeId') continue;
 
+    const isMasterDetail = typeof field.relationshipOrder === 'number';
     const isRuleReferenced = ruleReferencedFields.has(field.apiName);
-    const isLookupRequired = field.required || field.relationshipOrder !== undefined || isRuleReferenced;
+    const isLookupRequired = field.required || isMasterDetail || isRuleReferenced;
     if (!isLookupRequired) continue;
 
     // Choose primary target SObject (prefer Account/Contact over User for polymorphic fields)
     const targetObj =
       field.referenceTo.find((t) => t !== 'User' && t !== 'Group') || field.referenceTo[0];
     if (!targetObj || targetObj === 'User') continue;
+
+    // Avoid self-referential lookups unless strictly required on schema
+    if (targetObj === profile.objectApiName && !field.required && !isMasterDetail) {
+      continue;
+    }
 
     const dedupeKey = `${field.apiName}:${targetObj}`;
     if (addedObjectsAndFields.has(dedupeKey)) continue;
@@ -103,7 +109,7 @@ export function buildDependencyGraph(
       fieldApiName: field.apiName,
       objectApiName: targetObj,
       relationshipLabel: field.label,
-      required: field.required || field.relationshipOrder !== undefined,
+      required: field.required || isMasterDetail,
       mode: defaultMode,
       fieldValues: buildDefaultParentPayload(targetObj),
       filterSummary,
