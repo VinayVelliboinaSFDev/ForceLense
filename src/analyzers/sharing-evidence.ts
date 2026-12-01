@@ -17,6 +17,7 @@ export interface SharingEvidenceAnalyzerResult {
   warnings: string[];
   ownerId?: string;
   recordName?: string;
+  recordTypeName?: string;
   owd?: string;
   provenanceGrants: ProvenanceGrant[];
   provenanceBlockers: ProvenanceBlocker[];
@@ -444,24 +445,93 @@ export async function analyzeSharingEvidence(
   // =========================================================================
   let ownerId: string | undefined;
   let recordName: string | undefined;
+  let recordTypeName: string | undefined;
   let recordAccountId: string | undefined;
 
   try {
-    const ownerFields = ['Id', 'OwnerId'];
+    const candidateFields = ['Id', 'OwnerId'];
     if (['Case', 'Opportunity', 'Contact'].includes(objectApiName)) {
-      ownerFields.push('AccountId');
+      candidateFields.push('AccountId');
     }
-    const ownerSoql = `
-      SELECT ${ownerFields.join(', ')}
-      FROM ${objectApiName}
-      WHERE Id = '${recordId}'
-      LIMIT 1
-    `;
-    const recs = await sfApi.query<Record<string, unknown>>(ownerSoql);
+    if (objectApiName === 'Case') {
+      candidateFields.push('CaseNumber', 'Subject');
+    } else if (objectApiName === 'Contract') {
+      candidateFields.push('ContractNumber');
+    } else if (objectApiName === 'Solution') {
+      candidateFields.push('SolutionName');
+    } else {
+      candidateFields.push('Name');
+    }
+    candidateFields.push('RecordTypeId', 'RecordType.Name');
+
+    let recs: Record<string, unknown>[] = [];
+    try {
+      const ownerSoql = `
+        SELECT ${candidateFields.join(', ')}
+        FROM ${objectApiName}
+        WHERE Id = '${recordId}'
+        LIMIT 1
+      `;
+      recs = await sfApi.query<Record<string, unknown>>(ownerSoql);
+    } catch {
+      // Safe fallback if RecordType or Name doesn't exist on this SObject
+      try {
+        const fallbackFields = ['Id', 'OwnerId'];
+        if (['Case', 'Opportunity', 'Contact'].includes(objectApiName)) {
+          fallbackFields.push('AccountId');
+        }
+        if (objectApiName === 'Case') {
+          fallbackFields.push('CaseNumber');
+        } else {
+          fallbackFields.push('Name');
+        }
+        const fallbackSoql = `
+          SELECT ${fallbackFields.join(', ')}
+          FROM ${objectApiName}
+          WHERE Id = '${recordId}'
+          LIMIT 1
+        `;
+        recs = await sfApi.query<Record<string, unknown>>(fallbackSoql);
+      } catch {
+        const minimalSoql = `
+          SELECT Id, OwnerId
+          FROM ${objectApiName}
+          WHERE Id = '${recordId}'
+          LIMIT 1
+        `;
+        recs = await sfApi.query<Record<string, unknown>>(minimalSoql);
+      }
+    }
 
     if (recs && recs.length > 0) {
       ownerId = String(recs[0].OwnerId || '');
-      recordName = recs[0].Name ? String(recs[0].Name) : undefined;
+      
+      if (recs[0].Name) {
+        recordName = String(recs[0].Name);
+      } else if (recs[0].CaseNumber) {
+        recordName = recs[0].Subject ? `${recs[0].CaseNumber}: ${recs[0].Subject}` : String(recs[0].CaseNumber);
+      } else if (recs[0].ContractNumber) {
+        recordName = String(recs[0].ContractNumber);
+      } else if (recs[0].SolutionName) {
+        recordName = String(recs[0].SolutionName);
+      }
+
+      const rt = recs[0].RecordType as { Name?: string } | undefined;
+      if (rt?.Name) {
+        recordTypeName = String(rt.Name);
+      } else if (recs[0].RecordTypeId) {
+        try {
+          const rtRecs = await sfApi.query<{ Name: string }>(
+            `SELECT Name FROM RecordType WHERE Id = '${recs[0].RecordTypeId}' LIMIT 1`
+          );
+          if (rtRecs && rtRecs.length > 0 && rtRecs[0].Name) {
+            recordTypeName = rtRecs[0].Name;
+          }
+        } catch {
+          // Ignore secondary query failure
+        }
+      }
+
       if (recs[0].AccountId) {
         recordAccountId = String(recs[0].AccountId);
       }
@@ -1127,6 +1197,7 @@ export async function analyzeSharingEvidence(
     warnings,
     ownerId,
     recordName,
+    recordTypeName,
     owd: internalSharingModel,
     provenanceGrants,
     provenanceBlockers,

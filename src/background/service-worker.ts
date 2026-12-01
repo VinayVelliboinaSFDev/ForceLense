@@ -86,6 +86,29 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
+  if (message?.type === 'SET_RECORD_CONTEXT') {
+    setActiveRecord(message.payload || null).then(() => {
+      sendResponse({ received: true });
+    });
+    return true;
+  }
+
+  if (message?.type === 'OPEN_FEATURE_TAB') {
+    const feature = message.feature === 'studio' ? 'studio' : 'explainer';
+    const saveContext = message.context ? setActiveRecord(message.context) : Promise.resolve();
+    saveContext.then(() => {
+      const targetUrl = chrome.runtime.getURL(`app.html?feature=${encodeURIComponent(feature)}`);
+      chrome.tabs.create({ url: targetUrl }, (tab) => {
+        if (chrome.runtime.lastError) {
+          sendResponse({ success: false, error: chrome.runtime.lastError.message });
+        } else {
+          sendResponse({ success: true, tabId: tab?.id });
+        }
+      });
+    });
+    return true;
+  }
+
   if (message?.type === 'AUTO_CONNECT_SESSION') {
     autoDetectSalesforceSession().then((result) => {
       sendResponse({ success: !!result, connection: result?.connection || null });

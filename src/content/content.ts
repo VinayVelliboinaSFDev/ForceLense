@@ -1,8 +1,11 @@
-import { detectRecordFromUrl, extractRecordNameFromDom } from './record-detector';
+import { detectRecordFromUrl, extractRecordNameFromDom, extractRecordTypeNameFromDom } from './record-detector';
+import { initFloatingLauncher } from './floating-launcher';
 import { SalesforceRecordContext } from '../types';
 
 let lastReportedUrl = '';
 let lastReportedRecordId = '';
+
+const launcher = initFloatingLauncher();
 
 function checkAndNotifyContext() {
   const currentUrl = window.location.href;
@@ -10,9 +13,11 @@ function checkAndNotifyContext() {
 
   if (detected) {
     const recordName = extractRecordNameFromDom();
+    const recordTypeName = extractRecordTypeNameFromDom();
     const context: SalesforceRecordContext = {
       ...detected,
       recordName,
+      recordTypeName,
     };
 
     if (currentUrl !== lastReportedUrl || detected.recordId !== lastReportedRecordId) {
@@ -73,10 +78,17 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     const detected = detectRecordFromUrl(window.location.href);
     if (detected) {
       detected.recordName = extractRecordNameFromDom();
+      detected.recordTypeName = extractRecordTypeNameFromDom();
       sendResponse({ success: true, context: detected });
     } else {
       sendResponse({ success: false, context: null });
     }
+    return true;
+  }
+
+  if (message?.type === 'TOGGLE_HUB_DRAWER') {
+    launcher?.toggleDrawer();
+    sendResponse({ success: !!launcher });
     return true;
   }
 });

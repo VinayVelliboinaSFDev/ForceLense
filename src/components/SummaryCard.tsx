@@ -40,9 +40,17 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({ result }) => {
       {/* Top Banner: Effective Access Summary */}
       <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
         <div>
-          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
-            Effective Record Access
-          </span>
+          <div className="flex items-center gap-1.5 mb-0.5">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
+              Effective Record Access
+            </span>
+            {result.recordTypeName && (
+              <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-purple-500 mr-1 shrink-0"></span>
+                Record Type: {result.recordTypeName}
+              </span>
+            )}
+          </div>
           <span className="text-xs font-medium text-slate-700">
             Target User: <strong className="text-slate-900">{result.targetUserName}</strong>
           </span>

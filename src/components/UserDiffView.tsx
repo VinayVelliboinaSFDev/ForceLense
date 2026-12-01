@@ -432,7 +432,176 @@ export const UserDiffView: React.FC<UserDiffViewProps> = ({
         </div>
       ) : resultB ? (
         <div className="space-y-3">
-          {/* AI Diff Summary Card (NEW) */}
+          {/* 1. Effective Record Access Verdict Comparison Matrix */}
+          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
+            <div className="p-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <span className="font-bold text-[11px] text-slate-800 flex items-center">
+                <Shield className="w-3.5 h-3.5 text-blue-600 mr-1.5" />
+                Record Access Verdict Comparison
+              </span>
+              <span className="text-[10px] text-slate-500 font-mono">UserRecordAccess</span>
+            </div>
+
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-100 text-slate-600 text-[10px] uppercase font-bold">
+                <tr>
+                  <th className="px-3 py-2">Capability</th>
+                  <th className="px-3 py-2 text-center text-blue-800 font-bold">{userA.name}</th>
+                  <th className="px-3 py-2 text-center text-purple-800 font-bold">{userB.name}</th>
+                  <th className="px-3 py-2 text-center">Diff Verdict</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {/* Read */}
+                <tr className={canReadA !== canReadB ? 'bg-amber-50/60' : ''}>
+                  <td className="px-3 py-2 font-medium">Record Read</td>
+                  <td className="px-3 py-2 text-center">{renderStatus(canReadA)}</td>
+                  <td className="px-3 py-2 text-center">{renderStatus(canReadB)}</td>
+                  <td className="px-3 py-2 text-center">{renderDiscrepancyBadge(canReadA, canReadB)}</td>
+                </tr>
+
+                {/* Edit */}
+                <tr className={canEditA !== canEditB ? 'bg-amber-50/60' : ''}>
+                  <td className="px-3 py-2 font-medium">Record Edit</td>
+                  <td className="px-3 py-2 text-center">{renderStatus(canEditA)}</td>
+                  <td className="px-3 py-2 text-center">{renderStatus(canEditB)}</td>
+                  <td className="px-3 py-2 text-center">{renderDiscrepancyBadge(canEditA, canEditB)}</td>
+                </tr>
+
+                {/* Delete */}
+                <tr className={canDeleteA !== canDeleteB ? 'bg-amber-50/60' : ''}>
+                  <td className="px-3 py-2 font-medium">Record Delete</td>
+                  <td className="px-3 py-2 text-center">{renderStatus(canDeleteA)}</td>
+                  <td className="px-3 py-2 text-center">{renderStatus(canDeleteB)}</td>
+                  <td className="px-3 py-2 text-center">{renderDiscrepancyBadge(canDeleteA, canDeleteB)}</td>
+                </tr>
+
+                {/* Transfer */}
+                {(resultA.recordAccess?.transfer !== undefined || resultB?.recordAccess?.transfer !== undefined) && (
+                  <tr className={canTransferA !== canTransferB ? 'bg-amber-50/60' : ''}>
+                    <td className="px-3 py-2 font-medium">Record Transfer</td>
+                    <td className="px-3 py-2 text-center">{renderStatus(canTransferA)}</td>
+                    <td className="px-3 py-2 text-center">{renderStatus(canTransferB)}</td>
+                    <td className="px-3 py-2 text-center">{renderDiscrepancyBadge(canTransferA, canTransferB)}</td>
+                  </tr>
+                )}
+
+                {/* Max Access Level */}
+                <tr className="bg-slate-50/50">
+                  <td className="px-3 py-2 font-medium">Max Access Level</td>
+                  <td className="px-3 py-2 text-center font-bold text-blue-700 font-mono text-[11px]">
+                    {resultA.recordAccess?.maxAccessLevel || 'Unknown'}
+                  </td>
+                  <td className="px-3 py-2 text-center font-bold text-purple-700 font-mono text-[11px]">
+                    {resultB.recordAccess?.maxAccessLevel || 'Unknown'}
+                  </td>
+                  <td className="px-3 py-2 text-center">
+                    {resultA.recordAccess?.maxAccessLevel === resultB.recordAccess?.maxAccessLevel ? (
+                      <span className="text-[10px] text-slate-400">Match</span>
+                    ) : (
+                      <span className="text-[10px] font-extrabold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-200">
+                        Level Difference
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {/* 2. Object-Level CRUD Comparison Matrix */}
+          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
+            <div className="p-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <span className="font-bold text-[11px] text-slate-800 flex items-center">
+                <Key className="w-3.5 h-3.5 text-indigo-600 mr-1.5" />
+                Object CRUD Permissions ({resultA.objectApiName})
+              </span>
+              <span className="text-[10px] text-slate-500 font-medium">Profile & PermSets</span>
+            </div>
+
+            <div className="grid grid-cols-6 divide-x divide-slate-100 text-center py-2 text-[11px]">
+              {(['read', 'create', 'edit', 'delete', 'viewAll', 'modifyAll'] as const).map((action) => {
+                const valA = resultA.objectPermissions[action] === true;
+                const valB = resultB.objectPermissions[action] === true;
+                const isDiff = valA !== valB;
+                return (
+                  <div key={action} className={`p-1.5 space-y-1 ${isDiff ? 'bg-amber-50/70' : ''}`}>
+                    <span className="block font-bold text-[10px] text-slate-600 uppercase">
+                      {action}
+                    </span>
+                    <div className="text-[10px] text-blue-700 font-bold">
+                      A: {valA ? 'Yes' : 'No'}
+                    </div>
+                    <div className="text-[10px] text-purple-700 font-bold">
+                      B: {valB ? 'Yes' : 'No'}
+                    </div>
+                    {isDiff ? (
+                      <span className="inline-block text-[9px] font-bold px-1 rounded bg-amber-200 text-amber-900">
+                        {valA ? 'A Only' : 'B Only'}
+                      </span>
+                    ) : (
+                      <span className="inline-block text-[9px] text-slate-400">Match</span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 3. Access Root Cause & Sharing Provenance Comparison */}
+          <div className="bg-white rounded-xl border border-slate-200 p-3 shadow-xs space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-[11px] text-slate-800 flex items-center">
+                <Info className="w-3.5 h-3.5 text-teal-600 mr-1.5" />
+                Sharing Provenance Root Cause Comparison
+              </span>
+              <span className="text-[10px] text-slate-500">Why Access Differs</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 text-[11px]">
+              {/* User A Grant Roots */}
+              <div className="p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-blue-900 text-[10px]">{userA.name} Grants:</span>
+                  <span className="text-[9px] bg-white text-blue-700 px-1.5 py-0.2 rounded border font-mono">
+                    Max: {resultA.recordAccess?.maxAccessLevel}
+                  </span>
+                </div>
+                {resultA.sharingFindings.length > 0 ? (
+                  resultA.sharingFindings.map((f, i) => (
+                    <div key={i} className="text-[10px] text-slate-800 bg-white p-1 rounded border border-blue-100">
+                      <strong>• {f.label}</strong> ({f.accessLevel})
+                      {f.source && <div className="text-[9px] text-slate-500 font-mono">{f.source}</div>}
+                    </div>
+                  ))
+                ) : (
+                  <div className="text-[10px] text-slate-500 italic">No explicit share rows found</div>
+                )}
+              </div>
+
+              {/* User B Grant Roots */}
+              <div className="p-2.5 rounded-lg bg-purple-50/70 border border-purple-200 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-purple-900 text-[10px]">{userB.name} Grants:</span>
+                  <span className="text-[9px] bg-white text-purple-700 px-1.5 py-0.2 rounded border font-mono">
+                    Max: {resultB.recordAccess?.maxAccessLevel}
+                  </span>
+                </div>
+                {resultB.sharingFindings.length > 0 ? (
+                  resultB.sharingFindings.map((f, i) => (
+                    <div key={i} className="text-[10px] text-slate-800 bg-white p-1 rounded border border-purple-100">
+                      <strong>• {f.label}</strong> ({f.accessLevel})
+                      {f.source && <div className="text-[9px] text-slate-500 font-mono">{f.source}</div>}
+                    </div>
+                  ))
+                ) : (
+                  <div className="text-[10px] text-slate-500 italic">No explicit share rows found</div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* 4. AI Diff Summary Card (Diff Copilot moved to bottom as requested) */}
           <div className="bg-gradient-to-br from-indigo-900 via-slate-900 to-purple-950 text-white rounded-xl p-3.5 shadow-sm space-y-2.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-1.5">
@@ -510,7 +679,7 @@ export const UserDiffView: React.FC<UserDiffViewProps> = ({
             </div>
           </div>
 
-          {/* Render Diff AI Explanation Result */}
+          {/* 5. Render Diff AI Explanation Result */}
           {diffAiResult && (
             <div className="bg-white rounded-xl border border-purple-200 p-3 shadow-xs space-y-2 animate-in fade-in duration-150">
               <div className="flex items-center justify-between border-b border-slate-100 pb-2">
@@ -564,175 +733,8 @@ export const UserDiffView: React.FC<UserDiffViewProps> = ({
               )}
             </div>
           )}
-
-          {/* 2. Effective Record Access Verdict Comparison Matrix */}
-          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
-            <div className="p-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-              <span className="font-bold text-[11px] text-slate-800 flex items-center">
-                <Shield className="w-3.5 h-3.5 text-blue-600 mr-1.5" />
-                Record Access Verdict Comparison
-              </span>
-              <span className="text-[10px] text-slate-500 font-mono">UserRecordAccess</span>
-            </div>
-
-            <table className="w-full text-left text-xs">
-              <thead className="bg-slate-100 text-slate-600 text-[10px] uppercase font-bold">
-                <tr>
-                  <th className="px-3 py-2">Capability</th>
-                  <th className="px-3 py-2 text-center text-blue-800 font-bold">{userA.name}</th>
-                  <th className="px-3 py-2 text-center text-purple-800 font-bold">{userB.name}</th>
-                  <th className="px-3 py-2 text-center">Diff Verdict</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {/* Read */}
-                <tr className={canReadA !== canReadB ? 'bg-amber-50/60' : ''}>
-                  <td className="px-3 py-2 font-medium">Record Read</td>
-                  <td className="px-3 py-2 text-center">{renderStatus(canReadA)}</td>
-                  <td className="px-3 py-2 text-center">{renderStatus(canReadB)}</td>
-                  <td className="px-3 py-2 text-center">{renderDiscrepancyBadge(canReadA, canReadB)}</td>
-                </tr>
-
-                {/* Edit */}
-                <tr className={canEditA !== canEditB ? 'bg-amber-50/60' : ''}>
-                  <td className="px-3 py-2 font-medium">Record Edit</td>
-                  <td className="px-3 py-2 text-center">{renderStatus(canEditA)}</td>
-                  <td className="px-3 py-2 text-center">{renderStatus(canEditB)}</td>
-                  <td className="px-3 py-2 text-center">{renderDiscrepancyBadge(canEditA, canEditB)}</td>
-                </tr>
-
-                {/* Delete */}
-                <tr className={canDeleteA !== canDeleteB ? 'bg-amber-50/60' : ''}>
-                  <td className="px-3 py-2 font-medium">Record Delete</td>
-                  <td className="px-3 py-2 text-center">{renderStatus(canDeleteA)}</td>
-                  <td className="px-3 py-2 text-center">{renderStatus(canDeleteB)}</td>
-                  <td className="px-3 py-2 text-center">{renderDiscrepancyBadge(canDeleteA, canDeleteB)}</td>
-                </tr>
-
-                {/* Transfer */}
-                {(resultA.recordAccess?.transfer !== undefined || resultB?.recordAccess?.transfer !== undefined) && (
-                  <tr className={canTransferA !== canTransferB ? 'bg-amber-50/60' : ''}>
-                    <td className="px-3 py-2 font-medium">Record Transfer</td>
-                    <td className="px-3 py-2 text-center">{renderStatus(canTransferA)}</td>
-                    <td className="px-3 py-2 text-center">{renderStatus(canTransferB)}</td>
-                    <td className="px-3 py-2 text-center">{renderDiscrepancyBadge(canTransferA, canTransferB)}</td>
-                  </tr>
-                )}
-
-                {/* Max Access Level */}
-                <tr className="bg-slate-50/50">
-                  <td className="px-3 py-2 font-medium">Max Access Level</td>
-                  <td className="px-3 py-2 text-center font-bold text-blue-700 font-mono text-[11px]">
-                    {resultA.recordAccess?.maxAccessLevel || 'Unknown'}
-                  </td>
-                  <td className="px-3 py-2 text-center font-bold text-purple-700 font-mono text-[11px]">
-                    {resultB.recordAccess?.maxAccessLevel || 'Unknown'}
-                  </td>
-                  <td className="px-3 py-2 text-center">
-                    {resultA.recordAccess?.maxAccessLevel === resultB.recordAccess?.maxAccessLevel ? (
-                      <span className="text-[10px] text-slate-400">Match</span>
-                    ) : (
-                      <span className="text-[10px] font-extrabold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-200">
-                        Level Difference
-                      </span>
-                    )}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          {/* 3. Object-Level CRUD Comparison Matrix */}
-          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
-            <div className="p-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-              <span className="font-bold text-[11px] text-slate-800 flex items-center">
-                <Key className="w-3.5 h-3.5 text-indigo-600 mr-1.5" />
-                Object CRUD Permissions ({resultA.objectApiName})
-              </span>
-              <span className="text-[10px] text-slate-500 font-medium">Profile & PermSets</span>
-            </div>
-
-            <div className="grid grid-cols-6 divide-x divide-slate-100 text-center py-2 text-[11px]">
-              {(['read', 'create', 'edit', 'delete', 'viewAll', 'modifyAll'] as const).map((action) => {
-                const valA = resultA.objectPermissions[action] === true;
-                const valB = resultB.objectPermissions[action] === true;
-                const isDiff = valA !== valB;
-                return (
-                  <div key={action} className={`p-1.5 space-y-1 ${isDiff ? 'bg-amber-50/70' : ''}`}>
-                    <span className="block font-bold text-[10px] text-slate-600 uppercase">
-                      {action}
-                    </span>
-                    <div className="text-[10px] text-blue-700 font-bold">
-                      A: {valA ? 'Yes' : 'No'}
-                    </div>
-                    <div className="text-[10px] text-purple-700 font-bold">
-                      B: {valB ? 'Yes' : 'No'}
-                    </div>
-                    {isDiff ? (
-                      <span className="inline-block text-[9px] font-bold px-1 rounded bg-amber-200 text-amber-900">
-                        {valA ? 'A Only' : 'B Only'}
-                      </span>
-                    ) : (
-                      <span className="inline-block text-[9px] text-slate-400">Match</span>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* 4. Access Root Cause & Sharing Provenance Comparison */}
-          <div className="bg-white rounded-xl border border-slate-200 p-3 shadow-xs space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-[11px] text-slate-800 flex items-center">
-                <Info className="w-3.5 h-3.5 text-teal-600 mr-1.5" />
-                Sharing Provenance Root Cause Comparison
-              </span>
-              <span className="text-[10px] text-slate-500">Why Access Differs</span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 text-[11px]">
-              {/* User A Grant Roots */}
-              <div className="p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-blue-900 text-[10px]">{userA.name} Grants:</span>
-                  <span className="text-[9px] bg-white text-blue-700 px-1.5 py-0.2 rounded border font-mono">
-                    Max: {resultA.recordAccess?.maxAccessLevel}
-                  </span>
-                </div>
-                {resultA.sharingFindings.length > 0 ? (
-                  resultA.sharingFindings.map((f, i) => (
-                    <div key={i} className="text-[10px] text-slate-800 bg-white p-1 rounded border border-blue-100">
-                      <strong>• {f.label}</strong> ({f.accessLevel})
-                      {f.source && <div className="text-[9px] text-slate-500 font-mono">{f.source}</div>}
-                    </div>
-                  ))
-                ) : (
-                  <div className="text-[10px] text-slate-500 italic">No explicit share rows found</div>
-                )}
-              </div>
-
-              {/* User B Grant Roots */}
-              <div className="p-2.5 rounded-lg bg-purple-50/70 border border-purple-200 space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-purple-900 text-[10px]">{userB.name} Grants:</span>
-                  <span className="text-[9px] bg-white text-purple-700 px-1.5 py-0.2 rounded border font-mono">
-                    Max: {resultB.recordAccess?.maxAccessLevel}
-                  </span>
-                </div>
-                {resultB.sharingFindings.length > 0 ? (
-                  resultB.sharingFindings.map((f, i) => (
-                    <div key={i} className="text-[10px] text-slate-800 bg-white p-1 rounded border border-purple-100">
-                      <strong>• {f.label}</strong> ({f.accessLevel})
-                      {f.source && <div className="text-[9px] text-slate-500 font-mono">{f.source}</div>}
-                    </div>
-                  ))
-                ) : (
-                  <div className="text-[10px] text-slate-500 italic">No explicit share rows found</div>
-                )}
-              </div>
-            </div>
-          </div>
+        </div>
+      ) : null}
         </div>
       ) : null}
     </div>

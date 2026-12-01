@@ -11,6 +11,8 @@ export default defineConfig({
       input: {
         popup: resolve(__dirname, 'popup.html'),
         sidepanel: resolve(__dirname, 'sidepanel.html'),
+        hub: resolve(__dirname, 'hub.html'),
+        app: resolve(__dirname, 'app.html'),
         background: resolve(__dirname, 'src/background/service-worker.ts'),
       },
       output: {

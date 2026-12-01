@@ -1,6 +1,18 @@
 import { getTokens, getClientConfig } from '../auth/token-store';
 import { refreshAccessToken } from '../auth/oauth';
-import { QueryResult, SObjectDescribe, UserRecord, CompositeSubRequest, CompositeSubResponse, CompositeResponse } from './types';
+import {
+  QueryResult,
+  SObjectDescribe,
+  UserRecord,
+  CompositeSubRequest,
+  CompositeSubResponse,
+  CompositeResponse,
+  GlobalSObjectSummary,
+  UiApiPicklistValuesResponse,
+  CompositeGraphRequest,
+  CompositeGraphResponse,
+  CompositeCollectionDeleteResult,
+} from './types';
 import { TargetUser } from '../types';
 
 export class SalesforceApiClient {
@@ -78,7 +90,15 @@ export class SalesforceApiClient {
         throw new Error(errorMessage);
       }
 
-      return (await response.json()) as T;
+      if (response.status === 204) {
+        return undefined as T;
+      }
+
+      const rawText = await response.text();
+      if (!rawText) {
+        return undefined as T;
+      }
+      return JSON.parse(rawText) as T;
     } catch (err: unknown) {
       if (err instanceof Error) {
         // Redact any accidental tokens from message
@@ -138,6 +158,94 @@ export class SalesforceApiClient {
       body: JSON.stringify(payload),
     });
     return response.compositeResponse || [];
+  }
+
+  public async getApiVersion(): Promise<string> {
+    const { apiVersion } = await this.getAuthContext();
+    return apiVersion;
+  }
+
+  public async listSObjects(): Promise<GlobalSObjectSummary[]> {
+    const { apiVersion } = await this.getAuthContext();
+    const res = await this.request<{ sobjects: GlobalSObjectSummary[] }>(
+      `/services/data/${apiVersion}/sobjects`
+    );
+    return res?.sobjects || [];
+  }
+
+  public async toolingQuery<T>(soql: string, maxRecords = 500): Promise<T[]> {
+    const { apiVersion } = await this.getAuthContext();
+    const encoded = encodeURIComponent(soql);
+    let nextUrl: string | undefined = `/services/data/${apiVersion}/tooling/query/?q=${encoded}`;
+    const allRecords: T[] = [];
+
+    while (nextUrl && allRecords.length < maxRecords) {
+      const result: QueryResult<T> = await this.request<QueryResult<T>>(nextUrl);
+      if (result.records && Array.isArray(result.records)) {
+        allRecords.push(...result.records);
+      }
+      nextUrl = result.done ? undefined : result.nextRecordsUrl;
+    }
+
+    return allRecords;
+  }
+
+  public async getPicklistValues(
+    objectApiName: string,
+    recordTypeId: string
+  ): Promise<UiApiPicklistValuesResponse> {
+    const { apiVersion } = await this.getAuthContext();
+    return await this.request<UiApiPicklistValuesResponse>(
+      `/services/data/${apiVersion}/ui-api/object-info/${encodeURIComponent(objectApiName)}/picklist-values/${encodeURIComponent(recordTypeId)}`
+    );
+  }
+
+  public async compositeGraph(payload: CompositeGraphRequest): Promise<CompositeGraphResponse> {
+    const { apiVersion } = await this.getAuthContext();
+    return await this.request<CompositeGraphResponse>(
+      `/services/data/${apiVersion}/composite/graph`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }
+    );
+  }
+
+  public async updateRecord(
+    apiName: string,
+    recordId: string,
+    body: Record<string, unknown>
+  ): Promise<void> {
+    const { apiVersion } = await this.getAuthContext();
+    await this.request<void>(
+      `/services/data/${apiVersion}/sobjects/${encodeURIComponent(apiName)}/${encodeURIComponent(recordId)}`,
+      {
+        method: 'PATCH',
+        body: JSON.stringify(body),
+      }
+    );
+  }
+
+  public async deleteRecords(
+    ids: string[],
+    allOrNone = false
+  ): Promise<CompositeCollectionDeleteResult[]> {
+    if (!ids || ids.length === 0) return [];
+    const { apiVersion } = await this.getAuthContext();
+    const results: CompositeCollectionDeleteResult[] = [];
+    // Salesforce Composite SObject Collections supports up to 200 IDs per request
+    for (let i = 0; i < ids.length; i += 200) {
+      const chunk = ids.slice(i, i + 200);
+      const idsParam = encodeURIComponent(chunk.join(','));
+      const chunkRes = await this.request<CompositeCollectionDeleteResult[]>(
+        `/services/data/${apiVersion}/composite/sobjects?ids=${idsParam}&allOrNone=${allOrNone}`,
+        { method: 'DELETE' }
+      );
+      if (Array.isArray(chunkRes)) {
+        results.push(...chunkRes);
+      }
+    }
+    return results;
   }
 
   private profileCache = new Map<string, string>();

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { detectRecordFromUrl } from '../src/content/record-detector';
+import { detectRecordFromUrl, extractRecordTypeNameFromDom } from '../src/content/record-detector';
 
 describe('Record Detector URL Parser', () => {
   it('correctly detects standard Lightning record view URL', () => {
@@ -34,5 +34,11 @@ describe('Record Detector URL Parser', () => {
     expect(detectRecordFromUrl('https://myorg.lightning.force.com/lightning/page/home')).toBeNull();
     expect(detectRecordFromUrl('https://myorg.lightning.force.com/lightning/setup/SetupOneHome/home')).toBeNull();
     expect(detectRecordFromUrl('https://myorg.lightning.force.com/lightning/o/Case/list?filterName=Recent')).toBeNull();
+  });
+
+  describe('extractRecordTypeNameFromDom', () => {
+    it('returns undefined gracefully in non-DOM environment without crashing', () => {
+      expect(extractRecordTypeNameFromDom()).toBeUndefined();
+    });
   });
 });

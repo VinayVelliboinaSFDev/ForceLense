@@ -17,6 +17,63 @@ export const RecordContextCard: React.FC<RecordContextCardProps> = ({
   const [isEditing, setIsEditing] = useState(false);
   const [manualRecordId, setManualRecordId] = useState(context?.recordId || '');
   const [manualObject, setManualObject] = useState(context?.objectApiName || '');
+  const [manualRecordType, setManualRecordType] = useState(context?.recordTypeName || '');
+
+  React.useEffect(() => {
+    if (!context || !context.recordId || context.recordTypeName) return;
+    let active = true;
+    (async () => {
+      try {
+        let tok: any = null;
+        let conn: any = null;
+        if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+          const res = await chrome.storage.local.get(['forcelens_oauth_tokens', 'forcelens_org_connection']);
+          tok = res.forcelens_oauth_tokens;
+          conn = res.forcelens_org_connection;
+        } else if (typeof sessionStorage !== 'undefined') {
+          const tStr = sessionStorage.getItem('forcelens_oauth_tokens');
+          const cStr = localStorage.getItem('forcelens_org_connection');
+          tok = tStr ? JSON.parse(tStr) : null;
+          conn = cStr ? JSON.parse(cStr) : null;
+        }
+
+        if (!tok || !tok.accessToken) return;
+        const base = (tok.instanceUrl || conn?.instanceUrl || '').replace(/\/+$/, '');
+        if (!base) return;
+
+        const obj = context.objectApiName && !context.objectApiName.startsWith('Unknown') ? context.objectApiName : '';
+        if (!obj) return;
+
+        const res = await fetch(`${base}/services/data/v60.0/sobjects/${obj}/${context.recordId}`, {
+          headers: {
+            Authorization: `Bearer ${tok.accessToken}`,
+            Accept: 'application/json',
+          },
+        });
+
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!active) return;
+
+        const rtName = data.RecordType?.Name || null;
+        const recName = data.Name || data.Subject || data.CaseNumber || data.Title || context.recordName;
+
+        if (rtName || (recName && recName !== context.recordName)) {
+          onManualContextChange({
+            ...context,
+            recordName: recName || context.recordName,
+            recordTypeName: rtName || context.recordTypeName,
+          });
+        }
+      } catch {
+        // ignore background fetch failures
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [context?.recordId, context?.objectApiName]);
 
   const handleCopyId = () => {
     if (context?.recordId) {
@@ -38,6 +95,7 @@ export const RecordContextCard: React.FC<RecordContextCardProps> = ({
       objectApiName: cleanObj,
       url: `https://lightning.force.com/lightning/r/${cleanObj}/${cleanId}/view`,
       recordName: `Manual Record (${cleanId})`,
+      recordTypeName: manualRecordType.trim() || undefined,
     });
     setIsEditing(false);
   };
@@ -97,6 +155,18 @@ export const RecordContextCard: React.FC<RecordContextCardProps> = ({
               className="w-full text-xs px-2.5 py-1.5 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 font-mono"
             />
           </div>
+          <div>
+            <label className="block text-[11px] font-medium text-slate-600 mb-0.5">
+              Record Type Name (Optional)
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. Enterprise Escalation, Customer Support"
+              value={manualRecordType}
+              onChange={(e) => setManualRecordType(e.target.value)}
+              className="w-full text-xs px-2.5 py-1.5 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 font-sans"
+            />
+          </div>
           <div className="flex justify-end space-x-2 pt-1">
             <button
               type="button"
@@ -142,10 +212,23 @@ export const RecordContextCard: React.FC<RecordContextCardProps> = ({
               </a>
             )}
           </div>
-          {context.recordName && (
-            <p className="text-xs font-medium text-slate-800 line-clamp-2">
-              {context.recordName}
-            </p>
+          {(context.recordName || context.recordTypeName) && (
+            <div className="flex items-center flex-wrap gap-1.5 pt-0.5">
+              {context.recordName && (
+                <span className="text-xs font-semibold text-slate-800 leading-snug">
+                  {context.recordName}
+                </span>
+              )}
+              {context.recordTypeName && (
+                <span
+                  className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200/80 shadow-2xs"
+                  title={`Record Type: ${context.recordTypeName}`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-500 mr-1 shrink-0"></span>
+                  {context.recordTypeName}
+                </span>
+              )}
+            </div>
           )}
         </div>
       ) : (

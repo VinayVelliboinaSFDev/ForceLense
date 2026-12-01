@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getCandidateApiHosts } from '../src/auth/salesforce-session';
+import { getCandidateApiHosts, buildFrontdoorUrl } from '../src/auth/salesforce-session';
 
 describe('Salesforce Active Tab Session Resolver (Salesforce Inspector Style)', () => {
   it('correctly maps Lightning domain to candidate REST API domains', () => {
@@ -29,5 +29,25 @@ describe('Salesforce Active Tab Session Resolver (Salesforce Inspector Style)', 
     expect(getCandidateApiHosts('https://google.com')).toEqual([]);
     expect(getCandidateApiHosts('https://github.com')).toEqual([]);
     expect(getCandidateApiHosts('chrome://extensions')).toEqual([]);
+  });
+
+  describe('buildFrontdoorUrl', () => {
+    it('generates standard frontdoor url when session already contains orgId', () => {
+      const baseUrl = 'https://acme.my.salesforce.com';
+      const orgId = '00D7Q000000DEMO';
+      const sessionId = '00D7Q000000DEMO!AQ4AQXYZ123';
+      const url = buildFrontdoorUrl(baseUrl, orgId, sessionId);
+
+      expect(url).toBe('https://acme.my.salesforce.com/secur/frontdoor.jsp?sid=00D7Q000000DEMO!AQ4AQXYZ123');
+    });
+
+    it('prefixes orgId when session id does not start with orgId', () => {
+      const baseUrl = 'https://acme.my.salesforce.com';
+      const orgId = '00D7Q000000DEMO';
+      const sessionId = 'SESSIONHASH12345';
+      const url = buildFrontdoorUrl(baseUrl, orgId, sessionId);
+
+      expect(url).toBe('https://acme.my.salesforce.com/secur/frontdoor.jsp?sid=00D7Q000000DEMOSESSIONHASH12345');
+    });
   });
 });

@@ -5,6 +5,7 @@ export interface SalesforceRecordContext {
   objectApiName: string;
   url: string;
   recordName?: string;
+  recordTypeName?: string;
 }
 
 export interface OrgConnection {
@@ -14,6 +15,8 @@ export interface OrgConnection {
   orgType: OrgType;
   orgAlias?: string;
   username?: string;
+  displayName?: string;
+  fullName?: string;
   connectedAt: string;
   clientId: string;
 }
@@ -159,6 +162,7 @@ export interface AnalysisResult {
   recordId: string;
   objectApiName: string;
   recordName?: string;
+  recordTypeName?: string;
   targetUserId: string;
   targetUserName: string;
   targetUserProfileName?: string;
@@ -187,10 +191,14 @@ export interface AnalysisRequest {
   includeFields?: string[];
 }
 
+export type FeatureTabId = 'explainer' | 'studio';
+
 export type ExtensionMessage =
   | { type: 'RECORD_DETECTED'; payload: SalesforceRecordContext }
   | { type: 'GET_RECORD_CONTEXT' }
   | { type: 'SET_RECORD_CONTEXT'; payload: SalesforceRecordContext }
   | { type: 'OPEN_SIDEPANEL'; windowId?: number; tabId?: number }
+  | { type: 'OPEN_FEATURE_TAB'; feature: FeatureTabId; context?: SalesforceRecordContext | null }
+  | { type: 'TOGGLE_HUB_DRAWER' }
   | { type: 'AUTH_UPDATED' }
   | { type: 'DISCONNECT_REQUESTED' };

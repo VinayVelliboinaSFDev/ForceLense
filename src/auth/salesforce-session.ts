@@ -1,9 +1,46 @@
 import { OrgConnection, OAuthTokens } from '../types';
-import { saveTokens, saveOrgConnection } from './token-store';
+import { saveTokens, saveOrgConnection, getTokens, getOrgConnection } from './token-store';
 
 export interface AutoSessionResult {
   connection: OrgConnection;
   tokens: OAuthTokens;
+}
+
+/**
+ * Constructs a frontdoor.jsp login URL for direct browser access.
+ * Format: 'baseurl' + '/secur/frontdoor.jsp?sid=' + ('ORG ID' + 'Session Id')
+ */
+export function buildFrontdoorUrl(baseUrl: string, orgId: string, sessionId: string): string {
+  const cleanBase = (baseUrl || '').replace(/\/+$/, '');
+  const cleanOrg = (orgId || '').trim();
+  const cleanSid = (sessionId || '').trim();
+
+  let sidParam = cleanSid;
+  if (cleanOrg && cleanSid) {
+    // If the sessionId already begins with the Org ID (standard Salesforce sid cookie),
+    // use it directly. Otherwise, prefix Org ID.
+    if (!cleanSid.startsWith(cleanOrg) && !cleanSid.startsWith('00D')) {
+      sidParam = `${cleanOrg}${cleanSid}`;
+    }
+  }
+
+  return `${cleanBase}/secur/frontdoor.jsp?sid=${encodeURIComponent(sidParam)}`;
+}
+
+/**
+ * Retrieves stored session credentials and returns the frontdoor.jsp login URL.
+ */
+export async function getFrontdoorSessionUrl(): Promise<string | null> {
+  try {
+    const [tokens, connection] = await Promise.all([getTokens(), getOrgConnection()]);
+    if (!tokens || !tokens.accessToken) return null;
+    const baseUrl = tokens.instanceUrl || connection?.instanceUrl;
+    if (!baseUrl) return null;
+    const orgId = connection?.orgId || '';
+    return buildFrontdoorUrl(baseUrl, orgId, tokens.accessToken);
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -131,15 +168,24 @@ export async function autoDetectSalesforceSession(targetTabUrl?: string): Promis
           };
 
           const isSandbox = host.includes('sandbox') || host.includes('test');
+          let orgAlias = baseSubdomain;
+          if (displayName && displayName !== 'Active Salesforce User' && displayName !== 'User') {
+            orgAlias = `${baseSubdomain} • ${displayName}`;
+          } else if (username && username !== 'Active Salesforce User') {
+            orgAlias = `${baseSubdomain} • ${username}`;
+          }
+
           const connection: OrgConnection = {
             orgId,
             instanceUrl: host,
             loginUrl: host,
             orgType: isSandbox ? 'sandbox' : 'production',
-            orgAlias: `${baseSubdomain} (${displayName})`,
+            orgAlias,
             username,
+            displayName,
+            fullName: displayName,
             connectedAt: new Date().toISOString(),
-            clientId: 'SalesforceActiveSession',
+            clientId: 'ConnectedSession',
           };
 
           // Save automatically to extension storage

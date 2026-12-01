@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { getClientConfig, saveClientConfig, DEFAULT_API_VERSION, disconnectSession } from '../auth/token-store';
 import { getRedirectUri } from '../auth/oauth';
+import { getFrontdoorSessionUrl } from '../auth/salesforce-session';
 import { getAiSettings, saveAiSettings, DEFAULT_AI_CONFIG } from '../ai/ai-store';
 import { checkChromeBuiltinAi, testOllamaConnection } from '../ai/ai-service';
 import { AiProviderType, ChromeBuiltinAiStatus } from '../ai/ai-types';
@@ -44,6 +45,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [clientId, setClientId] = useState('');
   const [apiVersion, setApiVersion] = useState(DEFAULT_API_VERSION);
   const [copiedRedirect, setCopiedRedirect] = useState(false);
+  const [frontdoorUrl, setFrontdoorUrl] = useState<string | null>(null);
+  const [copiedFrontdoor, setCopiedFrontdoor] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
 
   // AI config state
@@ -71,6 +74,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         setClientId(cfg.clientId || '');
         setApiVersion(cfg.apiVersion || DEFAULT_API_VERSION);
       });
+
+      getFrontdoorSessionUrl().then(setFrontdoorUrl);
 
       getAiSettings().then((aiCfg) => {
         setPreferredProvider(aiCfg.preferredProvider || 'chrome-builtin');
@@ -121,6 +126,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     navigator.clipboard.writeText(redirectUri);
     setCopiedRedirect(true);
     setTimeout(() => setCopiedRedirect(false), 2000);
+  };
+
+  const handleCopyFrontdoor = () => {
+    if (frontdoorUrl) {
+      navigator.clipboard.writeText(frontdoorUrl);
+      setCopiedFrontdoor(true);
+      setTimeout(() => setCopiedFrontdoor(false), 2000);
+    }
   };
 
   const handleResetData = async () => {
@@ -241,6 +254,42 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   Add this callback URL to your Salesforce External Client App or Connected App OAuth settings if using manual login.
                 </p>
               </div>
+
+              {/* Active Session & Frontdoor URL Box */}
+              {frontdoorUrl && (
+                <div className="bg-gradient-to-r from-emerald-50 to-teal-50/70 p-3 rounded-lg border border-emerald-200">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="font-semibold text-emerald-950 flex items-center text-xs">
+                      <Key className="w-3.5 h-3.5 mr-1.5 text-emerald-700" />
+                      Salesforce Session & Frontdoor URL
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleCopyFrontdoor}
+                      className="text-emerald-700 hover:text-emerald-900 text-[11px] font-semibold flex items-center bg-white px-2 py-0.5 rounded border border-emerald-300 shadow-2xs hover:bg-emerald-50 transition-colors"
+                      title="Copy frontdoor.jsp login link"
+                    >
+                      {copiedFrontdoor ? (
+                        <>
+                          <Check className="w-3 h-3 mr-1 text-emerald-600" />
+                          Copied!
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3 h-3 mr-1" />
+                          Copy Session URL
+                        </>
+                      )}
+                    </button>
+                  </div>
+                  <div className="p-1.5 bg-white border border-emerald-200 rounded text-[11px] font-mono text-slate-700 break-all select-all">
+                    {frontdoorUrl}
+                  </div>
+                  <p className="text-[10px] text-emerald-800 mt-1.5 leading-normal">
+                    Direct browser session URL (<code>{'baseurl'}/secur/frontdoor.jsp?sid={'ORG ID'}{'Session Id'}</code>).
+                  </p>
+                </div>
+              )}
 
               {/* Client ID */}
               <div>

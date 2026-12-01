@@ -64,10 +64,10 @@ export async function runFullAnalysis(options: RunAnalysisOptions): Promise<Anal
     limitations.push(`Object permissions analyzer encountered an error: ${objPermRes.reason?.message || 'Unknown'}`);
   }
 
-  // 2. Run Deterministic 7-Stage Sharing Evidence & Provenance Analyzer
-  // Aware of Object Permissions and Record Access flags for exact Stage 1-7 provenance & blocker calculation!
+  // 2. Run Deterministic Sharing Evidence & Access Provenance Analyzer
   let sharingFindings: SharingFinding[] = [];
   let recordName: string | undefined = undefined;
+  let recordTypeName: string | undefined = undefined;
   let owd: string | undefined = undefined;
   let provenanceGrants: AnalysisResult['provenanceGrants'] = [];
   let provenanceBlockers: AnalysisResult['provenanceBlockers'] = [];
@@ -82,11 +82,12 @@ export async function runFullAnalysis(options: RunAnalysisOptions): Promise<Anal
     );
     sharingFindings = sharingRes.findings;
     recordName = sharingRes.recordName;
+    recordTypeName = sharingRes.recordTypeName;
     owd = sharingRes.owd;
     provenanceGrants = sharingRes.provenanceGrants;
     provenanceBlockers = sharingRes.provenanceBlockers;
     allEvidence.push(...sharingRes.evidence);
-    completedSections.push('Sharing Evidence & 7-Stage Provenance');
+    completedSections.push('Access Provenance & Sharing Evidence');
   } catch (sharingErr: unknown) {
     unavailableSections.push('Sharing Evidence');
     const msg = sharingErr instanceof Error ? sharingErr.message : String(sharingErr);
@@ -126,6 +127,7 @@ export async function runFullAnalysis(options: RunAnalysisOptions): Promise<Anal
     recordId,
     objectApiName,
     recordName,
+    recordTypeName,
     targetUserId: targetUser.id,
     targetUserName: targetUser.name,
     targetUserProfileName: targetUser.profileName,

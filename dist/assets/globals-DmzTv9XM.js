@@ -241,7 +241,668 @@ Error generating stack: `+a.message+`
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
- */const nh={name:"zap",size:24,node:[["path",{d:"M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z",key:"1v7up4"}]]};nh.node;const Zy=Nt(nh),fg=({connection:m,onOpenConnect:S,onDisconnect:E,onOpenSettings:o,onOpenExport:_,onOpenAi:M,onOpenSidePanel:O,isPopup:H=!1})=>{const Z=()=>{if(O){O();return}if(typeof chrome<"u"){chrome.tabs&&chrome.tabs.query?chrome.tabs.query({active:!0,lastFocusedWindow:!0},tabs=>{var tb=tabs&&tabs[0],w=tb==null?void 0:tb.windowId,t=tb==null?void 0:tb.id;w!==void 0&&chrome.sidePanel&&chrome.sidePanel.open?chrome.sidePanel.open({windowId:w}).then(()=>window.close()).catch(()=>chrome.runtime.sendMessage({type:"OPEN_SIDEPANEL",windowId:w,tabId:t},()=>setTimeout(()=>window.close(),150))):chrome.runtime.sendMessage({type:"OPEN_SIDEPANEL",windowId:w,tabId:t},()=>setTimeout(()=>window.close(),150))}):chrome.runtime&&chrome.runtime.sendMessage&&chrome.runtime.sendMessage({type:"OPEN_SIDEPANEL"},()=>setTimeout(()=>window.close(),150))}};return f.jsxs("header",{className:"bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shadow-sm sticky top-0 z-30",children:[f.jsxs("div",{className:"flex items-center space-x-2.5",children:[f.jsx("div",{className:"w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm ring-2 ring-blue-100",children:f.jsx(Ly,{className:"w-5 h-5 text-white stroke-[2.2]"})}),f.jsxs("div",{children:[f.jsxs("div",{className:"flex items-center space-x-1.5",children:[f.jsx("h1",{className:"text-base font-bold text-slate-900 tracking-tight leading-tight",children:"ForceLens"}),f.jsx("span",{className:"text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200/60",children:"Free Open"})]}),f.jsx("p",{className:"text-[11px] text-slate-500 font-medium leading-none mt-0.5",children:"Salesforce Record Access Explainer"})]})]}),f.jsxs("div",{className:"flex items-center space-x-1.5",children:[m?f.jsxs("div",{className:"flex items-center bg-slate-50 border border-slate-200 rounded-md px-2 py-1 space-x-2",children:[f.jsxs("span",{className:"flex items-center text-xs font-medium text-emerald-700",title:m.instanceUrl,children:[f.jsx(Cm,{className:"w-3.5 h-3.5 mr-1 text-emerald-600 shrink-0"}),f.jsx("span",{className:"max-w-[120px] truncate",children:m.orgAlias||"Connected"})]}),f.jsx("button",{onClick:E,title:"Disconnect Org",className:"p-1 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors",children:f.jsx(qy,{className:"w-3.5 h-3.5"})})]}):f.jsxs("button",{onClick:S,className:"inline-flex items-center px-2.5 py-1 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-md transition-colors",children:[f.jsx(wy,{className:"w-3.5 h-3.5 mr-1"}),"Connect"]}),_&&f.jsx("button",{onClick:_,title:"Export Diagnostic Summary",className:"p-1.5 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-md transition-colors",children:f.jsx(Ry,{className:"w-4 h-4"})}),M&&f.jsx("button",{onClick:M,title:"Open AI Explainer (ChatGPT / Claude / Copilot)",className:"p-1.5 text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded-md transition-colors",children:f.jsx(Gs,{className:"w-4 h-4 text-amber-500 fill-current"})}),f.jsx("button",{onClick:o,title:"Settings & Credentials",className:"p-1.5 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-md transition-colors",children:f.jsx(Gy,{className:"w-4 h-4"})}),H&&f.jsx("button",{onClick:Z,title:"Open in Side Panel",className:"p-1.5 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-md transition-colors ml-1",children:f.jsx(qm,{className:"w-4 h-4"})})]})]})},sg=({context:m,onRefresh:S,onManualContextChange:E})=>{const[o,_]=ut.useState(!1),[M,H]=ut.useState(!1),[Z,q]=ut.useState((m==null?void 0:m.recordId)||""),[P,D]=ut.useState((m==null?void 0:m.objectApiName)||""),x=()=>{m!=null&&m.recordId&&(navigator.clipboard.writeText(m.recordId),_(!0),setTimeout(()=>_(!1),2e3))},R=F=>{if(F.preventDefault(),!Z.trim())return;const K=Z.trim(),tt=P.trim()||"Record";E({recordId:K,objectApiName:tt,url:`https://lightning.force.com/lightning/r/${tt}/${K}/view`,recordName:`Manual Record (${K})`}),H(!1)};return f.jsxs("div",{className:"bg-white rounded-lg border border-slate-200 p-3.5 shadow-sm",children:[f.jsxs("div",{className:"flex items-center justify-between mb-2",children:[f.jsxs("div",{className:"flex items-center space-x-2",children:[f.jsx(Dy,{className:"w-4 h-4 text-blue-600"}),f.jsx("span",{className:"text-xs font-bold text-slate-700 uppercase tracking-wider",children:"Record Context"})]}),f.jsxs("div",{className:"flex items-center space-x-1",children:[f.jsxs("button",{onClick:()=>H(!M),className:"text-[11px] text-slate-500 hover:text-blue-600 px-1.5 py-0.5 rounded hover:bg-slate-100 flex items-center transition-colors",title:"Specify or override record ID manually",children:[f.jsx(By,{className:"w-3 h-3 mr-1"}),M?"Cancel":"Change"]}),f.jsx("button",{onClick:S,className:"text-[11px] text-slate-500 hover:text-blue-600 px-1.5 py-0.5 rounded hover:bg-slate-100 flex items-center transition-colors",title:"Re-detect from active browser tab",children:f.jsx($m,{className:"w-3 h-3"})})]})]}),M?f.jsxs("form",{onSubmit:R,className:"space-y-2 mt-2 pt-2 border-t border-slate-100",children:[f.jsxs("div",{children:[f.jsx("label",{className:"block text-[11px] font-medium text-slate-600 mb-0.5",children:"Salesforce Record ID (15 or 18 chars)"}),f.jsx("input",{type:"text",placeholder:"e.g. 5007Q00000abc12345",value:Z,onChange:F=>q(F.target.value),className:"w-full text-xs px-2.5 py-1.5 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 font-mono",required:!0})]}),f.jsxs("div",{children:[f.jsx("label",{className:"block text-[11px] font-medium text-slate-600 mb-0.5",children:"Object API Name"}),f.jsx("input",{type:"text",placeholder:"e.g. Case, Account, Custom_Object__c",value:P,onChange:F=>D(F.target.value),className:"w-full text-xs px-2.5 py-1.5 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 font-mono"})]}),f.jsxs("div",{className:"flex justify-end space-x-2 pt-1",children:[f.jsx("button",{type:"button",onClick:()=>H(!1),className:"px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-100 rounded",children:"Cancel"}),f.jsxs("button",{type:"submit",className:"px-3 py-1 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded flex items-center",children:["Apply Context",f.jsx(Am,{className:"w-3 h-3 ml-1"})]})]})]}):m?f.jsxs("div",{className:"space-y-1.5",children:[f.jsxs("div",{className:"flex items-center space-x-2",children:[f.jsx("span",{className:"inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 font-mono",children:m.objectApiName}),f.jsxs("div",{className:"flex items-center bg-slate-100 rounded px-2 py-0.5 font-mono text-[11px] text-slate-700 space-x-1.5",children:[f.jsx("span",{children:m.recordId}),f.jsx("button",{onClick:x,title:"Copy Record ID",className:"text-slate-400 hover:text-slate-700",children:o?f.jsx(Gi,{className:"w-3 h-3 text-emerald-600"}):f.jsx(Rm,{className:"w-3 h-3"})})]}),m.url&&f.jsx("a",{href:m.url,target:"_blank",rel:"noreferrer",title:"Open in Salesforce",className:"text-slate-400 hover:text-blue-600 ml-auto",children:f.jsx(qm,{className:"w-3.5 h-3.5"})})]}),m.recordName&&f.jsx("p",{className:"text-xs font-medium text-slate-800 line-clamp-2",children:m.recordName})]}):f.jsxs("div",{className:"text-center py-3 bg-slate-50 rounded border border-dashed border-slate-200",children:[f.jsx("p",{className:"text-xs text-slate-500 font-medium",children:"No active Salesforce record detected."}),f.jsxs("p",{className:"text-[11px] text-slate-400 mt-0.5",children:["Open a Lightning record page, or click ",f.jsx("strong",{children:"Change"})," above to enter manually."]})]})]})},og=({isOpen:m,onClose:S,onConnect:E,onEnableMockMode:o,onAutoConnected:_,initialClientId:M=""})=>{const[H,Z]=ut.useState("production"),[q,P]=ut.useState(""),[D,x]=ut.useState(M),[R,F]=ut.useState(!1),[K,tt]=ut.useState(!1),[L,mt]=ut.useState(null);if(!m)return null;const rt=async()=>{mt(null),tt(!0);try{await uy()?(_&&_(),S()):mt("No active Salesforce session detected in open browser tabs. Please ensure you are logged into Salesforce in a tab.")}catch(vt){mt(vt instanceof Error?vt.message:"Auto-connection failed")}finally{tt(!1)}},Qt=async vt=>{vt.preventDefault(),mt(null),F(!0);try{await E(H,q,D),S()}catch(Ht){mt(Ht instanceof Error?Ht.message:"Authorization failed")}finally{F(!1)}};return f.jsx("div",{className:"fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-3",children:f.jsxs("div",{className:"bg-white rounded-xl shadow-xl border border-slate-200 max-w-md w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150",children:[f.jsxs("div",{className:"p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50",children:[f.jsxs("div",{className:"flex items-center space-x-2",children:[f.jsx(jm,{className:"w-5 h-5 text-blue-600"}),f.jsxs("div",{children:[f.jsx("h3",{className:"text-sm font-bold text-slate-900",children:"Connect Salesforce Org"}),f.jsx("p",{className:"text-[11px] text-slate-500 font-medium",children:"Automatic Tab Connection • Or OAuth 2.0 PKCE"})]})]}),f.jsx("button",{onClick:S,className:"p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-200 transition-colors",children:f.jsx(ws,{className:"w-4 h-4"})})]}),f.jsxs("div",{className:"p-4 space-y-4 text-xs",children:[L&&f.jsxs("div",{className:"p-2.5 bg-red-50 border border-red-200 rounded-md text-red-700 text-xs",children:[f.jsx("strong",{children:"Connection Notice:"})," ",L]}),f.jsxs("div",{className:"bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200/90 rounded-lg p-3 space-y-2",children:[f.jsx("div",{className:"flex items-start justify-between",children:f.jsxs("div",{children:[f.jsxs("span",{className:"font-bold text-slate-900 flex items-center text-xs",children:[f.jsx(Zy,{className:"w-4 h-4 text-amber-500 mr-1.5 fill-current"}),"Auto-Connect from Open Tab"]}),f.jsx("p",{className:"text-[11px] text-slate-600 mt-0.5 leading-normal",children:"Connect instantly using your logged-in session in the active Salesforce tab (Salesforce Inspector mode)."})]})}),f.jsx("button",{type:"button",onClick:rt,disabled:K,className:"w-full py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-md shadow-sm flex items-center justify-center transition-colors disabled:opacity-50",children:K?f.jsxs(f.Fragment,{children:[f.jsx(Hs,{className:"w-3.5 h-3.5 mr-1.5 animate-spin"}),"Detecting Active Session..."]}):f.jsxs(f.Fragment,{children:[f.jsx(Cm,{className:"w-3.5 h-3.5 mr-1.5"}),"Connect from Active Salesforce Tab"]})})]}),f.jsxs("div",{className:"relative flex py-1 items-center",children:[f.jsx("div",{className:"flex-grow border-t border-slate-200"}),f.jsx("span",{className:"flex-shrink mx-3 text-[10px] uppercase font-bold text-slate-400 tracking-wider",children:"Or Connect via Connected App"}),f.jsx("div",{className:"flex-grow border-t border-slate-200"})]}),f.jsxs("form",{onSubmit:Qt,className:"space-y-3",children:[f.jsxs("div",{children:[f.jsx("label",{className:"block font-semibold text-slate-700 mb-1",children:"Select Org Type"}),f.jsxs("div",{className:"grid grid-cols-3 gap-2",children:[f.jsxs("button",{type:"button",onClick:()=>Z("production"),className:`py-1.5 px-2 rounded-lg border text-center font-medium transition-all ${H==="production"?"border-blue-600 bg-blue-50 text-blue-800 ring-1 ring-blue-500":"border-slate-200 hover:bg-slate-50 text-slate-700"}`,children:[f.jsx("div",{className:"font-bold text-xs",children:"Production / Dev"}),f.jsx("div",{className:"text-[9px] text-slate-400",children:"login.salesforce.com"})]}),f.jsxs("button",{type:"button",onClick:()=>Z("sandbox"),className:`py-1.5 px-2 rounded-lg border text-center font-medium transition-all ${H==="sandbox"?"border-blue-600 bg-blue-50 text-blue-800 ring-1 ring-blue-500":"border-slate-200 hover:bg-slate-50 text-slate-700"}`,children:[f.jsx("div",{className:"font-bold text-xs",children:"Sandbox"}),f.jsx("div",{className:"text-[9px] text-slate-400",children:"test.salesforce.com"})]}),f.jsxs("button",{type:"button",onClick:()=>Z("custom"),className:`py-1.5 px-2 rounded-lg border text-center font-medium transition-all ${H==="custom"?"border-blue-600 bg-blue-50 text-blue-800 ring-1 ring-blue-500":"border-slate-200 hover:bg-slate-50 text-slate-700"}`,children:[f.jsx("div",{className:"font-bold text-xs",children:"Custom Domain"}),f.jsx("div",{className:"text-[9px] text-slate-400",children:"My Domain login"})]})]})]}),H==="custom"&&f.jsxs("div",{children:[f.jsx("label",{className:"block font-medium text-slate-700 mb-1",children:"Custom My Domain URL"}),f.jsxs("div",{className:"relative",children:[f.jsx(Uy,{className:"w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-400"}),f.jsx("input",{type:"text",placeholder:"https://yourcompany.my.salesforce.com",value:q,onChange:vt=>P(vt.target.value),className:"w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded-md focus:ring-1 focus:ring-blue-500 font-mono text-xs",required:!0})]})]}),f.jsxs("div",{children:[f.jsxs("div",{className:"flex items-center justify-between mb-1",children:[f.jsx("label",{className:"font-medium text-slate-700",children:"Consumer Key (Client ID)"}),f.jsx("span",{className:"text-[10px] text-slate-400 font-mono",children:"External Client App"})]}),f.jsxs("div",{className:"relative",children:[f.jsx(Us,{className:"w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-400"}),f.jsx("input",{type:"text",placeholder:"Paste Consumer Key / Client ID",value:D,onChange:vt=>x(vt.target.value),className:"w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded-md focus:ring-1 focus:ring-blue-500 font-mono text-xs",required:!0})]})]}),f.jsxs("div",{className:"pt-2 flex items-center justify-between border-t border-slate-100",children:[f.jsxs("button",{type:"button",onClick:()=>{o(),S()},className:"text-xs font-semibold text-blue-700 hover:text-blue-900 flex items-center py-1 px-2 rounded hover:bg-blue-50 transition-colors",children:[f.jsx(Gs,{className:"w-3.5 h-3.5 mr-1 text-amber-500"}),"Demo Mode"]}),f.jsx("button",{type:"submit",disabled:R,className:"px-3.5 py-1.5 font-semibold text-white bg-slate-800 hover:bg-slate-900 rounded-md shadow-sm disabled:opacity-50 flex items-center transition-colors",children:R?f.jsxs(f.Fragment,{children:[f.jsx(Hs,{className:"w-3.5 h-3.5 mr-1.5 animate-spin"}),"Connecting..."]}):f.jsxs(f.Fragment,{children:["Connect via OAuth",f.jsx(Am,{className:"w-3.5 h-3.5 ml-1.5"})]})})]})]})]})]})})};function uh(m){const S=new Uint8Array(m);let E="";for(let o=0;o<S.byteLength;o++)E+=String.fromCharCode(S[o]);return btoa(E).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}function ih(m=48){const S=new Uint8Array(m);return crypto.getRandomValues(S),uh(S.buffer).slice(0,m)}function Ky(){return ih(64)}async function Jy(m){const E=new TextEncoder().encode(m),o=await crypto.subtle.digest("SHA-256",E);return uh(o)}function ky(){return ih(32)}function $y(m,S){if(m==="sandbox")return"https://test.salesforce.com";if(m==="custom"&&S){let E=S.trim();return!E.startsWith("http://")&&!E.startsWith("https://")&&(E=`https://${E}`),E.replace(/\/+$/,"")}return"https://login.salesforce.com"}function ch(){var m;return typeof chrome<"u"&&((m=chrome.identity)!=null&&m.getRedirectURL)?chrome.identity.getRedirectURL("oauth"):window.location.origin}async function rg(m){var oe;const S=await Bs(),E=m.clientId||S.clientId;if(!E)throw new Error("Client ID (Consumer Key) is required. Please provide your Salesforce External Client App or Connected App Consumer Key.");const o=$y(m.orgType,m.customDomain),_=ch(),M=Ky(),H=await Jy(M),Z=ky(),q=new URL(`${o}/services/oauth2/authorize`);if(q.searchParams.set("response_type","code"),q.searchParams.set("client_id",E),q.searchParams.set("redirect_uri",_),q.searchParams.set("code_challenge",H),q.searchParams.set("code_challenge_method","S256"),q.searchParams.set("state",Z),q.searchParams.set("scope","api refresh_token id web"),typeof chrome>"u"||!((oe=chrome.identity)!=null&&oe.launchWebAuthFlow))throw new Error("Chrome Identity API is not available in this environment.");const P=await new Promise((wt,Et)=>{chrome.identity.launchWebAuthFlow({url:q.toString(),interactive:!0},z=>{if(chrome.runtime.lastError){Et(new Error(chrome.runtime.lastError.message||"OAuth authorization flow cancelled or failed."));return}if(!z){Et(new Error("No response URL received from Salesforce authorization."));return}wt(z)})}),D=new URL(P),x=D.searchParams.get("state"),R=D.searchParams.get("code"),F=D.searchParams.get("error"),K=D.searchParams.get("error_description");if(F)throw new Error(`Salesforce authorization error: ${F} - ${K||"No details provided"}`);if(x!==Z)throw new Error("Security verification failed: OAuth state mismatch.");if(!R)throw new Error("No authorization code returned from Salesforce.");const tt=`${o}/services/oauth2/token`,L=new URLSearchParams({grant_type:"authorization_code",code:R,client_id:E,redirect_uri:_,code_verifier:M}),mt=await fetch(tt,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded",Accept:"application/json"},body:L.toString()});if(!mt.ok){const wt=await mt.text();throw new Error(`Token exchange failed (${mt.status}): ${wt}`)}const rt=await mt.json(),Qt=rt.access_token,vt=rt.instance_url,Ht=rt.refresh_token,Rt=rt.id;let $="",et="",kt="",$t="";if(Rt){const wt=Rt.split("/");wt.length>=2&&(et=wt[wt.length-1],$=wt[wt.length-2]);try{const Et=await fetch(Rt,{headers:{Authorization:`Bearer ${Qt}`,Accept:"application/json"}});if(Et.ok){const z=await Et.json();kt=z.username||"",$t=z.display_name||"",z.organization_id&&($=z.organization_id)}}catch{}}const ne={accessToken:Qt,refreshToken:Ht,instanceUrl:vt,issuedAt:Date.now(),tokenType:rt.token_type||"Bearer"};await Nm(ne);const Lt={orgId:$||"unknown_org",instanceUrl:vt,loginUrl:o,orgType:m.orgType,orgAlias:$t||kt||vt.replace(/^https?:\/\//,""),username:kt||et,connectedAt:new Date().toISOString(),clientId:E};return await iy(Lt),Lt}async function dg(){const m=await cy();if(!m||!m.refreshToken)throw new Error("No refresh token available to refresh session.");const S=await Bs();if(!S.clientId)throw new Error("Client ID is required for token refresh.");const E=`${m.instanceUrl}/services/oauth2/token`,o=new URLSearchParams({grant_type:"refresh_token",refresh_token:m.refreshToken,client_id:S.clientId}),_=await fetch(E,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded",Accept:"application/json"},body:o.toString()});if(!_.ok)throw new Error(`Token refresh failed (${_.status})`);const M=await _.json(),H={...m,accessToken:M.access_token,issuedAt:Date.now()};return await Nm(H),M.access_token}const mn="forcelens_ai_config",xl={preferredProvider:"chrome-builtin",ollamaEndpoint:"http://localhost:11434",ollamaModel:"llama3:latest",openaiModel:"gpt-4o-mini",anthropicModel:"claude-3-5-sonnet-latest",geminiModel:"gemini-flash-lite-latest"};let qs={...xl};async function fh(){let m={...xl};try{if(typeof chrome<"u"&&chrome.storage&&chrome.storage.local){const S=await chrome.storage.local.get(mn);S&&S[mn]&&(m={...xl,...S[mn]})}else if(typeof localStorage<"u"){const S=localStorage.getItem(mn);S&&(m={...xl,...JSON.parse(S)})}else m={...qs}}catch{m={...qs}}return(m.geminiModel==="gemini-1.5-flash"||m.geminiModel==="models/gemini-1.5-flash")&&(m.geminiModel="gemini-flash-lite-latest"),m}async function Fy(m){const E={...await fh(),...m};qs=E;try{typeof chrome<"u"&&chrome.storage&&chrome.storage.local?await chrome.storage.local.set({[mn]:E}):typeof localStorage<"u"&&localStorage.setItem(mn,JSON.stringify(E))}catch(o){console.error("Failed to save AI configuration:",o)}}async function Iy(){try{const m=(typeof window<"u"?window.ai:void 0)||(typeof globalThis<"u"?globalThis.ai:void 0);if(!m||!m.languageModel)return{available:!1,status:"unsupported",message:"Chrome Built-In AI is not enabled or not supported in this browser version. (Enable flags in chrome://flags/#prompt-api-for-gemini-nano)"};if(typeof m.languageModel.capabilities=="function"){const S=await m.languageModel.capabilities();if(S.available==="readily")return{available:!0,status:"ready",message:"Chrome Built-In AI (Gemini Nano) is ready for zero-latency, on-device analysis."};if(S.available==="after-download")return{available:!0,status:"downloadable",message:"Gemini Nano model download is needed. It will download automatically on first use."}}if(typeof m.languageModel.create=="function")return{available:!0,status:"ready",message:"Chrome Built-In AI (Prompt API) detected and ready."}}catch(m){return{available:!1,status:"unsupported",message:m instanceof Error?m.message:"Error inspecting Chrome Built-in AI"}}return{available:!1,status:"unsupported",message:"Chrome Built-In AI is not available. Use 1-Click Launchers or configure Ollama/API Keys in Settings."}}async function Wy(m){var o;const S=(typeof window<"u"?window.ai:void 0)||(typeof globalThis<"u"?globalThis.ai:void 0);if(!((o=S==null?void 0:S.languageModel)!=null&&o.create))throw new Error("Chrome Built-In AI is not supported on this device/browser.");const E=await S.languageModel.create({systemPrompt:"You are an expert Salesforce Certified Technical Architect (CTA) and Security Engineer. Analyze the verified Salesforce REST API signals and explain access provenance and remediation clearly."});try{return await E.prompt(m)}finally{E&&typeof E.destroy=="function"&&E.destroy()}}async function Py(m="http://localhost:11434"){const S=m.replace(/\/+$/,"");try{const E=await fetch(`${S}/api/tags`,{method:"GET",headers:{"Content-Type":"application/json"}});if(!E.ok)return{ok:!1,models:[],error:`Ollama returned HTTP ${E.status}`};const o=await E.json();return{ok:!0,models:Array.isArray(o.models)?o.models.map(M=>M.name):[]}}catch(E){return{ok:!1,models:[],error:E instanceof Error?E.message:"Cannot reach Ollama at "+S}}}async function tg(m,S="http://localhost:11434",E="llama3:latest"){const o=S.replace(/\/+$/,""),_=await fetch(`${o}/api/generate`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:E||"llama3:latest",prompt:m,options:{temperature:.1},stream:!1})});if(!_.ok){if(_.status===403)throw new Error('Ollama returned HTTP 403 (Forbidden). Ollama blocked the Chrome Extension origin. Run in Terminal: launchctl setenv OLLAMA_ORIGINS "*" && killall Ollama ollama && open -a Ollama');const H=await _.text().catch(()=>"");throw new Error(`Ollama request failed (HTTP ${_.status}): ${H||_.statusText}`)}return(await _.json()).response||"No response returned from Ollama."}async function eg(m,S="http://localhost:11434",E="llama3:latest"){var M;const o=S.replace(/\/+$/,"");try{const H=await fetch(`${o}/api/chat`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:E||"llama3:latest",messages:m.map(Z=>({role:Z.role,content:Z.content})),options:{temperature:.1},stream:!1})});if(H.ok){const Z=await H.json();return((M=Z.message)==null?void 0:M.content)||Z.response||""}if(H.status===403)throw new Error('Ollama returned HTTP 403 (Forbidden). Ollama blocked the Chrome Extension origin. Run in Terminal: launchctl setenv OLLAMA_ORIGINS "*" && killall Ollama ollama && open -a Ollama')}catch{}const _=m.map(H=>`${H.role==="user"?"User":"Assistant"}: ${H.content}`).join(`
+ */const nh={name:"zap",size:24,node:[["path",{d:"M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z",key:"1v7up4"}]]};nh.node;const Zy=Nt(nh),fg = ({
+  connection: m,
+  onOpenConnect: S,
+  onDisconnect: E,
+  onOpenSettings: o,
+  onOpenExport: _,
+  onOpenAi: M,
+  onOpenSidePanel: O,
+  isPopup: H = false
+}) => {
+  const [copiedSession, setCopiedSession] = ut.useState(false);
+
+  const Z = () => {
+    if (O) {
+      O();
+      return;
+    }
+    if (typeof chrome !== "undefined") {
+      chrome.tabs && chrome.tabs.query
+        ? chrome.tabs.query({ active: true, lastFocusedWindow: true }, tabs => {
+            var tb = tabs && tabs[0],
+              w = tb == null ? void 0 : tb.windowId,
+              t = tb == null ? void 0 : tb.id;
+            w !== void 0 && chrome.sidePanel && chrome.sidePanel.open
+              ? chrome.sidePanel
+                  .open({ windowId: w })
+                  .then(() => window.close())
+                  .catch(() =>
+                    chrome.runtime.sendMessage(
+                      { type: "OPEN_SIDEPANEL", windowId: w, tabId: t },
+                      () => setTimeout(() => window.close(), 150)
+                    )
+                  )
+              : chrome.runtime.sendMessage(
+                  { type: "OPEN_SIDEPANEL", windowId: w, tabId: t },
+                  () => setTimeout(() => window.close(), 150)
+                );
+          })
+        : chrome.runtime &&
+          chrome.runtime.sendMessage &&
+          chrome.runtime.sendMessage({ type: "OPEN_SIDEPANEL" }, () =>
+            setTimeout(() => window.close(), 150)
+          );
+    }
+  };
+
+  // Full name resolution:
+  let userFullName = "";
+  if (m) {
+    userFullName =
+      m.displayName ||
+      m.fullName ||
+      (m.orgAlias && m.orgAlias.includes(" • ")
+        ? m.orgAlias.split(" • ")[1].trim()
+        : "") ||
+      m.username ||
+      "User";
+  }
+
+  return f.jsxs("header", {
+    className:
+      "bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shadow-sm sticky top-0 z-30",
+    children: [
+      f.jsxs("div", {
+        className: "flex items-center space-x-2.5",
+        children: [
+          f.jsx("div", {
+            className:
+              "w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm ring-2 ring-blue-100",
+            children: f.jsx(Ly, { className: "w-5 h-5 text-white stroke-[2.2]" })
+          }),
+          f.jsxs("div", {
+            children: [
+              f.jsx("h1", {
+                className:
+                  "text-base font-bold text-slate-900 tracking-tight leading-tight",
+                children: "ForceLens"
+              }),
+              f.jsx("p", {
+                className:
+                  "text-[11px] text-slate-500 font-medium leading-none mt-0.5",
+                children: "Salesforce Record Access Explainer"
+              })
+            ]
+          })
+        ]
+      }),
+      f.jsxs("div", {
+        className: "flex items-center flex-wrap gap-1.5",
+        children: [
+          m
+            ? f.jsxs(f.Fragment, {
+                children: [
+                  /* Separate User Badge: Full name displayed, username in hover text (title) */
+                  f.jsxs("div", {
+                    className:
+                      "flex items-center bg-slate-50 border border-slate-200 rounded-md px-2 py-1 space-x-1.5 text-xs text-slate-700 shadow-2xs",
+                    title: m.username || "",
+                    children: [
+                      f.jsxs("svg", {
+                        xmlns: "http://www.w3.org/2000/svg",
+                        viewBox: "0 0 24 24",
+                        fill: "none",
+                        stroke: "currentColor",
+                        strokeWidth: "2",
+                        strokeLinecap: "round",
+                        strokeLinejoin: "round",
+                        className: "w-3.5 h-3.5 text-blue-600 shrink-0",
+                        children: [
+                          f.jsx("path", {
+                            d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"
+                          }),
+                          f.jsx("circle", { cx: "12", cy: "7", r: "4" })
+                        ]
+                      }),
+                      f.jsx("span", {
+                        className: "max-w-[120px] truncate font-medium",
+                        children: userFullName
+                      })
+                    ]
+                  }),
+                  /* Separate Copy Session URL Button: No alert, no title hover text, floating popup on click */
+                  f.jsxs("div", {
+                    className: "relative inline-flex items-center",
+                    children: [
+                      f.jsxs("button", {
+                        onClick: async () => {
+                          try {
+                            let frontdoorUrl = "";
+                            if (
+                              typeof chrome !== "undefined" &&
+                              chrome.storage &&
+                              chrome.storage.local
+                            ) {
+                              const res = await chrome.storage.local.get([
+                                "forcelens_oauth_tokens",
+                                "forcelens_org_connection"
+                              ]);
+                              const tok = res.forcelens_oauth_tokens,
+                                conn = res.forcelens_org_connection;
+                              if (tok && tok.accessToken) {
+                                const base = (
+                                  tok.instanceUrl ||
+                                  (conn && conn.instanceUrl) ||
+                                  ""
+                                ).replace(/\/+$/, "");
+                                const org = (conn && conn.orgId) || "";
+                                let sid = tok.accessToken;
+                                if (
+                                  org &&
+                                  !sid.startsWith(org) &&
+                                  !sid.startsWith("00D")
+                                )
+                                  sid = org + sid;
+                                frontdoorUrl =
+                                  base +
+                                  "/secur/frontdoor.jsp?sid=" +
+                                  encodeURIComponent(sid);
+                              }
+                            }
+                            if (
+                              !frontdoorUrl &&
+                              typeof sessionStorage !== "undefined"
+                            ) {
+                              const tokStr = sessionStorage.getItem(
+                                  "forcelens_oauth_tokens"
+                                ),
+                                connStr = localStorage.getItem(
+                                  "forcelens_org_connection"
+                                );
+                              if (tokStr) {
+                                const tok = JSON.parse(tokStr),
+                                  conn = connStr ? JSON.parse(connStr) : null;
+                                if (tok && tok.accessToken) {
+                                  const base = (
+                                    tok.instanceUrl ||
+                                    (conn && conn.instanceUrl) ||
+                                    ""
+                                  ).replace(/\/+$/, "");
+                                  const org = (conn && conn.orgId) || "";
+                                  let sid = tok.accessToken;
+                                  if (
+                                    org &&
+                                    !sid.startsWith(org) &&
+                                    !sid.startsWith("00D")
+                                  )
+                                    sid = org + sid;
+                                  frontdoorUrl =
+                                    base +
+                                    "/secur/frontdoor.jsp?sid=" +
+                                    encodeURIComponent(sid);
+                                }
+                              }
+                            }
+                            if (frontdoorUrl) {
+                              if (
+                                navigator.clipboard &&
+                                navigator.clipboard.writeText
+                              ) {
+                                await navigator.clipboard.writeText(
+                                  frontdoorUrl
+                                );
+                              } else {
+                                const ta = document.createElement("textarea");
+                                ta.value = frontdoorUrl;
+                                document.body.appendChild(ta);
+                                ta.select();
+                                document.execCommand("copy");
+                                document.body.removeChild(ta);
+                              }
+                              setCopiedSession(true);
+                              setTimeout(() => setCopiedSession(false), 2000);
+                            }
+                          } catch (err) {
+                            console.error(
+                              "Failed to copy frontdoor session URL:",
+                              err
+                            );
+                          }
+                        },
+                        className: copiedSession
+                          ? "inline-flex items-center px-2 py-1 rounded-md text-xs font-semibold border border-emerald-300 bg-emerald-50 text-emerald-700 transition-all shadow-2xs"
+                          : "inline-flex items-center px-2 py-1 rounded-md text-xs font-semibold border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 hover:border-blue-300 transition-all shadow-2xs",
+                        children: [
+                          copiedSession
+                            ? f.jsx("svg", {
+                                xmlns: "http://www.w3.org/2000/svg",
+                                viewBox: "0 0 24 24",
+                                fill: "none",
+                                stroke: "currentColor",
+                                strokeWidth: "2.5",
+                                strokeLinecap: "round",
+                                strokeLinejoin: "round",
+                                className:
+                                  "w-3.5 h-3.5 text-emerald-600 mr-1 shrink-0",
+                                children: f.jsx("polyline", {
+                                  points: "20 6 9 17 4 12"
+                                })
+                              })
+                            : f.jsxs("svg", {
+                                xmlns: "http://www.w3.org/2000/svg",
+                                viewBox: "0 0 24 24",
+                                fill: "none",
+                                stroke: "currentColor",
+                                strokeWidth: "2",
+                                strokeLinecap: "round",
+                                strokeLinejoin: "round",
+                                className:
+                                  "w-3.5 h-3.5 text-amber-500 mr-1 shrink-0",
+                                children: [
+                                  f.jsx("path", { d: "m2 21 9.6-9.6" }),
+                                  f.jsx("circle", {
+                                    cx: "18.5",
+                                    cy: "5.5",
+                                    r: "3.5"
+                                  }),
+                                  f.jsx("path", { d: "m15.5 8.5 2 2" }),
+                                  f.jsx("path", { d: "m13 11 2 2" })
+                                ]
+                              }),
+                          f.jsx("span", {
+                            children: copiedSession
+                              ? "Copied!"
+                              : "Copy Session URL"
+                          })
+                        ]
+                      }),
+                      copiedSession &&
+                        f.jsxs("div", {
+                          className:
+                            "absolute top-full mt-1.5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-medium px-2 py-1 rounded shadow-lg whitespace-nowrap z-50 flex items-center space-x-1 pointer-events-none animate-in fade-in duration-150",
+                          children: [
+                            f.jsx("svg", {
+                              xmlns: "http://www.w3.org/2000/svg",
+                              viewBox: "0 0 24 24",
+                              fill: "none",
+                              stroke: "currentColor",
+                              strokeWidth: "2.5",
+                              strokeLinecap: "round",
+                              strokeLinejoin: "round",
+                              className: "w-3 h-3 text-emerald-400 shrink-0",
+                              children: f.jsx("polyline", {
+                                points: "20 6 9 17 4 12"
+                              })
+                            }),
+                            f.jsx("span", {
+                              children: "Copied Session URL to Clipboard!"
+                            })
+                          ]
+                        })
+                    ]
+                  }),
+                  /* Separate Disconnect Button */
+                  f.jsx("button", {
+                    onClick: E,
+                    title: "Disconnect Org",
+                    className:
+                      "p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors",
+                    children: f.jsx(qy, { className: "w-3.5 h-3.5" })
+                  })
+                ]
+              })
+            : f.jsxs("button", {
+                onClick: S,
+                className:
+                  "inline-flex items-center px-2.5 py-1 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-md transition-colors",
+                children: [
+                  f.jsx(wy, { className: "w-3.5 h-3.5 mr-1" }),
+                  "Connect"
+                ]
+              }),
+          _ &&
+            f.jsx("button", {
+              onClick: _,
+              title: "Export Diagnostic Summary",
+              className:
+                "p-1.5 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-md transition-colors",
+              children: f.jsx(Ry, { className: "w-4 h-4" })
+            }),
+          M &&
+            f.jsx("button", {
+              onClick: M,
+              title: "Open AI Explainer (ChatGPT / Claude / Copilot)",
+              className:
+                "p-1.5 text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded-md transition-colors",
+              children: f.jsx(Gs, {
+                className: "w-4 h-4 text-amber-500 fill-current"
+              })
+            }),
+          f.jsx("button", {
+            onClick: o,
+            title: "Settings & Credentials",
+            className:
+              "p-1.5 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-md transition-colors",
+            children: f.jsx(Gy, { className: "w-4 h-4" })
+          }),
+          H &&
+            f.jsx("button", {
+              onClick: Z,
+              title: "Open in Side Panel",
+              className:
+                "p-1.5 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-md transition-colors ml-1",
+              children: f.jsx(qm, { className: "w-4 h-4" })
+            })
+        ]
+      })
+    ]
+  });
+},sg = ({ context: m, onRefresh: S, onManualContextChange: E }) => {
+  const [o, _] = ut.useState(false);
+  const [M, H] = ut.useState(false);
+  const [Z, q] = ut.useState((m == null ? void 0 : m.recordId) || "");
+  const [P, D] = ut.useState((m == null ? void 0 : m.objectApiName) || "");
+  const [manualRt, setManualRt] = ut.useState(
+    (m == null ? void 0 : m.recordTypeName) || ""
+  );
+
+  // Auto-fetch RecordType and Record Name via Salesforce REST API if missing
+  ut.useEffect(() => {
+    if (!m || !m.recordId || m.recordTypeName) return;
+    let active = true;
+    (async () => {
+      try {
+        let tok = null,
+          conn = null;
+        if (
+          typeof chrome !== "undefined" &&
+          chrome.storage &&
+          chrome.storage.local
+        ) {
+          const res = await chrome.storage.local.get([
+            "forcelens_oauth_tokens",
+            "forcelens_org_connection"
+          ]);
+          tok = res.forcelens_oauth_tokens;
+          conn = res.forcelens_org_connection;
+        } else if (typeof sessionStorage !== "undefined") {
+          const tStr = sessionStorage.getItem("forcelens_oauth_tokens"),
+            cStr = localStorage.getItem("forcelens_org_connection");
+          tok = tStr ? JSON.parse(tStr) : null;
+          conn = cStr ? JSON.parse(cStr) : null;
+        }
+        if (!tok || !tok.accessToken) return;
+        const base = (
+          tok.instanceUrl ||
+          (conn && conn.instanceUrl) ||
+          ""
+        ).replace(/\/+$/, "");
+        if (!base) return;
+        const obj =
+          m.objectApiName && !m.objectApiName.startsWith("Unknown")
+            ? m.objectApiName
+            : "";
+        if (!obj) return;
+
+        const r = await fetch(
+          `${base}/services/data/v60.0/sobjects/${obj}/${m.recordId}`,
+          {
+            headers: {
+              Authorization: `Bearer ${tok.accessToken}`,
+              Accept: "application/json"
+            }
+          }
+        );
+        if (!r.ok) return;
+        const data = await r.json();
+        if (!active) return;
+
+        const rtName =
+          data.RecordType && data.RecordType.Name
+            ? data.RecordType.Name
+            : null;
+        const recName =
+          data.Name ||
+          data.Subject ||
+          data.CaseNumber ||
+          data.Title ||
+          m.recordName;
+        if (rtName || (recName && recName !== m.recordName)) {
+          E &&
+            E({
+              ...m,
+              recordName: recName || m.recordName,
+              recordTypeName: rtName || m.recordTypeName
+            });
+        }
+      } catch {}
+    })();
+    return () => {
+      active = false;
+    };
+  }, [m == null ? void 0 : m.recordId, m == null ? void 0 : m.objectApiName]);
+
+  const x = () => {
+    m != null &&
+      m.recordId &&
+      (navigator.clipboard.writeText(m.recordId), _(!0), setTimeout(() => _(!1), 2e3));
+  };
+
+  const R = F => {
+    if ((F.preventDefault(), !Z.trim())) return;
+    const K = Z.trim(),
+      tt = P.trim() || "Record";
+    E({
+      recordId: K,
+      objectApiName: tt,
+      url: `https://lightning.force.com/lightning/r/${tt}/${K}/view`,
+      recordName: `Manual Record (${K})`,
+      recordTypeName: manualRt.trim() || void 0
+    });
+    H(!1);
+  };
+
+  return f.jsxs("div", {
+    className: "bg-white rounded-lg border border-slate-200 p-3.5 shadow-sm",
+    children: [
+      f.jsxs("div", {
+        className: "flex items-center justify-between mb-2",
+        children: [
+          f.jsxs("div", {
+            className: "flex items-center space-x-2",
+            children: [
+              f.jsx(Dy, { className: "w-4 h-4 text-blue-600" }),
+              f.jsx("span", {
+                className:
+                  "text-xs font-bold text-slate-700 uppercase tracking-wider",
+                children: "Record Context"
+              })
+            ]
+          }),
+          f.jsxs("div", {
+            className: "flex items-center space-x-1",
+            children: [
+              f.jsxs("button", {
+                onClick: () => H(!M),
+                className:
+                  "text-[11px] text-slate-500 hover:text-blue-600 px-1.5 py-0.5 rounded hover:bg-slate-100 flex items-center transition-colors",
+                title: "Specify or override record ID manually",
+                children: [
+                  f.jsx(By, { className: "w-3 h-3 mr-1" }),
+                  M ? "Cancel" : "Change"
+                ]
+              }),
+              f.jsx("button", {
+                onClick: S,
+                className:
+                  "text-[11px] text-slate-500 hover:text-blue-600 px-1.5 py-0.5 rounded hover:bg-slate-100 flex items-center transition-colors",
+                title: "Re-detect from active browser tab",
+                children: f.jsx($m, { className: "w-3 h-3" })
+              })
+            ]
+          })
+        ]
+      }),
+      M
+        ? f.jsxs("form", {
+            onSubmit: R,
+            className: "space-y-2 mt-2 pt-2 border-t border-slate-100",
+            children: [
+              f.jsxs("div", {
+                children: [
+                  f.jsx("label", {
+                    className:
+                      "block text-[11px] font-medium text-slate-600 mb-0.5",
+                    children: "Salesforce Record ID (15 or 18 chars)"
+                  }),
+                  f.jsx("input", {
+                    type: "text",
+                    placeholder: "e.g. 5007Q00000abc12345",
+                    value: Z,
+                    onChange: F => q(F.target.value),
+                    className:
+                      "w-full text-xs px-2.5 py-1.5 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 font-mono",
+                    required: !0
+                  })
+                ]
+              }),
+              f.jsxs("div", {
+                children: [
+                  f.jsx("label", {
+                    className:
+                      "block text-[11px] font-medium text-slate-600 mb-0.5",
+                    children: "Object API Name"
+                  }),
+                  f.jsx("input", {
+                    type: "text",
+                    placeholder: "e.g. Case, Account, Custom_Object__c",
+                    value: P,
+                    onChange: F => D(F.target.value),
+                    className:
+                      "w-full text-xs px-2.5 py-1.5 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 font-mono"
+                  })
+                ]
+              }),
+              f.jsxs("div", {
+                children: [
+                  f.jsx("label", {
+                    className:
+                      "block text-[11px] font-medium text-slate-600 mb-0.5",
+                    children: "Record Type Name (Optional)"
+                  }),
+                  f.jsx("input", {
+                    type: "text",
+                    placeholder: "e.g. Enterprise Escalation, Customer Support",
+                    value: manualRt,
+                    onChange: F => setManualRt(F.target.value),
+                    className:
+                      "w-full text-xs px-2.5 py-1.5 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 font-sans"
+                  })
+                ]
+              }),
+              f.jsxs("div", {
+                className: "flex justify-end space-x-2 pt-1",
+                children: [
+                  f.jsx("button", {
+                    type: "button",
+                    onClick: () => H(!1),
+                    className:
+                      "px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-100 rounded",
+                    children: "Cancel"
+                  }),
+                  f.jsxs("button", {
+                    type: "submit",
+                    className:
+                      "px-3 py-1 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded flex items-center",
+                    children: [
+                      "Apply Context",
+                      f.jsx(Am, { className: "w-3 h-3 ml-1" })
+                    ]
+                  })
+                ]
+              })
+            ]
+          })
+        : m
+        ? f.jsxs("div", {
+            className: "space-y-1.5",
+            children: [
+              f.jsxs("div", {
+                className: "flex items-center space-x-2",
+                children: [
+                  f.jsx("span", {
+                    className:
+                      "inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 font-mono",
+                    children: m.objectApiName
+                  }),
+                  f.jsxs("div", {
+                    className:
+                      "flex items-center bg-slate-100 rounded px-2 py-0.5 font-mono text-[11px] text-slate-700 space-x-1.5",
+                    children: [
+                      f.jsx("span", { children: m.recordId }),
+                      f.jsx("button", {
+                        onClick: x,
+                        title: "Copy Record ID",
+                        className: "text-slate-400 hover:text-slate-700",
+                        children: o
+                          ? f.jsx(Gi, {
+                              className: "w-3 h-3 text-emerald-600"
+                            })
+                          : f.jsx(Rm, { className: "w-3 h-3" })
+                      })
+                    ]
+                  }),
+                  m.url &&
+                    f.jsx("a", {
+                      href: m.url,
+                      target: "_blank",
+                      rel: "noreferrer",
+                      title: "Open in Salesforce",
+                      className: "text-slate-400 hover:text-blue-600 ml-auto",
+                      children: f.jsx(qm, { className: "w-3.5 h-3.5" })
+                    })
+                ]
+              }),
+              (m.recordName || m.recordTypeName) &&
+                f.jsxs("div", {
+                  className: "flex items-center flex-wrap gap-1.5 pt-0.5",
+                  children: [
+                    m.recordName &&
+                      f.jsx("span", {
+                        className:
+                          "text-xs font-semibold text-slate-800 leading-snug",
+                        children: m.recordName
+                      }),
+                    m.recordTypeName &&
+                      f.jsxs("span", {
+                        className:
+                          "inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200/80 shadow-2xs",
+                        title: "Record Type: " + m.recordTypeName,
+                        children: [
+                          f.jsx("span", {
+                            className:
+                              "w-1.5 h-1.5 rounded-full bg-purple-500 mr-1 shrink-0"
+                          }),
+                          m.recordTypeName
+                        ]
+                      })
+                  ]
+                })
+            ]
+          })
+        : f.jsxs("div", {
+            className:
+              "text-center py-3 bg-slate-50 rounded border border-dashed border-slate-200",
+            children: [
+              f.jsx("p", {
+                className: "text-xs text-slate-500 font-medium",
+                children: "No active Salesforce record detected."
+              }),
+              f.jsxs("p", {
+                className: "text-[11px] text-slate-400 mt-0.5",
+                children: [
+                  "Open a Lightning record page, or click ",
+                  f.jsx("strong", { children: "Change" }),
+                  " above to enter manually."
+                ]
+              })
+            ]
+          })
+    ]
+  });
+},og=({isOpen:m,onClose:S,onConnect:E,onEnableMockMode:o,onAutoConnected:_,initialClientId:M=""})=>{const[H,Z]=ut.useState("production"),[q,P]=ut.useState(""),[D,x]=ut.useState(M),[R,F]=ut.useState(!1),[K,tt]=ut.useState(!1),[L,mt]=ut.useState(null);if(!m)return null;const rt=async()=>{mt(null),tt(!0);try{await uy()?(_&&_(),S()):mt("No active Salesforce session detected in open browser tabs. Please ensure you are logged into Salesforce in a tab.")}catch(vt){mt(vt instanceof Error?vt.message:"Auto-connection failed")}finally{tt(!1)}},Qt=async vt=>{vt.preventDefault(),mt(null),F(!0);try{await E(H,q,D),S()}catch(Ht){mt(Ht instanceof Error?Ht.message:"Authorization failed")}finally{F(!1)}};return f.jsx("div",{className:"fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-3",children:f.jsxs("div",{className:"bg-white rounded-xl shadow-xl border border-slate-200 max-w-md w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150",children:[f.jsxs("div",{className:"p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50",children:[f.jsxs("div",{className:"flex items-center space-x-2",children:[f.jsx(jm,{className:"w-5 h-5 text-blue-600"}),f.jsxs("div",{children:[f.jsx("h3",{className:"text-sm font-bold text-slate-900",children:"Connect Salesforce Org"}),f.jsx("p",{className:"text-[11px] text-slate-500 font-medium",children:"Automatic Tab Connection • Or OAuth 2.0 PKCE"})]})]}),f.jsx("button",{onClick:S,className:"p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-200 transition-colors",children:f.jsx(ws,{className:"w-4 h-4"})})]}),f.jsxs("div",{className:"p-4 space-y-4 text-xs",children:[L&&f.jsxs("div",{className:"p-2.5 bg-red-50 border border-red-200 rounded-md text-red-700 text-xs",children:[f.jsx("strong",{children:"Connection Notice:"})," ",L]}),f.jsxs("div",{className:"bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200/90 rounded-lg p-3 space-y-2",children:[f.jsx("div",{className:"flex items-start justify-between",children:f.jsxs("div",{children:[f.jsxs("span",{className:"font-bold text-slate-900 flex items-center text-xs",children:[f.jsx(Zy,{className:"w-4 h-4 text-amber-500 mr-1.5 fill-current"}),"Auto-Connect from Open Tab"]}),f.jsx("p",{className:"text-[11px] text-slate-600 mt-0.5 leading-normal",children:"Connect instantly using your logged-in session in the active Salesforce tab (Salesforce Inspector mode)."})]})}),f.jsx("button",{type:"button",onClick:rt,disabled:K,className:"w-full py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-md shadow-sm flex items-center justify-center transition-colors disabled:opacity-50",children:K?f.jsxs(f.Fragment,{children:[f.jsx(Hs,{className:"w-3.5 h-3.5 mr-1.5 animate-spin"}),"Detecting Active Session..."]}):f.jsxs(f.Fragment,{children:[f.jsx(Cm,{className:"w-3.5 h-3.5 mr-1.5"}),"Connect from Active Salesforce Tab"]})})]}),f.jsxs("div",{className:"relative flex py-1 items-center",children:[f.jsx("div",{className:"flex-grow border-t border-slate-200"}),f.jsx("span",{className:"flex-shrink mx-3 text-[10px] uppercase font-bold text-slate-400 tracking-wider",children:"Or Connect via Connected App"}),f.jsx("div",{className:"flex-grow border-t border-slate-200"})]}),f.jsxs("form",{onSubmit:Qt,className:"space-y-3",children:[f.jsxs("div",{children:[f.jsx("label",{className:"block font-semibold text-slate-700 mb-1",children:"Select Org Type"}),f.jsxs("div",{className:"grid grid-cols-3 gap-2",children:[f.jsxs("button",{type:"button",onClick:()=>Z("production"),className:`py-1.5 px-2 rounded-lg border text-center font-medium transition-all ${H==="production"?"border-blue-600 bg-blue-50 text-blue-800 ring-1 ring-blue-500":"border-slate-200 hover:bg-slate-50 text-slate-700"}`,children:[f.jsx("div",{className:"font-bold text-xs",children:"Production / Dev"}),f.jsx("div",{className:"text-[9px] text-slate-400",children:"login.salesforce.com"})]}),f.jsxs("button",{type:"button",onClick:()=>Z("sandbox"),className:`py-1.5 px-2 rounded-lg border text-center font-medium transition-all ${H==="sandbox"?"border-blue-600 bg-blue-50 text-blue-800 ring-1 ring-blue-500":"border-slate-200 hover:bg-slate-50 text-slate-700"}`,children:[f.jsx("div",{className:"font-bold text-xs",children:"Sandbox"}),f.jsx("div",{className:"text-[9px] text-slate-400",children:"test.salesforce.com"})]}),f.jsxs("button",{type:"button",onClick:()=>Z("custom"),className:`py-1.5 px-2 rounded-lg border text-center font-medium transition-all ${H==="custom"?"border-blue-600 bg-blue-50 text-blue-800 ring-1 ring-blue-500":"border-slate-200 hover:bg-slate-50 text-slate-700"}`,children:[f.jsx("div",{className:"font-bold text-xs",children:"Custom Domain"}),f.jsx("div",{className:"text-[9px] text-slate-400",children:"My Domain login"})]})]})]}),H==="custom"&&f.jsxs("div",{children:[f.jsx("label",{className:"block font-medium text-slate-700 mb-1",children:"Custom My Domain URL"}),f.jsxs("div",{className:"relative",children:[f.jsx(Uy,{className:"w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-400"}),f.jsx("input",{type:"text",placeholder:"https://yourcompany.my.salesforce.com",value:q,onChange:vt=>P(vt.target.value),className:"w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded-md focus:ring-1 focus:ring-blue-500 font-mono text-xs",required:!0})]})]}),f.jsxs("div",{children:[f.jsxs("div",{className:"flex items-center justify-between mb-1",children:[f.jsx("label",{className:"font-medium text-slate-700",children:"Consumer Key (Client ID)"}),f.jsx("span",{className:"text-[10px] text-slate-400 font-mono",children:"External Client App"})]}),f.jsxs("div",{className:"relative",children:[f.jsx(Us,{className:"w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-400"}),f.jsx("input",{type:"text",placeholder:"Paste Consumer Key / Client ID",value:D,onChange:vt=>x(vt.target.value),className:"w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded-md focus:ring-1 focus:ring-blue-500 font-mono text-xs",required:!0})]})]}),f.jsxs("div",{className:"pt-2 flex items-center justify-between border-t border-slate-100",children:[f.jsxs("button",{type:"button",onClick:()=>{o(),S()},className:"text-xs font-semibold text-blue-700 hover:text-blue-900 flex items-center py-1 px-2 rounded hover:bg-blue-50 transition-colors",children:[f.jsx(Gs,{className:"w-3.5 h-3.5 mr-1 text-amber-500"}),"Demo Mode"]}),f.jsx("button",{type:"submit",disabled:R,className:"px-3.5 py-1.5 font-semibold text-white bg-slate-800 hover:bg-slate-900 rounded-md shadow-sm disabled:opacity-50 flex items-center transition-colors",children:R?f.jsxs(f.Fragment,{children:[f.jsx(Hs,{className:"w-3.5 h-3.5 mr-1.5 animate-spin"}),"Connecting..."]}):f.jsxs(f.Fragment,{children:["Connect via OAuth",f.jsx(Am,{className:"w-3.5 h-3.5 ml-1.5"})]})})]})]})]})]})})};function uh(m){const S=new Uint8Array(m);let E="";for(let o=0;o<S.byteLength;o++)E+=String.fromCharCode(S[o]);return btoa(E).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}function ih(m=48){const S=new Uint8Array(m);return crypto.getRandomValues(S),uh(S.buffer).slice(0,m)}function Ky(){return ih(64)}async function Jy(m){const E=new TextEncoder().encode(m),o=await crypto.subtle.digest("SHA-256",E);return uh(o)}function ky(){return ih(32)}function $y(m,S){if(m==="sandbox")return"https://test.salesforce.com";if(m==="custom"&&S){let E=S.trim();return!E.startsWith("http://")&&!E.startsWith("https://")&&(E=`https://${E}`),E.replace(/\/+$/,"")}return"https://login.salesforce.com"}function ch(){var m;return typeof chrome<"u"&&((m=chrome.identity)!=null&&m.getRedirectURL)?chrome.identity.getRedirectURL("oauth"):window.location.origin}async function rg(m){var oe;const S=await Bs(),E=m.clientId||S.clientId;if(!E)throw new Error("Client ID (Consumer Key) is required. Please provide your Salesforce External Client App or Connected App Consumer Key.");const o=$y(m.orgType,m.customDomain),_=ch(),M=Ky(),H=await Jy(M),Z=ky(),q=new URL(`${o}/services/oauth2/authorize`);if(q.searchParams.set("response_type","code"),q.searchParams.set("client_id",E),q.searchParams.set("redirect_uri",_),q.searchParams.set("code_challenge",H),q.searchParams.set("code_challenge_method","S256"),q.searchParams.set("state",Z),q.searchParams.set("scope","api refresh_token id web"),typeof chrome>"u"||!((oe=chrome.identity)!=null&&oe.launchWebAuthFlow))throw new Error("Chrome Identity API is not available in this environment.");const P=await new Promise((wt,Et)=>{chrome.identity.launchWebAuthFlow({url:q.toString(),interactive:!0},z=>{if(chrome.runtime.lastError){Et(new Error(chrome.runtime.lastError.message||"OAuth authorization flow cancelled or failed."));return}if(!z){Et(new Error("No response URL received from Salesforce authorization."));return}wt(z)})}),D=new URL(P),x=D.searchParams.get("state"),R=D.searchParams.get("code"),F=D.searchParams.get("error"),K=D.searchParams.get("error_description");if(F)throw new Error(`Salesforce authorization error: ${F} - ${K||"No details provided"}`);if(x!==Z)throw new Error("Security verification failed: OAuth state mismatch.");if(!R)throw new Error("No authorization code returned from Salesforce.");const tt=`${o}/services/oauth2/token`,L=new URLSearchParams({grant_type:"authorization_code",code:R,client_id:E,redirect_uri:_,code_verifier:M}),mt=await fetch(tt,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded",Accept:"application/json"},body:L.toString()});if(!mt.ok){const wt=await mt.text();throw new Error(`Token exchange failed (${mt.status}): ${wt}`)}const rt=await mt.json(),Qt=rt.access_token,vt=rt.instance_url,Ht=rt.refresh_token,Rt=rt.id;let $="",et="",kt="",$t="";if(Rt){const wt=Rt.split("/");wt.length>=2&&(et=wt[wt.length-1],$=wt[wt.length-2]);try{const Et=await fetch(Rt,{headers:{Authorization:`Bearer ${Qt}`,Accept:"application/json"}});if(Et.ok){const z=await Et.json();kt=z.username||"",$t=z.display_name||"",z.organization_id&&($=z.organization_id)}}catch{}}const ne={accessToken:Qt,refreshToken:Ht,instanceUrl:vt,issuedAt:Date.now(),tokenType:rt.token_type||"Bearer"};await Nm(ne);const Lt={orgId:$||"unknown_org",instanceUrl:vt,loginUrl:o,orgType:m.orgType,orgAlias:$t||kt||vt.replace(/^https?:\/\//,""),username:kt||et,connectedAt:new Date().toISOString(),clientId:E};return await iy(Lt),Lt}async function dg(){const m=await cy();if(!m||!m.refreshToken)throw new Error("No refresh token available to refresh session.");const S=await Bs();if(!S.clientId)throw new Error("Client ID is required for token refresh.");const E=`${m.instanceUrl}/services/oauth2/token`,o=new URLSearchParams({grant_type:"refresh_token",refresh_token:m.refreshToken,client_id:S.clientId}),_=await fetch(E,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded",Accept:"application/json"},body:o.toString()});if(!_.ok)throw new Error(`Token refresh failed (${_.status})`);const M=await _.json(),H={...m,accessToken:M.access_token,issuedAt:Date.now()};return await Nm(H),M.access_token}const mn="forcelens_ai_config",xl={preferredProvider:"chrome-builtin",ollamaEndpoint:"http://localhost:11434",ollamaModel:"llama3:latest",openaiModel:"gpt-4o-mini",anthropicModel:"claude-3-5-sonnet-latest",geminiModel:"gemini-flash-lite-latest"};let qs={...xl};async function fh(){let m={...xl};try{if(typeof chrome<"u"&&chrome.storage&&chrome.storage.local){const S=await chrome.storage.local.get(mn);S&&S[mn]&&(m={...xl,...S[mn]})}else if(typeof localStorage<"u"){const S=localStorage.getItem(mn);S&&(m={...xl,...JSON.parse(S)})}else m={...qs}}catch{m={...qs}}return(m.geminiModel==="gemini-1.5-flash"||m.geminiModel==="models/gemini-1.5-flash")&&(m.geminiModel="gemini-flash-lite-latest"),m}async function Fy(m){const E={...await fh(),...m};qs=E;try{typeof chrome<"u"&&chrome.storage&&chrome.storage.local?await chrome.storage.local.set({[mn]:E}):typeof localStorage<"u"&&localStorage.setItem(mn,JSON.stringify(E))}catch(o){console.error("Failed to save AI configuration:",o)}}async function Iy(){try{const m=(typeof window<"u"?window.ai:void 0)||(typeof globalThis<"u"?globalThis.ai:void 0);if(!m||!m.languageModel)return{available:!1,status:"unsupported",message:"Chrome Built-In AI is not enabled or not supported in this browser version. (Enable flags in chrome://flags/#prompt-api-for-gemini-nano)"};if(typeof m.languageModel.capabilities=="function"){const S=await m.languageModel.capabilities();if(S.available==="readily")return{available:!0,status:"ready",message:"Chrome Built-In AI (Gemini Nano) is ready for zero-latency, on-device analysis."};if(S.available==="after-download")return{available:!0,status:"downloadable",message:"Gemini Nano model download is needed. It will download automatically on first use."}}if(typeof m.languageModel.create=="function")return{available:!0,status:"ready",message:"Chrome Built-In AI (Prompt API) detected and ready."}}catch(m){return{available:!1,status:"unsupported",message:m instanceof Error?m.message:"Error inspecting Chrome Built-in AI"}}return{available:!1,status:"unsupported",message:"Chrome Built-In AI is not available. Use 1-Click Launchers or configure Ollama/API Keys in Settings."}}async function Wy(m){var o;const S=(typeof window<"u"?window.ai:void 0)||(typeof globalThis<"u"?globalThis.ai:void 0);if(!((o=S==null?void 0:S.languageModel)!=null&&o.create))throw new Error("Chrome Built-In AI is not supported on this device/browser.");const E=await S.languageModel.create({systemPrompt:"You are an expert Salesforce Certified Technical Architect (CTA) and Security Engineer. Analyze the verified Salesforce REST API signals and explain access provenance and remediation clearly."});try{return await E.prompt(m)}finally{E&&typeof E.destroy=="function"&&E.destroy()}}async function Py(m="http://localhost:11434"){const S=m.replace(/\/+$/,"");try{const E=await fetch(`${S}/api/tags`,{method:"GET",headers:{"Content-Type":"application/json"}});if(!E.ok)return{ok:!1,models:[],error:`Ollama returned HTTP ${E.status}`};const o=await E.json();return{ok:!0,models:Array.isArray(o.models)?o.models.map(M=>M.name):[]}}catch(E){return{ok:!1,models:[],error:E instanceof Error?E.message:"Cannot reach Ollama at "+S}}}async function tg(m,S="http://localhost:11434",E="llama3:latest"){const o=S.replace(/\/+$/,""),_=await fetch(`${o}/api/generate`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:E||"llama3:latest",prompt:m,options:{temperature:.1},stream:!1})});if(!_.ok){if(_.status===403)throw new Error('Ollama returned HTTP 403 (Forbidden). Ollama blocked the Chrome Extension origin. Run in Terminal: launchctl setenv OLLAMA_ORIGINS "*" && killall Ollama ollama && open -a Ollama');const H=await _.text().catch(()=>"");throw new Error(`Ollama request failed (HTTP ${_.status}): ${H||_.statusText}`)}return(await _.json()).response||"No response returned from Ollama."}async function eg(m,S="http://localhost:11434",E="llama3:latest"){var M;const o=S.replace(/\/+$/,"");try{const H=await fetch(`${o}/api/chat`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:E||"llama3:latest",messages:m.map(Z=>({role:Z.role,content:Z.content})),options:{temperature:.1},stream:!1})});if(H.ok){const Z=await H.json();return((M=Z.message)==null?void 0:M.content)||Z.response||""}if(H.status===403)throw new Error('Ollama returned HTTP 403 (Forbidden). Ollama blocked the Chrome Extension origin. Run in Terminal: launchctl setenv OLLAMA_ORIGINS "*" && killall Ollama ollama && open -a Ollama')}catch{}const _=m.map(H=>`${H.role==="user"?"User":"Assistant"}: ${H.content}`).join(`
 
 `)+`
 
@@ -249,4 +910,4 @@ Assistant:`;return tg(_,S,E)}async function lg(m,S,E="gpt-4o-mini"){var M,H,Z,q;
 
 `)+`
 
-Assistant:`;return{text:await Wy(o),provider:"chrome-builtin",modelUsed:"Gemini Nano (On-Device)"}}case"ollama":return{text:await eg(m,S.ollamaEndpoint,S.ollamaModel),provider:"ollama",modelUsed:`Ollama (${S.ollamaModel||"llama3"})`};case"openai":return{text:await lg(m,S.openaiApiKey||"",S.openaiModel),provider:"openai",modelUsed:S.openaiModel||"gpt-4o-mini"};case"anthropic":return{text:await ag(m,S.anthropicApiKey||"",S.anthropicModel),provider:"anthropic",modelUsed:S.anthropicModel||"claude-3-5-sonnet"};case"gemini":return{text:await ng(m,S.geminiApiKey||"",S.geminiModel),provider:"gemini",modelUsed:S.geminiModel||"gemini-flash-lite-latest"};case"web-launchers":default:throw new Error("Web Launchers provider does not execute directly inside extension. Use 1-Click Launchers.")}}catch(o){const _=o instanceof Error?o.message:String(o);return{text:"",provider:E,error:_}}}const hg=({isOpen:m,onClose:S,isMockMode:E,onToggleMockMode:o})=>{const[_,M]=ut.useState("salesforce"),[H,Z]=ut.useState(""),[q,P]=ut.useState(Ts),[D,x]=ut.useState(!1),[R,F]=ut.useState(!1),[K,tt]=ut.useState("chrome-builtin"),[L,mt]=ut.useState(xl.ollamaEndpoint||"http://localhost:11434"),[rt,Qt]=ut.useState(xl.ollamaModel||"llama3:latest"),[vt,Ht]=ut.useState(""),[Rt,$]=ut.useState(xl.openaiModel||"gpt-4o-mini"),[et,kt]=ut.useState(""),[$t,ne]=ut.useState(xl.anthropicModel||"claude-3-5-sonnet-latest"),[Lt,oe]=ut.useState(""),[wt,Et]=ut.useState(xl.geminiModel||"gemini-1.5-flash"),[z,X]=ut.useState({}),[B,bt]=ut.useState(null),[dt,re]=ut.useState(!1),[de,Me]=ut.useState(null),d=ch();if(ut.useEffect(()=>{m&&(Bs().then(O=>{Z(O.clientId||""),P(O.apiVersion||Ts)}),fh().then(O=>{tt(O.preferredProvider||"chrome-builtin"),mt(O.ollamaEndpoint||"http://localhost:11434"),Qt(O.ollamaModel||"llama3:latest"),Ht(O.openaiApiKey||""),$(O.openaiModel||"gpt-4o-mini"),kt(O.anthropicApiKey||""),ne(O.anthropicModel||"claude-3-5-sonnet-latest"),oe(O.geminiApiKey||""),Et(O.geminiModel||"gemini-1.5-flash")}),Iy().then(bt),Me(null))},[m]),!m)return null;const A=async O=>{O.preventDefault(),await fy({clientId:H.trim(),apiVersion:q.trim()||Ts}),await Fy({preferredProvider:K,ollamaEndpoint:L.trim(),ollamaModel:rt.trim(),openaiApiKey:vt.trim(),openaiModel:Rt.trim(),anthropicApiKey:et.trim(),anthropicModel:$t.trim(),geminiApiKey:Lt.trim(),geminiModel:wt.trim()}),F(!0),setTimeout(()=>{F(!1),S()},900)},Y=()=>{navigator.clipboard.writeText(d),x(!0),setTimeout(()=>x(!1),2e3)},G=async()=>{confirm("Are you sure you want to disconnect and clear stored tokens and settings?")&&(await sy(),window.location.reload())},st=async()=>{re(!0),Me(null);const O=await Py(L);re(!1),O.ok?(Me({ok:!0,message:`Connected! Available models: ${O.models.slice(0,3).join(", ")}${O.models.length>3?` (+${O.models.length-3} more)`:""}`}),O.models.length>0&&!O.models.includes(rt)&&Qt(O.models[0])):Me({ok:!1,message:O.error||"Connection failed"})},it=O=>{X(w=>({...w,[O]:!w[O]}))};return f.jsx("div",{className:"fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-3",children:f.jsxs("div",{className:"bg-white rounded-xl shadow-2xl border border-slate-200 max-w-lg w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150 max-h-[92vh] flex flex-col",children:[f.jsxs("div",{className:"p-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50",children:[f.jsxs("div",{className:"flex items-center space-x-2",children:[f.jsx(Xy,{className:"w-5 h-5 text-blue-600"}),f.jsxs("div",{children:[f.jsx("h3",{className:"text-sm font-bold text-slate-900",children:"ForceLens Settings"}),f.jsx("p",{className:"text-[11px] text-slate-500 font-medium",children:"Salesforce Session & AI Architecture"})]})]}),f.jsx("button",{onClick:S,className:"p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-200 transition-colors",children:f.jsx(ws,{className:"w-4 h-4"})})]}),f.jsxs("div",{className:"flex border-b border-slate-200 bg-slate-100/70 p-1 text-xs font-semibold gap-1",children:[f.jsxs("button",{type:"button",onClick:()=>M("salesforce"),className:`flex-1 py-1.5 px-3 rounded-lg flex items-center justify-center space-x-1.5 transition-all ${_==="salesforce"?"bg-white text-blue-700 shadow-xs":"text-slate-600 hover:text-slate-900"}`,children:[f.jsx(jm,{className:"w-3.5 h-3.5 text-blue-600"}),f.jsx("span",{children:"Salesforce & OAuth"})]}),f.jsxs("button",{type:"button",onClick:()=>M("ai"),className:`flex-1 py-1.5 px-3 rounded-lg flex items-center justify-center space-x-1.5 transition-all ${_==="ai"?"bg-white text-indigo-700 shadow-xs":"text-slate-600 hover:text-slate-900"}`,children:[f.jsx(My,{className:"w-3.5 h-3.5 text-indigo-600"}),f.jsx("span",{children:"AI & Local LLM"}),f.jsx("span",{className:"text-[9px] bg-indigo-100 text-indigo-800 px-1.5 py-0.2 rounded font-extrabold uppercase",children:"Phase 2"})]})]}),f.jsxs("form",{onSubmit:A,className:"flex-1 overflow-y-auto p-4 space-y-4 text-xs",children:[R&&f.jsxs("div",{className:"p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-800 text-xs flex items-center animate-in fade-in",children:[f.jsx(Gi,{className:"w-4 h-4 mr-1.5 text-emerald-600"}),"Settings saved successfully!"]}),_==="salesforce"&&f.jsxs("div",{className:"space-y-3.5",children:[f.jsxs("div",{className:"bg-blue-50/70 p-3 rounded-lg border border-blue-200",children:[f.jsxs("div",{className:"flex items-center justify-between mb-1",children:[f.jsxs("span",{className:"font-semibold text-blue-900 flex items-center",children:[f.jsx(Hy,{className:"w-3.5 h-3.5 mr-1 text-blue-600"}),"OAuth Callback URL (Redirect URI)"]}),f.jsxs("button",{type:"button",onClick:Y,className:"text-blue-700 hover:text-blue-900 text-[11px] font-semibold flex items-center",children:[D?f.jsx(Gi,{className:"w-3 h-3 mr-0.5 text-emerald-600"}):f.jsx(Rm,{className:"w-3 h-3 mr-0.5"}),"Copy URL"]})]}),f.jsx("div",{className:"p-1.5 bg-white border border-blue-200 rounded text-[11px] font-mono text-slate-700 break-all select-all",children:d}),f.jsx("p",{className:"text-[10px] text-blue-800 mt-1.5 leading-normal",children:"Add this callback URL to your Salesforce External Client App or Connected App OAuth settings if using manual login."})]}),f.jsxs("div",{children:[f.jsx("label",{className:"block font-semibold text-slate-700 mb-1",children:"Salesforce Client ID (Consumer Key)"}),f.jsxs("div",{className:"relative",children:[f.jsx(Us,{className:"w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-400"}),f.jsx("input",{type:"text",placeholder:"External Client App Consumer Key",value:H,onChange:O=>Z(O.target.value),className:"w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded-md focus:ring-1 focus:ring-blue-500 font-mono text-xs"})]})]}),f.jsxs("div",{children:[f.jsx("label",{className:"block font-semibold text-slate-700 mb-1",children:"Salesforce REST API Version"}),f.jsx("input",{type:"text",placeholder:"v60.0",value:q,onChange:O=>P(O.target.value),className:"w-full px-3 py-1.5 border border-slate-300 rounded-md focus:ring-1 focus:ring-blue-500 font-mono text-xs"})]}),f.jsxs("div",{className:"pt-2 border-t border-slate-200 flex items-center justify-between",children:[f.jsxs("div",{children:[f.jsxs("span",{className:"font-semibold text-slate-800 flex items-center text-xs",children:[f.jsx(Gs,{className:"w-3.5 h-3.5 mr-1 text-amber-500"}),"Demo / Sample Data Mode"]}),f.jsx("p",{className:"text-[10px] text-slate-500",children:"Explore ForceLens with simulated Case and permissions"})]}),f.jsx("button",{type:"button",onClick:()=>o(!E),className:`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${E?"bg-blue-600":"bg-slate-300"}`,children:f.jsx("span",{className:`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${E?"translate-x-4":"translate-x-0"}`})})]})]}),_==="ai"&&f.jsxs("div",{className:"space-y-4",children:[f.jsxs("div",{className:"p-3 bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 rounded-lg border border-indigo-200 space-y-1.5",children:[f.jsxs("div",{className:"flex items-center justify-between",children:[f.jsxs("span",{className:"font-bold text-xs text-indigo-950 flex items-center",children:[f.jsx(jy,{className:"w-3.5 h-3.5 mr-1.5 text-indigo-600"}),"Chrome Built-In AI (Prompt API / Gemini Nano)"]}),(B==null?void 0:B.status)==="ready"?f.jsx("span",{className:"inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200",children:"🟢 Ready (On-Device)"}):(B==null?void 0:B.status)==="downloadable"?f.jsx("span",{className:"inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200",children:"🟡 Download Needed"}):f.jsx("span",{className:"inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200",children:"⚪ Not Enabled"})]}),f.jsx("p",{className:"text-[11px] text-slate-600 leading-relaxed",children:(B==null?void 0:B.message)||"Inspecting browser capabilities..."}),f.jsxs("div",{className:"flex items-center text-[10px] text-indigo-700 font-semibold pt-1",children:[f.jsx(Qy,{className:"w-3.5 h-3.5 mr-1 text-emerald-600"}),"Default for regular users: Zero setup, zero latency, 100% on-device private."]})]}),f.jsxs("div",{children:[f.jsx("label",{className:"block font-bold text-slate-800 mb-1.5",children:"Default AI Execution Mode"}),f.jsx("div",{className:"grid grid-cols-2 gap-2",children:[{id:"chrome-builtin",label:"Chrome Built-in AI",desc:"On-device Gemini Nano (Zero setup)"},{id:"web-launchers",label:"1-Click Web Launchers",desc:"ChatGPT / Claude / Copilot (Zero setup)"},{id:"ollama",label:"Local LLM (Ollama)",desc:"100% Offline enterprise privacy"},{id:"openai",label:"OpenAI API",desc:"GPT-4o / GPT-4o-mini (BYOK)"},{id:"anthropic",label:"Anthropic Claude API",desc:"Claude 3.5 Sonnet (BYOK)"},{id:"gemini",label:"Google Gemini API",desc:"Gemini 1.5 Flash (BYOK)"}].map(O=>f.jsxs("label",{className:`p-2.5 rounded-lg border flex flex-col justify-between cursor-pointer transition-all ${K===O.id?"bg-indigo-50/70 border-indigo-500 shadow-xs":"bg-white border-slate-200 hover:border-slate-300"}`,children:[f.jsxs("div",{className:"flex items-start justify-between",children:[f.jsx("span",{className:"font-bold text-[11px] text-slate-900",children:O.label}),f.jsx("input",{type:"radio",name:"aiProvider",value:O.id,checked:K===O.id,onChange:()=>tt(O.id),className:"mt-0.5 text-indigo-600 focus:ring-indigo-500"})]}),f.jsx("span",{className:"text-[10px] text-slate-500 mt-1",children:O.desc})]},O.id))})]}),f.jsxs("div",{className:"p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-2.5",children:[f.jsxs("div",{className:"flex items-center justify-between",children:[f.jsxs("span",{className:"font-bold text-xs text-slate-800 flex items-center",children:[f.jsx(Yy,{className:"w-3.5 h-3.5 mr-1.5 text-slate-700"}),"Ollama Configuration (Local LLM)"]}),f.jsxs("button",{type:"button",onClick:st,disabled:dt,className:"text-[10px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2 py-0.5 rounded flex items-center cursor-pointer transition-all disabled:opacity-50",children:[dt?f.jsx(Hs,{className:"w-3 h-3 mr-1 animate-spin text-indigo-600"}):f.jsx($m,{className:"w-3 h-3 mr-1 text-indigo-600"}),"Test Connection"]})]}),f.jsxs("div",{className:"grid grid-cols-2 gap-2",children:[f.jsxs("div",{children:[f.jsx("label",{className:"block text-[10px] font-bold text-slate-600 mb-0.5",children:"Endpoint URL"}),f.jsx("input",{type:"text",placeholder:"http://localhost:11434",value:L,onChange:O=>mt(O.target.value),className:"w-full px-2.5 py-1 border border-slate-300 rounded font-mono text-[11px]"})]}),f.jsxs("div",{children:[f.jsx("label",{className:"block text-[10px] font-bold text-slate-600 mb-0.5",children:"Model Tag"}),f.jsx("input",{type:"text",placeholder:"llama3:latest",value:rt,onChange:O=>Qt(O.target.value),className:"w-full px-2.5 py-1 border border-slate-300 rounded font-mono text-[11px]"})]})]}),de&&f.jsxs("div",{className:`p-2 rounded text-[11px] flex items-center ${de.ok?"bg-emerald-50 text-emerald-800 border border-emerald-200":"bg-rose-50 text-rose-800 border border-rose-200"}`,children:[de.ok?f.jsx(Gi,{className:"w-3.5 h-3.5 mr-1.5 text-emerald-600 shrink-0"}):f.jsx(ws,{className:"w-3.5 h-3.5 mr-1.5 text-rose-600 shrink-0"}),f.jsx("span",{children:de.message})]})]}),f.jsxs("div",{className:"p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-3",children:[f.jsxs("div",{className:"flex items-center justify-between",children:[f.jsxs("span",{className:"font-bold text-xs text-slate-800 flex items-center",children:[f.jsx(Us,{className:"w-3.5 h-3.5 mr-1.5 text-amber-600"}),"Optional Cloud API Keys (BYOK)"]}),f.jsx("span",{className:"text-[10px] text-slate-400 font-medium",children:"Stored Locally"})]}),f.jsxs("div",{className:"space-y-1",children:[f.jsxs("div",{className:"flex items-center justify-between",children:[f.jsx("label",{className:"text-[10px] font-bold text-slate-700",children:"OpenAI API Key"}),f.jsx("button",{type:"button",onClick:()=>it("openai"),className:"text-slate-400 hover:text-slate-600",children:z.openai?f.jsx(js,{className:"w-3 h-3"}):f.jsx(Ds,{className:"w-3 h-3"})})]}),f.jsx("input",{type:z.openai?"text":"password",placeholder:"sk-...",value:vt,onChange:O=>Ht(O.target.value),className:"w-full px-2.5 py-1 border border-slate-300 rounded font-mono text-[11px]"})]}),f.jsxs("div",{className:"space-y-1",children:[f.jsxs("div",{className:"flex items-center justify-between",children:[f.jsx("label",{className:"text-[10px] font-bold text-slate-700",children:"Anthropic Claude API Key"}),f.jsx("button",{type:"button",onClick:()=>it("anthropic"),className:"text-slate-400 hover:text-slate-600",children:z.anthropic?f.jsx(js,{className:"w-3 h-3"}):f.jsx(Ds,{className:"w-3 h-3"})})]}),f.jsx("input",{type:z.anthropic?"text":"password",placeholder:"sk-ant-...",value:et,onChange:O=>kt(O.target.value),className:"w-full px-2.5 py-1 border border-slate-300 rounded font-mono text-[11px]"})]}),f.jsxs("div",{className:"space-y-1.5",children:[f.jsxs("div",{className:"flex items-center justify-between",children:[f.jsx("label",{className:"text-[10px] font-bold text-slate-700",children:"Google Gemini API Key"}),f.jsx("button",{type:"button",onClick:()=>it("gemini"),className:"text-slate-400 hover:text-slate-600",children:z.gemini?f.jsx(js,{className:"w-3 h-3"}):f.jsx(Ds,{className:"w-3 h-3"})})]}),f.jsx("input",{type:z.gemini?"text":"password",placeholder:"AQ... or AIzaSy... (Gemini Studio API Key)",value:Lt,onChange:O=>oe(O.target.value),className:"w-full px-2.5 py-1 border border-slate-300 rounded font-mono text-[11px]"}),f.jsxs("div",{children:[f.jsx("label",{className:"block text-[9px] font-bold text-slate-500 mb-0.5",children:"Gemini Model"}),f.jsx("div",{className:"flex space-x-1",children:f.jsxs("select",{value:wt,onChange:O=>Et(O.target.value),className:"flex-1 px-2 py-1 border border-slate-300 rounded text-[11px] bg-white font-mono",children:[f.jsx("option",{value:"gemini-flash-lite-latest",children:"gemini-flash-lite-latest (Recommended - Fast & Reliable)"}),f.jsx("option",{value:"gemini-flash-latest",children:"gemini-flash-latest (Standard)"}),f.jsx("option",{value:"gemini-2.5-pro",children:"gemini-2.5-pro (High Reasoning)"}),f.jsx("option",{value:"gemini-pro-latest",children:"gemini-pro-latest"})]})})]})]})]})]}),f.jsxs("div",{className:"pt-3 border-t border-slate-200 flex items-center justify-between",children:[f.jsxs("button",{type:"button",onClick:G,className:"text-red-600 hover:text-red-800 text-xs font-medium flex items-center",children:[f.jsx(Vy,{className:"w-3.5 h-3.5 mr-1"}),"Reset All Stored Data"]}),f.jsxs("div",{className:"flex space-x-2",children:[f.jsx("button",{type:"button",onClick:S,className:"px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded",children:"Cancel"}),f.jsx("button",{type:"submit",className:"px-4 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-md shadow-sm cursor-pointer",children:"Save Settings"})]})]})]})]})})},vg={recordId:"5007Q00000abc12345",objectApiName:"Case",recordName:"High Priority: Performance degradation on Enterprise API",url:"https://mycompany.lightning.force.com/lightning/r/Case/5007Q00000abc12345/view"},yg={orgId:"00D7Q000000DEMO001",instanceUrl:"https://mycompany.my.salesforce.com",loginUrl:"https://login.salesforce.com",orgType:"production",orgAlias:"Acme Corp Production (Demo)",username:"admin@acmecorp.com",connectedAt:new Date().toISOString(),clientId:"DemoForceLensExternalClientApp"},gg=[{id:"0057Q000000AlexDev",name:"Alex Rivera",username:"alex.rivera@acmecorp.com",email:"alex.rivera@acmecorp.com",isActive:!0,profileId:"00e7Q000000Standard",profileName:"Standard Support Agent",userRoleId:"00E7Q000000RoleT1",userRoleName:"Tier 1 Support Specialist",userType:"Standard",userPermissionsMarketingUser:!1,userPermissionsSupportUser:!0,userPermissionsKnowledgeUser:!1},{id:"0057Q000000SarahAdmin",name:"Sarah Chen",username:"sarah.chen@acmecorp.com",email:"sarah.chen@acmecorp.com",isActive:!0,profileId:"00e7Q000000SysAdmin",profileName:"System Administrator",userRoleId:"00E7Q000000RoleVP",userRoleName:"VP of Customer Success",userType:"Standard",userPermissionsMarketingUser:!0,userPermissionsSupportUser:!0,userPermissionsKnowledgeUser:!0},{id:"0057Q000000Contractor",name:"Jordan Taylor (Contractor)",username:"jordan.ext@acmecorp.com",email:"jordan.contractor@vendor.com",isActive:!0,profileId:"00e7Q000000Limited",profileName:"External Support Vendor",userRoleId:void 0,userRoleName:void 0,userType:"PowerPartner",userPermissionsMarketingUser:!1,userPermissionsSupportUser:!1,userPermissionsKnowledgeUser:!1}],bg={analysisId:"analysis_demo_101",orgId:"00D7Q000000DEMO001",recordId:"5007Q00000abc12345",objectApiName:"Case",recordName:"High Priority: Performance degradation on Enterprise API",targetUserId:"0057Q000000AlexDev",targetUserName:"Alex Rivera",targetUserProfileName:"Standard Support Agent",targetUserRoleName:"Tier 1 Support Specialist",startedAt:new Date(Date.now()-3200).toISOString(),completedAt:new Date().toISOString(),recordAccess:{read:!0,edit:!1,delete:!1,transfer:!1,all:!1,maxAccessLevel:"Read"},objectPermissions:{read:!0,create:!0,edit:!0,delete:!1,viewAll:!1,modifyAll:!1},fieldPermissions:[{fieldApiName:"CaseNumber",label:"Case Number",readable:!0,editable:!1,source:"Standard System Field"},{fieldApiName:"Subject",label:"Subject",readable:!0,editable:!0,source:"Profile: Standard Support Agent"},{fieldApiName:"Status",label:"Status",readable:!0,editable:!0,source:"Profile: Standard Support Agent"},{fieldApiName:"Priority",label:"Priority",readable:!0,editable:!0,source:"Profile: Standard Support Agent"},{fieldApiName:"Description",label:"Description",readable:!0,editable:!0,source:"Profile: Standard Support Agent"},{fieldApiName:"Internal_Comments__c",label:"Internal Comments",readable:!1,editable:!1,source:"Restricted / Denied"},{fieldApiName:"Escalation_Code__c",label:"Escalation Code",readable:!0,editable:!1,source:"Permission Set: Tier 1 Escalations Read Only"}],sharingFindings:[{type:"ownership",label:"Record Owner: Tier 2 Queue",accessLevel:"All",rowCause:"Owner",source:"Case.OwnerId",status:"confirmed",stage:3},{type:"group",label:"Public Group Share (Global Support Tier 1)",accessLevel:"Read",rowCause:"Rule",path:["Global Support Tier 1","Role: Tier 1 Support Specialist","0057Q000000AlexDev"],source:"CaseShare -> GroupMember",status:"supported",stage:4},{type:"implicit_child",label:"Implicit Child Sharing (via Parent Account: 0017Q000000Acct01)",accessLevel:"Read",path:["User: Alex Rivera (0057Q000000AlexDev)","Parent Account Access: Read/Edit (0017Q000000Acct01)","Implicit Child Cascade: Read Only on Case (5007Q00000abc12345)"],source:"Implicit Child Sharing via Parent Account",status:"confirmed",stage:5}],evidence:[{id:"rec-access-demo",category:"record",status:"confirmed",title:"Effective Record Access (Read)",explanation:"UserRecordAccess confirms HasReadAccess = true, HasEditAccess = false, HasDeleteAccess = false. MaxAccessLevel = Read.",source:"UserRecordAccess",retrievedAt:new Date().toISOString(),targetUserId:"0057Q000000AlexDev",recordId:"5007Q00000abc12345",details:{HasReadAccess:!0,HasEditAccess:!1,HasDeleteAccess:!1,MaxAccessLevel:"Read"}},{id:"obj-crud-demo",category:"object",status:"confirmed",title:"Object CRUD Permissions (Case)",explanation:'Target user has Read, Create, and Edit permissions on Case via Profile "Standard Support Agent". Delete and Modify All are Denied.',source:"ObjectPermissions",retrievedAt:new Date().toISOString(),targetUserId:"0057Q000000AlexDev"},{id:"sharing-demo",category:"sharing",status:"supported",title:"CaseShare Row via Criteria-Based Sharing Rule",explanation:'Found CaseShare row with RowCause = "Rule" granting Read access to Public Group "Global Support Tier 1". Alex Rivera belongs to this group through role hierarchy.',source:"CaseShare & GroupMember",retrievedAt:new Date().toISOString(),targetUserId:"0057Q000000AlexDev",recordId:"5007Q00000abc12345"},{id:"fls-demo",category:"field",status:"confirmed",title:"Field-Level Security (FLS) Analysis",explanation:'6 fields readable, 4 fields editable. Sensitive field "Internal_Comments__c" is denied by FLS.',source:"FieldPermissions & Describe",retrievedAt:new Date().toISOString(),targetUserId:"0057Q000000AlexDev"},{id:"owd-limitation-demo",category:"sharing",status:"unavailable",title:"Organization-Wide Defaults (OWD) Verification",explanation:"Standard REST data queries cannot directly read Org-Wide Default sharing models without Tooling or Metadata API access. Case sharing may also be governed by OWD = Private.",source:"Metadata/Tooling API Boundary",retrievedAt:new Date().toISOString(),limitation:"OWD baseline could not be directly confirmed via standard SOQL."},{id:"ui-visibility-limitation-demo",category:"restriction",status:"unavailable",title:"Lightning Dynamic Forms & Restriction Rules",explanation:"Lightning page component visibility rules and Restriction Rules are evaluated dynamically at runtime. ForceLens executes via the connected admin session and does not impersonate the target user.",source:"Salesforce Platform Architecture",retrievedAt:new Date().toISOString(),limitation:"Simulating target user UI filter expressions requires session impersonation which is out of scope."}],coverage:{completed:["Record Access (UserRecordAccess)","Object Permissions (CRUD)","Sharing Evidence (Owner, Share Rows & Groups)","Field-Level Security (FLS)"],unavailable:["Organization-Wide Defaults (Metadata API)","Restriction Rules Client Simulation"],skipped:[]},overallStatus:"partial",limitations:["UserRecordAccess confirms Read access, but does not provide an exhaustive explanation of every grant path.","Organization-Wide Defaults requires Tooling or Metadata API privileges to inspect programmatically.","UI component visibility on the Lightning page cannot be evaluated without runtime user impersonation."],owd:"Private",provenanceGrants:[{sourceType:"SHARE_RULE",accessLevel:"Read",label:"Criteria-Based Sharing Rule via Public Group (Global Support Tier 1)",entityId:"00G7Q000000T1Group",chain:["User: Alex Rivera (0057Q000000AlexDev)","Role: Tier 1 Support Specialist (00E7Q000000RoleT1)","Public Group: Global Support Tier 1 (00G7Q000000T1Group)","CaseShare: Read via Rule"],stage:4},{sourceType:"IMPLICIT_CHILD",accessLevel:"Read",label:"Implicit Child Sharing (via Parent Account)",entityId:"0017Q000000Acct01",chain:["User: Alex Rivera (0057Q000000AlexDev)","Parent Account Access: Read/Edit (0017Q000000Acct01)","Implicit Child Cascade: Read Only on Case (5007Q00000abc12345)"],stage:5}],provenanceBlockers:[{capability:"Edit",reason:"SHARING_CEILING",detail:"Object CRUD grants Edit (true), but highest record-level grant is Read (Implicit Child Sharing & Group Share only grant Read)."},{capability:"Delete",reason:"OBJECT_CRUD_AND_OWNERSHIP",detail:"Profile lacks Object Delete (false) AND user is not Record Owner."}]};export{Am as A,My as B,Cm as C,Dy as D,Ds as E,Ry as F,fg as H,Hy as I,Us as K,Hs as L,yg as M,By as P,sg as R,Gs as S,Vy as T,ws as X,Zy as Z,og as a,hg as b,vg as c,cg as d,ig as e,Nt as f,dg as g,gg as h,rg as i,f as j,Qy as k,Ly as l,xl as m,fh as n,Iy as o,Gi as p,Rm as q,ut as r,jy as s,qm as t,Gy as u,Yy as v,mg as w,bg as x};
+Assistant:`;return{text:await Wy(o),provider:"chrome-builtin",modelUsed:"Gemini Nano (On-Device)"}}case"ollama":return{text:await eg(m,S.ollamaEndpoint,S.ollamaModel),provider:"ollama",modelUsed:`Ollama (${S.ollamaModel||"llama3"})`};case"openai":return{text:await lg(m,S.openaiApiKey||"",S.openaiModel),provider:"openai",modelUsed:S.openaiModel||"gpt-4o-mini"};case"anthropic":return{text:await ag(m,S.anthropicApiKey||"",S.anthropicModel),provider:"anthropic",modelUsed:S.anthropicModel||"claude-3-5-sonnet"};case"gemini":return{text:await ng(m,S.geminiApiKey||"",S.geminiModel),provider:"gemini",modelUsed:S.geminiModel||"gemini-flash-lite-latest"};case"web-launchers":default:throw new Error("Web Launchers provider does not execute directly inside extension. Use 1-Click Launchers.")}}catch(o){const _=o instanceof Error?o.message:String(o);return{text:"",provider:E,error:_}}}const hg=({isOpen:m,onClose:S,isMockMode:E,onToggleMockMode:o})=>{const[_,M]=ut.useState("salesforce"),[H,Z]=ut.useState(""),[q,P]=ut.useState(Ts),[D,x]=ut.useState(!1),[R,F]=ut.useState(!1),[K,tt]=ut.useState("chrome-builtin"),[L,mt]=ut.useState(xl.ollamaEndpoint||"http://localhost:11434"),[rt,Qt]=ut.useState(xl.ollamaModel||"llama3:latest"),[vt,Ht]=ut.useState(""),[Rt,$]=ut.useState(xl.openaiModel||"gpt-4o-mini"),[et,kt]=ut.useState(""),[$t,ne]=ut.useState(xl.anthropicModel||"claude-3-5-sonnet-latest"),[Lt,oe]=ut.useState(""),[wt,Et]=ut.useState(xl.geminiModel||"gemini-1.5-flash"),[z,X]=ut.useState({}),[B,bt]=ut.useState(null),[dt,re]=ut.useState(!1),[de,Me]=ut.useState(null),d=ch();if(ut.useEffect(()=>{m&&(Bs().then(O=>{Z(O.clientId||""),P(O.apiVersion||Ts)}),fh().then(O=>{tt(O.preferredProvider||"chrome-builtin"),mt(O.ollamaEndpoint||"http://localhost:11434"),Qt(O.ollamaModel||"llama3:latest"),Ht(O.openaiApiKey||""),$(O.openaiModel||"gpt-4o-mini"),kt(O.anthropicApiKey||""),ne(O.anthropicModel||"claude-3-5-sonnet-latest"),oe(O.geminiApiKey||""),Et(O.geminiModel||"gemini-1.5-flash")}),Iy().then(bt),Me(null))},[m]),!m)return null;const A=async O=>{O.preventDefault(),await fy({clientId:H.trim(),apiVersion:q.trim()||Ts}),await Fy({preferredProvider:K,ollamaEndpoint:L.trim(),ollamaModel:rt.trim(),openaiApiKey:vt.trim(),openaiModel:Rt.trim(),anthropicApiKey:et.trim(),anthropicModel:$t.trim(),geminiApiKey:Lt.trim(),geminiModel:wt.trim()}),F(!0),setTimeout(()=>{F(!1),S()},900)},Y=()=>{navigator.clipboard.writeText(d),x(!0),setTimeout(()=>x(!1),2e3)},G=async()=>{confirm("Are you sure you want to disconnect and clear stored tokens and settings?")&&(await sy(),window.location.reload())},st=async()=>{re(!0),Me(null);const O=await Py(L);re(!1),O.ok?(Me({ok:!0,message:`Connected! Available models: ${O.models.slice(0,3).join(", ")}${O.models.length>3?` (+${O.models.length-3} more)`:""}`}),O.models.length>0&&!O.models.includes(rt)&&Qt(O.models[0])):Me({ok:!1,message:O.error||"Connection failed"})},it=O=>{X(w=>({...w,[O]:!w[O]}))};return f.jsx("div",{className:"fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-3",children:f.jsxs("div",{className:"bg-white rounded-xl shadow-2xl border border-slate-200 max-w-lg w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150 max-h-[92vh] flex flex-col",children:[f.jsxs("div",{className:"p-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50",children:[f.jsxs("div",{className:"flex items-center space-x-2",children:[f.jsx(Xy,{className:"w-5 h-5 text-blue-600"}),f.jsxs("div",{children:[f.jsx("h3",{className:"text-sm font-bold text-slate-900",children:"ForceLens Settings"}),f.jsx("p",{className:"text-[11px] text-slate-500 font-medium",children:"Salesforce Session & AI Architecture"})]})]}),f.jsx("button",{onClick:S,className:"p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-200 transition-colors",children:f.jsx(ws,{className:"w-4 h-4"})})]}),f.jsxs("div",{className:"flex border-b border-slate-200 bg-slate-100/70 p-1 text-xs font-semibold gap-1",children:[f.jsxs("button",{type:"button",onClick:()=>M("salesforce"),className:`flex-1 py-1.5 px-3 rounded-lg flex items-center justify-center space-x-1.5 transition-all ${_==="salesforce"?"bg-white text-blue-700 shadow-xs":"text-slate-600 hover:text-slate-900"}`,children:[f.jsx(jm,{className:"w-3.5 h-3.5 text-blue-600"}),f.jsx("span",{children:"Salesforce & OAuth"})]}),f.jsxs("button",{type:"button",onClick:()=>M("ai"),className:`flex-1 py-1.5 px-3 rounded-lg flex items-center justify-center space-x-1.5 transition-all ${_==="ai"?"bg-white text-indigo-700 shadow-xs":"text-slate-600 hover:text-slate-900"}`,children:[f.jsx(My,{className:"w-3.5 h-3.5 text-indigo-600"}),f.jsx("span",{children:"AI & Local LLM"}),f.jsx("span",{className:"text-[9px] bg-indigo-100 text-indigo-800 px-1.5 py-0.2 rounded font-extrabold uppercase",children:"Phase 2"})]})]}),f.jsxs("form",{onSubmit:A,className:"flex-1 overflow-y-auto p-4 space-y-4 text-xs",children:[R&&f.jsxs("div",{className:"p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-800 text-xs flex items-center animate-in fade-in",children:[f.jsx(Gi,{className:"w-4 h-4 mr-1.5 text-emerald-600"}),"Settings saved successfully!"]}),_==="salesforce"&&f.jsxs("div",{className:"space-y-3.5",children:[f.jsxs("div",{className:"bg-blue-50/70 p-3 rounded-lg border border-blue-200",children:[f.jsxs("div",{className:"flex items-center justify-between mb-1",children:[f.jsxs("span",{className:"font-semibold text-blue-900 flex items-center",children:[f.jsx(Hy,{className:"w-3.5 h-3.5 mr-1 text-blue-600"}),"OAuth Callback URL (Redirect URI)"]}),f.jsxs("button",{type:"button",onClick:Y,className:"text-blue-700 hover:text-blue-900 text-[11px] font-semibold flex items-center",children:[D?f.jsx(Gi,{className:"w-3 h-3 mr-0.5 text-emerald-600"}):f.jsx(Rm,{className:"w-3 h-3 mr-0.5"}),"Copy URL"]})]}),f.jsx("div",{className:"p-1.5 bg-white border border-blue-200 rounded text-[11px] font-mono text-slate-700 break-all select-all",children:d}),f.jsx("p",{className:"text-[10px] text-blue-800 mt-1.5 leading-normal",children:"Add this callback URL to your Salesforce External Client App or Connected App OAuth settings if using manual login."})]}),f.jsxs("div",{children:[f.jsx("label",{className:"block font-semibold text-slate-700 mb-1",children:"Salesforce Client ID (Consumer Key)"}),f.jsxs("div",{className:"relative",children:[f.jsx(Us,{className:"w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-400"}),f.jsx("input",{type:"text",placeholder:"External Client App Consumer Key",value:H,onChange:O=>Z(O.target.value),className:"w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded-md focus:ring-1 focus:ring-blue-500 font-mono text-xs"})]})]}),f.jsxs("div",{children:[f.jsx("label",{className:"block font-semibold text-slate-700 mb-1",children:"Salesforce REST API Version"}),f.jsx("input",{type:"text",placeholder:"v60.0",value:q,onChange:O=>P(O.target.value),className:"w-full px-3 py-1.5 border border-slate-300 rounded-md focus:ring-1 focus:ring-blue-500 font-mono text-xs"})]}),f.jsxs("div",{className:"pt-2 border-t border-slate-200 flex items-center justify-between",children:[f.jsxs("div",{children:[f.jsxs("span",{className:"font-semibold text-slate-800 flex items-center text-xs",children:[f.jsx(Gs,{className:"w-3.5 h-3.5 mr-1 text-amber-500"}),"Demo / Sample Data Mode"]}),f.jsx("p",{className:"text-[10px] text-slate-500",children:"Explore ForceLens with simulated Case and permissions"})]}),f.jsx("button",{type:"button",onClick:()=>o(!E),className:`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${E?"bg-blue-600":"bg-slate-300"}`,children:f.jsx("span",{className:`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${E?"translate-x-4":"translate-x-0"}`})})]})]}),_==="ai"&&f.jsxs("div",{className:"space-y-4",children:[f.jsxs("div",{className:"p-3 bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 rounded-lg border border-indigo-200 space-y-1.5",children:[f.jsxs("div",{className:"flex items-center justify-between",children:[f.jsxs("span",{className:"font-bold text-xs text-indigo-950 flex items-center",children:[f.jsx(jy,{className:"w-3.5 h-3.5 mr-1.5 text-indigo-600"}),"Chrome Built-In AI (Prompt API / Gemini Nano)"]}),(B==null?void 0:B.status)==="ready"?f.jsx("span",{className:"inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200",children:"🟢 Ready (On-Device)"}):(B==null?void 0:B.status)==="downloadable"?f.jsx("span",{className:"inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200",children:"🟡 Download Needed"}):f.jsx("span",{className:"inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200",children:"⚪ Not Enabled"})]}),f.jsx("p",{className:"text-[11px] text-slate-600 leading-relaxed",children:(B==null?void 0:B.message)||"Inspecting browser capabilities..."}),f.jsxs("div",{className:"flex items-center text-[10px] text-indigo-700 font-semibold pt-1",children:[f.jsx(Qy,{className:"w-3.5 h-3.5 mr-1 text-emerald-600"}),"Default for regular users: Zero setup, zero latency, 100% on-device private."]})]}),f.jsxs("div",{children:[f.jsx("label",{className:"block font-bold text-slate-800 mb-1.5",children:"Default AI Execution Mode"}),f.jsx("div",{className:"grid grid-cols-2 gap-2",children:[{id:"chrome-builtin",label:"Chrome Built-in AI",desc:"On-device Gemini Nano (Zero setup)"},{id:"web-launchers",label:"1-Click Web Launchers",desc:"ChatGPT / Claude / Copilot (Zero setup)"},{id:"ollama",label:"Local LLM (Ollama)",desc:"100% Offline enterprise privacy"},{id:"openai",label:"OpenAI API",desc:"GPT-4o / GPT-4o-mini (BYOK)"},{id:"anthropic",label:"Anthropic Claude API",desc:"Claude 3.5 Sonnet (BYOK)"},{id:"gemini",label:"Google Gemini API",desc:"Gemini 1.5 Flash (BYOK)"}].map(O=>f.jsxs("label",{className:`p-2.5 rounded-lg border flex flex-col justify-between cursor-pointer transition-all ${K===O.id?"bg-indigo-50/70 border-indigo-500 shadow-xs":"bg-white border-slate-200 hover:border-slate-300"}`,children:[f.jsxs("div",{className:"flex items-start justify-between",children:[f.jsx("span",{className:"font-bold text-[11px] text-slate-900",children:O.label}),f.jsx("input",{type:"radio",name:"aiProvider",value:O.id,checked:K===O.id,onChange:()=>tt(O.id),className:"mt-0.5 text-indigo-600 focus:ring-indigo-500"})]}),f.jsx("span",{className:"text-[10px] text-slate-500 mt-1",children:O.desc})]},O.id))})]}),f.jsxs("div",{className:"p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-2.5",children:[f.jsxs("div",{className:"flex items-center justify-between",children:[f.jsxs("span",{className:"font-bold text-xs text-slate-800 flex items-center",children:[f.jsx(Yy,{className:"w-3.5 h-3.5 mr-1.5 text-slate-700"}),"Ollama Configuration (Local LLM)"]}),f.jsxs("button",{type:"button",onClick:st,disabled:dt,className:"text-[10px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2 py-0.5 rounded flex items-center cursor-pointer transition-all disabled:opacity-50",children:[dt?f.jsx(Hs,{className:"w-3 h-3 mr-1 animate-spin text-indigo-600"}):f.jsx($m,{className:"w-3 h-3 mr-1 text-indigo-600"}),"Test Connection"]})]}),f.jsxs("div",{className:"grid grid-cols-2 gap-2",children:[f.jsxs("div",{children:[f.jsx("label",{className:"block text-[10px] font-bold text-slate-600 mb-0.5",children:"Endpoint URL"}),f.jsx("input",{type:"text",placeholder:"http://localhost:11434",value:L,onChange:O=>mt(O.target.value),className:"w-full px-2.5 py-1 border border-slate-300 rounded font-mono text-[11px]"})]}),f.jsxs("div",{children:[f.jsx("label",{className:"block text-[10px] font-bold text-slate-600 mb-0.5",children:"Model Tag"}),f.jsx("input",{type:"text",placeholder:"llama3:latest",value:rt,onChange:O=>Qt(O.target.value),className:"w-full px-2.5 py-1 border border-slate-300 rounded font-mono text-[11px]"})]})]}),de&&f.jsxs("div",{className:`p-2 rounded text-[11px] flex items-center ${de.ok?"bg-emerald-50 text-emerald-800 border border-emerald-200":"bg-rose-50 text-rose-800 border border-rose-200"}`,children:[de.ok?f.jsx(Gi,{className:"w-3.5 h-3.5 mr-1.5 text-emerald-600 shrink-0"}):f.jsx(ws,{className:"w-3.5 h-3.5 mr-1.5 text-rose-600 shrink-0"}),f.jsx("span",{children:de.message})]})]}),f.jsxs("div",{className:"p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-3",children:[f.jsxs("div",{className:"flex items-center justify-between",children:[f.jsxs("span",{className:"font-bold text-xs text-slate-800 flex items-center",children:[f.jsx(Us,{className:"w-3.5 h-3.5 mr-1.5 text-amber-600"}),"Optional Cloud API Keys (BYOK)"]}),f.jsx("span",{className:"text-[10px] text-slate-400 font-medium",children:"Stored Locally"})]}),f.jsxs("div",{className:"space-y-1",children:[f.jsxs("div",{className:"flex items-center justify-between",children:[f.jsx("label",{className:"text-[10px] font-bold text-slate-700",children:"OpenAI API Key"}),f.jsx("button",{type:"button",onClick:()=>it("openai"),className:"text-slate-400 hover:text-slate-600",children:z.openai?f.jsx(js,{className:"w-3 h-3"}):f.jsx(Ds,{className:"w-3 h-3"})})]}),f.jsx("input",{type:z.openai?"text":"password",placeholder:"sk-...",value:vt,onChange:O=>Ht(O.target.value),className:"w-full px-2.5 py-1 border border-slate-300 rounded font-mono text-[11px]"})]}),f.jsxs("div",{className:"space-y-1",children:[f.jsxs("div",{className:"flex items-center justify-between",children:[f.jsx("label",{className:"text-[10px] font-bold text-slate-700",children:"Anthropic Claude API Key"}),f.jsx("button",{type:"button",onClick:()=>it("anthropic"),className:"text-slate-400 hover:text-slate-600",children:z.anthropic?f.jsx(js,{className:"w-3 h-3"}):f.jsx(Ds,{className:"w-3 h-3"})})]}),f.jsx("input",{type:z.anthropic?"text":"password",placeholder:"sk-ant-...",value:et,onChange:O=>kt(O.target.value),className:"w-full px-2.5 py-1 border border-slate-300 rounded font-mono text-[11px]"})]}),f.jsxs("div",{className:"space-y-1.5",children:[f.jsxs("div",{className:"flex items-center justify-between",children:[f.jsx("label",{className:"text-[10px] font-bold text-slate-700",children:"Google Gemini API Key"}),f.jsx("button",{type:"button",onClick:()=>it("gemini"),className:"text-slate-400 hover:text-slate-600",children:z.gemini?f.jsx(js,{className:"w-3 h-3"}):f.jsx(Ds,{className:"w-3 h-3"})})]}),f.jsx("input",{type:z.gemini?"text":"password",placeholder:"AQ... or AIzaSy... (Gemini Studio API Key)",value:Lt,onChange:O=>oe(O.target.value),className:"w-full px-2.5 py-1 border border-slate-300 rounded font-mono text-[11px]"}),f.jsxs("div",{children:[f.jsx("label",{className:"block text-[9px] font-bold text-slate-500 mb-0.5",children:"Gemini Model"}),f.jsx("div",{className:"flex space-x-1",children:f.jsxs("select",{value:wt,onChange:O=>Et(O.target.value),className:"flex-1 px-2 py-1 border border-slate-300 rounded text-[11px] bg-white font-mono",children:[f.jsx("option",{value:"gemini-flash-lite-latest",children:"gemini-flash-lite-latest (Recommended - Fast & Reliable)"}),f.jsx("option",{value:"gemini-flash-latest",children:"gemini-flash-latest (Standard)"}),f.jsx("option",{value:"gemini-2.5-pro",children:"gemini-2.5-pro (High Reasoning)"}),f.jsx("option",{value:"gemini-pro-latest",children:"gemini-pro-latest"})]})})]})]})]})]}),f.jsxs("div",{className:"pt-3 border-t border-slate-200 flex items-center justify-between",children:[f.jsxs("button",{type:"button",onClick:G,className:"text-red-600 hover:text-red-800 text-xs font-medium flex items-center",children:[f.jsx(Vy,{className:"w-3.5 h-3.5 mr-1"}),"Reset All Stored Data"]}),f.jsxs("div",{className:"flex space-x-2",children:[f.jsx("button",{type:"button",onClick:S,className:"px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded",children:"Cancel"}),f.jsx("button",{type:"submit",className:"px-4 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-md shadow-sm cursor-pointer",children:"Save Settings"})]})]})]})]})})},vg={recordId:"5007Q00000abc12345",objectApiName:"Case",recordName:"High Priority: Performance degradation on Enterprise API",recordTypeName:"Enterprise Escalation",url:"https://mycompany.lightning.force.com/lightning/r/Case/5007Q00000abc12345/view"},yg={orgId:"00D7Q000000DEMO001",instanceUrl:"https://mycompany.my.salesforce.com",loginUrl:"https://login.salesforce.com",orgType:"production",orgAlias:"Acme Corp Production (Demo)",username:"admin@acmecorp.com",displayName:"Admin User",fullName:"Admin User",connectedAt:new Date().toISOString(),clientId:"DemoForceLensExternalClientApp"},gg=[{id:"0057Q000000AlexDev",name:"Alex Rivera",username:"alex.rivera@acmecorp.com",email:"alex.rivera@acmecorp.com",isActive:!0,profileId:"00e7Q000000Standard",profileName:"Standard Support Agent",userRoleId:"00E7Q000000RoleT1",userRoleName:"Tier 1 Support Specialist",userType:"Standard",userPermissionsMarketingUser:!1,userPermissionsSupportUser:!0,userPermissionsKnowledgeUser:!1},{id:"0057Q000000SarahAdmin",name:"Sarah Chen",username:"sarah.chen@acmecorp.com",email:"sarah.chen@acmecorp.com",isActive:!0,profileId:"00e7Q000000SysAdmin",profileName:"System Administrator",userRoleId:"00E7Q000000RoleVP",userRoleName:"VP of Customer Success",userType:"Standard",userPermissionsMarketingUser:!0,userPermissionsSupportUser:!0,userPermissionsKnowledgeUser:!0},{id:"0057Q000000Contractor",name:"Jordan Taylor (Contractor)",username:"jordan.ext@acmecorp.com",email:"jordan.contractor@vendor.com",isActive:!0,profileId:"00e7Q000000Limited",profileName:"External Support Vendor",userRoleId:void 0,userRoleName:void 0,userType:"PowerPartner",userPermissionsMarketingUser:!1,userPermissionsSupportUser:!1,userPermissionsKnowledgeUser:!1}],bg={analysisId:"analysis_demo_101",orgId:"00D7Q000000DEMO001",recordId:"5007Q00000abc12345",objectApiName:"Case",recordName:"High Priority: Performance degradation on Enterprise API",targetUserId:"0057Q000000AlexDev",targetUserName:"Alex Rivera",targetUserProfileName:"Standard Support Agent",targetUserRoleName:"Tier 1 Support Specialist",startedAt:new Date(Date.now()-3200).toISOString(),completedAt:new Date().toISOString(),recordAccess:{read:!0,edit:!1,delete:!1,transfer:!1,all:!1,maxAccessLevel:"Read"},objectPermissions:{read:!0,create:!0,edit:!0,delete:!1,viewAll:!1,modifyAll:!1},fieldPermissions:[{fieldApiName:"CaseNumber",label:"Case Number",readable:!0,editable:!1,source:"Standard System Field"},{fieldApiName:"Subject",label:"Subject",readable:!0,editable:!0,source:"Profile: Standard Support Agent"},{fieldApiName:"Status",label:"Status",readable:!0,editable:!0,source:"Profile: Standard Support Agent"},{fieldApiName:"Priority",label:"Priority",readable:!0,editable:!0,source:"Profile: Standard Support Agent"},{fieldApiName:"Description",label:"Description",readable:!0,editable:!0,source:"Profile: Standard Support Agent"},{fieldApiName:"Internal_Comments__c",label:"Internal Comments",readable:!1,editable:!1,source:"Restricted / Denied"},{fieldApiName:"Escalation_Code__c",label:"Escalation Code",readable:!0,editable:!1,source:"Permission Set: Tier 1 Escalations Read Only"}],sharingFindings:[{type:"ownership",label:"Record Owner: Tier 2 Queue",accessLevel:"All",rowCause:"Owner",source:"Case.OwnerId",status:"confirmed",stage:3},{type:"group",label:"Public Group Share (Global Support Tier 1)",accessLevel:"Read",rowCause:"Rule",path:["Global Support Tier 1","Role: Tier 1 Support Specialist","0057Q000000AlexDev"],source:"CaseShare -> GroupMember",status:"supported",stage:4},{type:"implicit_child",label:"Implicit Child Sharing (via Parent Account: 0017Q000000Acct01)",accessLevel:"Read",path:["User: Alex Rivera (0057Q000000AlexDev)","Parent Account Access: Read/Edit (0017Q000000Acct01)","Implicit Child Cascade: Read Only on Case (5007Q00000abc12345)"],source:"Implicit Child Sharing via Parent Account",status:"confirmed",stage:5}],evidence:[{id:"rec-access-demo",category:"record",status:"confirmed",title:"Effective Record Access (Read)",explanation:"UserRecordAccess confirms HasReadAccess = true, HasEditAccess = false, HasDeleteAccess = false. MaxAccessLevel = Read.",source:"UserRecordAccess",retrievedAt:new Date().toISOString(),targetUserId:"0057Q000000AlexDev",recordId:"5007Q00000abc12345",details:{HasReadAccess:!0,HasEditAccess:!1,HasDeleteAccess:!1,MaxAccessLevel:"Read"}},{id:"obj-crud-demo",category:"object",status:"confirmed",title:"Object CRUD Permissions (Case)",explanation:'Target user has Read, Create, and Edit permissions on Case via Profile "Standard Support Agent". Delete and Modify All are Denied.',source:"ObjectPermissions",retrievedAt:new Date().toISOString(),targetUserId:"0057Q000000AlexDev"},{id:"sharing-demo",category:"sharing",status:"supported",title:"CaseShare Row via Criteria-Based Sharing Rule",explanation:'Found CaseShare row with RowCause = "Rule" granting Read access to Public Group "Global Support Tier 1". Alex Rivera belongs to this group through role hierarchy.',source:"CaseShare & GroupMember",retrievedAt:new Date().toISOString(),targetUserId:"0057Q000000AlexDev",recordId:"5007Q00000abc12345"},{id:"fls-demo",category:"field",status:"confirmed",title:"Field-Level Security (FLS) Analysis",explanation:'6 fields readable, 4 fields editable. Sensitive field "Internal_Comments__c" is denied by FLS.',source:"FieldPermissions & Describe",retrievedAt:new Date().toISOString(),targetUserId:"0057Q000000AlexDev"},{id:"owd-limitation-demo",category:"sharing",status:"unavailable",title:"Organization-Wide Defaults (OWD) Verification",explanation:"Standard REST data queries cannot directly read Org-Wide Default sharing models without Tooling or Metadata API access. Case sharing may also be governed by OWD = Private.",source:"Metadata/Tooling API Boundary",retrievedAt:new Date().toISOString(),limitation:"OWD baseline could not be directly confirmed via standard SOQL."},{id:"ui-visibility-limitation-demo",category:"restriction",status:"unavailable",title:"Lightning Dynamic Forms & Restriction Rules",explanation:"Lightning page component visibility rules and Restriction Rules are evaluated dynamically at runtime. ForceLens executes via the connected admin session and does not impersonate the target user.",source:"Salesforce Platform Architecture",retrievedAt:new Date().toISOString(),limitation:"Simulating target user UI filter expressions requires session impersonation which is out of scope."}],coverage:{completed:["Record Access (UserRecordAccess)","Object Permissions (CRUD)","Sharing Evidence (Owner, Share Rows & Groups)","Field-Level Security (FLS)"],unavailable:["Organization-Wide Defaults (Metadata API)","Restriction Rules Client Simulation"],skipped:[]},overallStatus:"partial",limitations:["UserRecordAccess confirms Read access, but does not provide an exhaustive explanation of every grant path.","Organization-Wide Defaults requires Tooling or Metadata API privileges to inspect programmatically.","UI component visibility on the Lightning page cannot be evaluated without runtime user impersonation."],owd:"Private",provenanceGrants:[{sourceType:"SHARE_RULE",accessLevel:"Read",label:"Criteria-Based Sharing Rule via Public Group (Global Support Tier 1)",entityId:"00G7Q000000T1Group",chain:["User: Alex Rivera (0057Q000000AlexDev)","Role: Tier 1 Support Specialist (00E7Q000000RoleT1)","Public Group: Global Support Tier 1 (00G7Q000000T1Group)","CaseShare: Read via Rule"],stage:4},{sourceType:"IMPLICIT_CHILD",accessLevel:"Read",label:"Implicit Child Sharing (via Parent Account)",entityId:"0017Q000000Acct01",chain:["User: Alex Rivera (0057Q000000AlexDev)","Parent Account Access: Read/Edit (0017Q000000Acct01)","Implicit Child Cascade: Read Only on Case (5007Q00000abc12345)"],stage:5}],provenanceBlockers:[{capability:"Edit",reason:"SHARING_CEILING",detail:"Object CRUD grants Edit (true), but highest record-level grant is Read (Implicit Child Sharing & Group Share only grant Read)."},{capability:"Delete",reason:"OBJECT_CRUD_AND_OWNERSHIP",detail:"Profile lacks Object Delete (false) AND user is not Record Owner."}]};export{Am as A,My as B,Cm as C,Dy as D,Ds as E,Ry as F,fg as H,Hy as I,Us as K,Hs as L,yg as M,By as P,sg as R,Gs as S,Vy as T,ws as X,Zy as Z,og as a,hg as b,vg as c,cg as d,ig as e,Nt as f,dg as g,gg as h,rg as i,f as j,Qy as k,Ly as l,xl as m,fh as n,Iy as o,Gi as p,Rm as q,ut as r,jy as s,qm as t,Gy as u,Yy as v,mg as w,bg as x};

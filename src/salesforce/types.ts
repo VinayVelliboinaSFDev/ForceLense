@@ -5,6 +5,30 @@ export interface QueryResult<T> {
   records: T[];
 }
 
+export interface PicklistValueDescribe {
+  active: boolean;
+  defaultValue: boolean;
+  label: string;
+  validFor?: string | null;
+  value: string;
+}
+
+export interface FilteredLookupInfo {
+  controllingFields?: string[];
+  dependent?: boolean;
+  optionalFilter?: boolean;
+}
+
+export interface RecordTypeInfoDescribe {
+  active: boolean;
+  available: boolean;
+  defaultRecordTypeMapping: boolean;
+  developerName: string;
+  master: boolean;
+  name: string;
+  recordTypeId: string;
+}
+
 export interface FieldDescribe {
   name: string;
   label: string;
@@ -13,6 +37,19 @@ export interface FieldDescribe {
   updateable: boolean;
   nillable: boolean;
   permissionable: boolean;
+  defaultedOnCreate?: boolean;
+  defaultValue?: unknown;
+  length?: number;
+  precision?: number;
+  scale?: number;
+  unique?: boolean;
+  calculated?: boolean;
+  autoNumber?: boolean;
+  dependentPicklist?: boolean;
+  controllerName?: string | null;
+  relationshipName?: string | null;
+  picklistValues?: PicklistValueDescribe[];
+  filteredLookupInfo?: FilteredLookupInfo | null;
   referenceTo?: string[];
   relationshipOrder?: number;
   cascadeDelete?: boolean;
@@ -28,6 +65,7 @@ export interface SObjectDescribe {
   updateable: boolean;
   deletable: boolean;
   fields: FieldDescribe[];
+  recordTypeInfos?: RecordTypeInfoDescribe[];
   childRelationships?: Array<{
     childSObject: string;
     field: string;
@@ -168,4 +206,72 @@ export interface GroupMemberRecord {
   Id: string;
   GroupId: string;
   UserOrGroupId: string;
+}
+
+export interface GlobalSObjectSummary {
+  name: string;
+  label: string;
+  keyPrefix: string | null;
+  custom: boolean;
+  createable: boolean;
+  queryable: boolean;
+}
+
+export interface UiApiPicklistValueItem {
+  attributes: unknown | null;
+  label: string;
+  validFor: number[];
+  value: string;
+}
+
+export interface UiApiPicklistFieldValues {
+  controllerValues: Record<string, number>;
+  defaultValue: UiApiPicklistValueItem | null;
+  values: UiApiPicklistValueItem[];
+}
+
+export interface UiApiPicklistValuesResponse {
+  eTag?: string;
+  picklistFieldValues: Record<string, UiApiPicklistFieldValues>;
+}
+
+export interface CompositeGraphSubRequest {
+  url: string;
+  method: 'GET' | 'POST' | 'PATCH' | 'DELETE';
+  referenceId: string;
+  body?: Record<string, unknown>;
+}
+
+export interface CompositeGraphItem {
+  graphId: string;
+  compositeRequest: CompositeGraphSubRequest[];
+}
+
+export interface CompositeGraphRequest {
+  graphs: CompositeGraphItem[];
+}
+
+export interface CompositeGraphNodeResponse {
+  body: Record<string, unknown> | Array<{ errorCode?: string; message?: string; fields?: string[] }>;
+  httpHeaders: Record<string, string>;
+  httpStatusCode: number;
+  referenceId: string;
+}
+
+export interface CompositeGraphResultItem {
+  graphId: string;
+  isSuccessful: boolean;
+  graphResponse: {
+    compositeResponse: CompositeGraphNodeResponse[];
+  };
+}
+
+export interface CompositeGraphResponse {
+  graphs: CompositeGraphResultItem[];
+}
+
+export interface CompositeCollectionDeleteResult {
+  id?: string;
+  success: boolean;
+  errors: Array<{ statusCode?: string; message?: string; fields?: string[] }>;
 }

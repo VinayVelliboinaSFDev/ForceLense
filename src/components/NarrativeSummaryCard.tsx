@@ -141,6 +141,32 @@ export const NarrativeSummaryCard: React.FC<NarrativeSummaryCardProps> = ({
           </div>
           <div className="shrink-0">{getBadge()}</div>
         </div>
+
+        {/* Record Context Bar & Record Type Display in Summary */}
+        {(result.recordTypeName || result.recordName || result.objectApiName) && (
+          <div className="mt-2.5 pt-2 border-t border-slate-200/60 flex items-center flex-wrap gap-2 text-xs">
+            <div className="flex items-center space-x-1.5 text-slate-600">
+              <span className="font-semibold text-slate-500 text-[11px]">Record:</span>
+              <span className="font-mono text-[11px] bg-white text-slate-800 px-1.5 py-0.5 rounded border border-slate-200 font-medium">
+                {result.objectApiName}
+              </span>
+              {result.recordName && (
+                <span className="font-semibold text-slate-800 text-xs truncate max-w-[220px]" title={result.recordName}>
+                  {result.recordName}
+                </span>
+              )}
+              <span className="font-mono text-[10px] text-slate-400">
+                ({result.recordId})
+              </span>
+            </div>
+            {result.recordTypeName && (
+              <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-purple-50 text-purple-700 border border-purple-200 shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-purple-500 mr-1.5 shrink-0"></span>
+                Record Type: {result.recordTypeName}
+              </span>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Main Body: Rich Visual Scorecards, Provenance Breadcrumb & Attribution */}

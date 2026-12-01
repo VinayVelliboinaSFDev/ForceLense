@@ -4,6 +4,7 @@ export const MOCK_RECORD_CONTEXT: SalesforceRecordContext = {
   recordId: '5007Q00000abc12345',
   objectApiName: 'Case',
   recordName: 'High Priority: Performance degradation on Enterprise API',
+  recordTypeName: 'Enterprise Escalation',
   url: 'https://mycompany.lightning.force.com/lightning/r/Case/5007Q00000abc12345/view',
 };
 
@@ -14,6 +15,8 @@ export const MOCK_ORG_CONNECTION: OrgConnection = {
   orgType: 'production',
   orgAlias: 'Acme Corp Production (Demo)',
   username: 'admin@acmecorp.com',
+  displayName: 'Admin User',
+  fullName: 'Admin User',
   connectedAt: new Date().toISOString(),
   clientId: 'DemoForceLensExternalClientApp',
 };
@@ -72,6 +75,7 @@ export const MOCK_ANALYSIS_RESULT: AnalysisResult = {
   recordId: '5007Q00000abc12345',
   objectApiName: 'Case',
   recordName: 'High Priority: Performance degradation on Enterprise API',
+  recordTypeName: 'Enterprise Escalation',
   targetUserId: '0057Q000000AlexDev',
   targetUserName: 'Alex Rivera',
   targetUserProfileName: 'Standard Support Agent',
