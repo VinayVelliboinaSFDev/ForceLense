@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Shield, Settings, LogOut, Link2, ExternalLink, FileText, CheckCircle2, AlertCircle, Sparkles, Key, Check, User } from 'lucide-react';
+import { Settings, LogOut, Link2, ExternalLink, FileText, Sparkles, Key, Check, User } from 'lucide-react';
+import { ForceLensLogo } from './ForceLensLogo';
 import { OrgConnection } from '../types';
 import { openSidePanel } from '../utils/sidepanel';
 import { getFrontdoorSessionUrl } from '../auth/salesforce-session';
@@ -59,15 +60,13 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shadow-sm sticky top-0 z-30">
       <div className="flex items-center space-x-2.5">
-        <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm ring-2 ring-blue-100">
-          <Shield className="w-5 h-5 text-white stroke-[2.2]" />
-        </div>
+        <ForceLensLogo className="w-8 h-8" />
         <div>
           <h1 className="text-base font-bold text-slate-900 tracking-tight leading-tight">
             ForceLens
           </h1>
           <p className="text-[11px] text-slate-500 font-medium leading-none mt-0.5">
-            Salesforce Record Access Explainer
+            Salesforce Intelligence Suite
           </p>
         </div>
       </div>

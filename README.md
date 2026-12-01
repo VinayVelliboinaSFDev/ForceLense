@@ -1,4 +1,4 @@
-# ForceLens — Salesforce Access Evaluation & Security Intelligence Companion
+# ForceLens — Salesforce Intelligence & Automation Suite
 
 > **100% Free & Open-Source** | Chrome Extension (Manifest V3) | React 19 • TypeScript • Vite • Tailwind CSS
 

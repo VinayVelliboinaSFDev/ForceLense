@@ -217,8 +217,10 @@ export function initFloatingLauncher(): { toggleDrawer: (forceOpen?: boolean) =>
   edgeTab.title = 'ForceLens — Click to open panel, drag vertically along right edge';
   edgeTab.innerHTML = `
     <div class="fl-grip" aria-hidden="true"><span></span><span></span><span></span></div>
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    <svg width="18" height="18" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <line x1="64" y1="64" x2="80" y2="80" stroke="#E0F2FE" stroke-width="10" stroke-linecap="round" />
+      <circle cx="45" cy="45" r="28" fill="#0F172A" fill-opacity="0.55" stroke="#F8FAFC" stroke-width="8" />
+      <polygon points="48.5,28 34,46.5 44,46.5 40,62 56,43.5 46,43.5" fill="#FBBF24" />
     </svg>
     <span class="fl-label">ForceLens</span>
   `;

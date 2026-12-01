@@ -160,7 +160,7 @@ export const PopupApp: React.FC = () => {
       </div>
 
       <footer className="p-2.5 bg-white border-t border-slate-200 text-center text-[10px] text-slate-400">
-        ForceLens v1.0 • Read-Only • Open & Free Edition
+        ForceLens v1.0 • Salesforce Intelligence Suite • Open &amp; Free Edition
       </footer>
 
       {/* Modals */}

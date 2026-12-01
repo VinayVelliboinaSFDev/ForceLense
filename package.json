@@ -1,7 +1,7 @@
 {
   "name": "forcelens",
   "version": "1.0.0",
-  "description": "ForceLens - Salesforce Record Access Explainer Chrome Extension",
+  "description": "ForceLens - Salesforce Intelligence Suite Chrome Extension",
   "type": "module",
   "scripts": {
     "dev": "vite",
