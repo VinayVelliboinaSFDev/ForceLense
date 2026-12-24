@@ -104,11 +104,15 @@ export const TargetUserSelector: React.FC<TargetUserSelectorProps> = ({
             <div>
               <div className="flex items-center space-x-1.5">
                 <span className="text-xs font-bold text-slate-900">{selectedUser.name}</span>
-                {selectedUser.isActive && (
-                  <span className="inline-flex items-center px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800">
-                    Active
-                  </span>
-                )}
+                <span
+                  className={`inline-flex items-center px-1.5 py-0.2 rounded-full text-[10px] font-semibold ${
+                    selectedUser.isActive
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : 'bg-slate-200 text-slate-600'
+                  }`}
+                >
+                  {selectedUser.isActive ? 'Active' : 'Inactive'}
+                </span>
               </div>
               <div className="text-[11px] text-slate-500 font-mono leading-tight mt-0.5">
                 {selectedUser.username}
@@ -170,9 +174,14 @@ export const TargetUserSelector: React.FC<TargetUserSelectorProps> = ({
                       {u.name.charAt(0)}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-slate-800 truncate">
-                          {u.name}
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="text-xs font-semibold text-slate-800 truncate flex items-center gap-1.5">
+                          <span className="truncate">{u.name}</span>
+                          {!u.isActive && (
+                            <span className="px-1 py-0 rounded text-[9px] font-medium bg-slate-100 text-slate-500 border border-slate-200 shrink-0">
+                              Inactive
+                            </span>
+                          )}
                         </span>
                         <span className="text-[10px] text-slate-400 font-mono shrink-0 ml-1">
                           {u.id.slice(0, 15)}
@@ -189,7 +198,7 @@ export const TargetUserSelector: React.FC<TargetUserSelectorProps> = ({
                 ))
               ) : searchTerm.trim().length > 0 && !isLoading ? (
                 <div className="p-3 text-center text-xs text-slate-400">
-                  No active users found matching "{searchTerm}".
+                  No users found matching "{searchTerm}".
                 </div>
               ) : (
                 <div className="p-3 text-center text-xs text-slate-400">

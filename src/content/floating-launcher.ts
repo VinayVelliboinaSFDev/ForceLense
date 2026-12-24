@@ -7,7 +7,7 @@
 const HOST_ID = 'forcelens-floating-host';
 const STORAGE_KEY_TOP = 'fl_floating_btn_top';
 const DEFAULT_TOP_PX = 220;
-const BUTTON_HEIGHT_PX = 128;
+const BUTTON_HEIGHT_PX = 40;
 const SAFE_MARGIN_PX = 20;
 const DRAG_THRESHOLD_PX = 4;
 
@@ -90,27 +90,28 @@ export function initFloatingLauncher(): { toggleDrawer: (forceOpen?: boolean) =>
       z-index: 2147483647;
       pointer-events: auto;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       width: 34px;
-      padding: 10px 4px;
-      background: linear-gradient(180deg, #1d4ed8 0%, #2563eb 55%, #4338ca 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      height: 36px;
+      padding: 0;
+      background: #ffffff;
+      color: #0176d3;
+      border: 1px solid #cbd5e1;
       border-right: none;
       border-radius: 10px 0 0 10px;
-      box-shadow: -3px 4px 16px rgba(15, 23, 42, 0.28);
+      box-shadow: -2px 2px 10px rgba(15, 23, 42, 0.12);
       cursor: grab;
       user-select: none;
       touch-action: none;
-      transition: width 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+      transition: width 150ms ease, background 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
     }
 
     #fl-edge-tab:hover {
       width: 40px;
-      box-shadow: -5px 6px 22px rgba(37, 99, 235, 0.42);
+      background: #f0f9ff;
+      border-color: #7dd3fc;
+      box-shadow: -3px 3px 14px rgba(1, 118, 211, 0.22);
     }
 
     #fl-edge-tab.dragging {
@@ -120,31 +121,16 @@ export function initFloatingLauncher(): { toggleDrawer: (forceOpen?: boolean) =>
     }
 
     #fl-edge-tab.open {
-      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      background: #f1f5f9;
+      border-color: #94a3b8;
     }
 
-    .fl-grip {
-      display: flex;
-      gap: 2px;
-      opacity: 0.65;
-    }
-
-    .fl-grip span {
-      width: 3px;
-      height: 3px;
-      border-radius: 9999px;
-      background: #ffffff;
+    .fl-tab-icon {
+      width: 22px;
+      height: 22px;
       display: block;
-    }
-
-    .fl-label {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      line-height: 1;
-      white-space: nowrap;
+      pointer-events: none;
+      border-radius: 5px;
     }
 
     #fl-backdrop {
@@ -214,16 +200,55 @@ export function initFloatingLauncher(): { toggleDrawer: (forceOpen?: boolean) =>
   const edgeTab = document.createElement('button');
   edgeTab.id = 'fl-edge-tab';
   edgeTab.type = 'button';
-  edgeTab.title = 'ForceLens — Click to open panel, drag vertically along right edge';
-  edgeTab.innerHTML = `
-    <div class="fl-grip" aria-hidden="true"><span></span><span></span><span></span></div>
-    <svg width="18" height="18" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-      <line x1="64" y1="64" x2="80" y2="80" stroke="#E0F2FE" stroke-width="10" stroke-linecap="round" />
-      <circle cx="45" cy="45" r="28" fill="#0F172A" fill-opacity="0.55" stroke="#F8FAFC" stroke-width="8" />
-      <polygon points="48.5,28 34,46.5 44,46.5 40,62 56,43.5 46,43.5" fill="#FBBF24" />
-    </svg>
-    <span class="fl-label">ForceLens</span>
-  `;
+  edgeTab.title = 'ForceLens (click to open, drag vertically)';
+  edgeTab.setAttribute('aria-label', 'Open ForceLens Quick Hub');
+
+  const iconUrl =
+    typeof chrome !== 'undefined' && chrome.runtime?.getURL
+      ? chrome.runtime.getURL('icons/icon48.png')
+      : '';
+
+  if (iconUrl) {
+    const img = document.createElement('img');
+    img.src = iconUrl;
+    img.alt = '';
+    img.className = 'fl-tab-icon';
+    img.setAttribute('aria-hidden', 'true');
+    edgeTab.appendChild(img);
+  } else {
+    const svgNs = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNs, 'svg');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.classList.add('fl-tab-icon');
+    const cloud = document.createElementNS(svgNs, 'path');
+    cloud.setAttribute(
+      'd',
+      'M30 68h42a15 15 0 0 0 3-29.7 19 19 0 0 0-35.8-4.8A14 14 0 0 0 30 68Z'
+    );
+    cloud.setAttribute('fill', '#00A1E0');
+    cloud.setAttribute('fill-opacity', '0.2');
+    const ring = document.createElementNS(svgNs, 'circle');
+    ring.setAttribute('cx', '47');
+    ring.setAttribute('cy', '47');
+    ring.setAttribute('r', '17');
+    ring.setAttribute('fill', '#FFFFFF');
+    ring.setAttribute('stroke', '#0176D3');
+    ring.setAttribute('stroke-width', '8');
+    const handle = document.createElementNS(svgNs, 'line');
+    handle.setAttribute('x1', '60');
+    handle.setAttribute('y1', '60');
+    handle.setAttribute('x2', '74');
+    handle.setAttribute('y2', '74');
+    handle.setAttribute('stroke', '#0176D3');
+    handle.setAttribute('stroke-width', '8');
+    handle.setAttribute('stroke-linecap', 'round');
+    svg.appendChild(cloud);
+    svg.appendChild(ring);
+    svg.appendChild(handle);
+    edgeTab.appendChild(svg);
+  }
 
   shadow.appendChild(style);
   shadow.appendChild(backdrop);
@@ -339,7 +364,15 @@ export function initFloatingLauncher(): { toggleDrawer: (forceOpen?: boolean) =>
     }
   });
 
+  const expectedOrigin =
+    typeof chrome !== 'undefined' && chrome.runtime?.getURL
+      ? chrome.runtime.getURL('').slice(0, -1)
+      : '';
+
   window.addEventListener('message', (event: MessageEvent) => {
+    if (expectedOrigin && event.origin !== expectedOrigin) {
+      return;
+    }
     if (event.data && event.data.source === 'forcelens-hub') {
       if (event.data.type === 'CLOSE_HUB') {
         setDrawerOpen(false);

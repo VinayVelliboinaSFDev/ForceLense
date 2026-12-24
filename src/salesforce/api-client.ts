@@ -250,14 +250,23 @@ export class SalesforceApiClient {
 
   private profileCache = new Map<string, string>();
 
+  private escapeSoqlString(value: string): string {
+    return value.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  }
+
+  private escapeSoqlLike(value: string): string {
+    return this.escapeSoqlString(value).replace(/%/g, '\\%').replace(/_/g, '\\_');
+  }
+
   public async getProfileName(profileId: string): Promise<string> {
     if (!profileId) return 'Unknown Profile';
     if (this.profileCache.has(profileId)) {
       return this.profileCache.get(profileId)!;
     }
+    const safeId = this.escapeSoqlString(profileId.trim());
     try {
       const records = await this.query<{ Id: string; Name: string }>(
-        `SELECT Id, Name FROM Profile WHERE Id = '${profileId}' LIMIT 1`
+        `SELECT Id, Name FROM Profile WHERE Id = '${safeId}' LIMIT 1`
       );
       if (records && records.length > 0 && records[0].Name) {
         this.profileCache.set(profileId, records[0].Name);
@@ -270,33 +279,70 @@ export class SalesforceApiClient {
   }
 
   public async searchUsers(searchTerm: string): Promise<TargetUser[]> {
-    const cleanTerm = searchTerm.trim().replace(/'/g, "\\'");
-    if (!cleanTerm) return [];
+    const rawTerm = searchTerm.trim();
+    if (!rawTerm) return [];
 
-    const isId = /^[a-zA-Z0-9]{15,18}$/.test(cleanTerm) && cleanTerm.startsWith('005');
-    let soql = '';
+    const isId = /^[a-zA-Z0-9]{15,18}$/.test(rawTerm) && rawTerm.startsWith('005');
+    const fields = `
+      Id, Name, Username, Email, IsActive, ProfileId, Profile.Name, UserRoleId, UserRole.Name,
+      UserType, UserPermissionsMarketingUser, UserPermissionsSupportUser
+    `;
+
+    let records: UserRecord[] = [];
 
     if (isId) {
-      soql = `
-        SELECT Id, Name, Username, Email, IsActive, ProfileId, Profile.Name, UserRoleId, UserRole.Name,
-               UserType, UserPermissionsMarketingUser, UserPermissionsSupportUser
+      const safeId = this.escapeSoqlString(rawTerm);
+      records = await this.query<UserRecord>(`
+        SELECT ${fields}
         FROM User
-        WHERE Id = '${cleanTerm}'
+        WHERE Id = '${safeId}'
         LIMIT 10
-      `;
+      `);
     } else {
-      soql = `
-        SELECT Id, Name, Username, Email, IsActive, ProfileId, Profile.Name, UserRoleId, UserRole.Name,
-               UserType, UserPermissionsMarketingUser, UserPermissionsSupportUser
-        FROM User
-        WHERE IsActive = true
-          AND (Name LIKE '%${cleanTerm}%' OR Username LIKE '%${cleanTerm}%' OR Email LIKE '%${cleanTerm}%')
-        ORDER BY Name
-        LIMIT 25
-      `;
+      const likeTerm = this.escapeSoqlLike(rawTerm);
+      const queries = [
+        `
+          SELECT ${fields}
+          FROM User
+          WHERE Name LIKE '%${likeTerm}%'
+             OR Username LIKE '%${likeTerm}%'
+             OR Email LIKE '%${likeTerm}%'
+             OR Alias LIKE '%${likeTerm}%'
+          ORDER BY IsActive DESC, Name ASC
+          LIMIT 25
+        `,
+        `
+          SELECT ${fields}
+          FROM User
+          WHERE Name LIKE '%${likeTerm}%'
+             OR Username LIKE '%${likeTerm}%'
+          ORDER BY IsActive DESC, Name ASC
+          LIMIT 25
+        `,
+        `
+          SELECT ${fields}
+          FROM User
+          WHERE Name LIKE '%${likeTerm}%'
+          ORDER BY IsActive DESC, Name ASC
+          LIMIT 25
+        `,
+      ];
+
+      let lastError: unknown = null;
+      for (const q of queries) {
+        try {
+          records = await this.query<UserRecord>(q);
+          lastError = null;
+          break;
+        } catch (err) {
+          lastError = err;
+        }
+      }
+      if (lastError) {
+        throw lastError;
+      }
     }
 
-    const records = await this.query<UserRecord>(soql);
     return records.map((u) => ({
       id: u.Id,
       name: u.Name,
@@ -314,11 +360,12 @@ export class SalesforceApiClient {
   }
 
   public async getUserById(userId: string): Promise<TargetUser | null> {
+    const safeId = this.escapeSoqlString(userId.trim());
     const soql = `
       SELECT Id, Name, Username, Email, IsActive, ProfileId, Profile.Name, UserRoleId, UserRole.Name,
              UserType, UserPermissionsMarketingUser, UserPermissionsSupportUser
       FROM User
-      WHERE Id = '${userId}'
+      WHERE Id = '${safeId}'
       LIMIT 1
     `;
     const records = await this.query<UserRecord>(soql);
