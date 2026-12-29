@@ -417,7 +417,7 @@ export const UserDiffView: React.FC<UserDiffViewProps> = ({
           <Users className="w-9 h-9 text-purple-300 mx-auto" />
           <h4 className="font-bold text-xs text-slate-800">Select User B to Compare Access</h4>
           <p className="text-[11px] text-slate-500 max-w-xs mx-auto leading-relaxed">
-            Use the search box above to find any user in your Salesforce org. ForceLens will analyze their permissions side-by-side with {userA.name} to explain why access differs.
+            Use the search box above to find any user in your Salesforce org. SF Scope will analyze their permissions side-by-side with {userA.name} to explain why access differs.
           </p>
         </div>
       ) : isLoadingB ? (

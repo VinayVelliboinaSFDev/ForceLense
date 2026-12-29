@@ -70,8 +70,8 @@ export const FeaturePageApp: React.FC = () => {
       window.history.replaceState({}, '', url.toString());
       document.title =
         feature === 'studio'
-          ? 'ForceLens — Test Data Studio'
-          : 'ForceLens — Record Access Explainer';
+          ? 'SF Scope — Test Data Studio'
+          : 'SF Scope — Record Access Explainer';
     }
   }, [feature]);
 

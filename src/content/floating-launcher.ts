@@ -187,11 +187,11 @@ export function initFloatingLauncher(): { toggleDrawer: (forceOpen?: boolean) =>
 
   const drawer = document.createElement('aside');
   drawer.id = 'fl-hover-drawer';
-  drawer.setAttribute('aria-label', 'ForceLens Quick Hub');
+  drawer.setAttribute('aria-label', 'SF Scope Quick Hub');
 
   const iframe = document.createElement('iframe');
   iframe.id = 'fl-hub-iframe';
-  iframe.title = 'ForceLens Hub';
+  iframe.title = 'SF Scope Hub';
   // Defer setting src until first open so Salesforce page load stays zero-overhead
   let iframeLoaded = false;
 
@@ -200,8 +200,8 @@ export function initFloatingLauncher(): { toggleDrawer: (forceOpen?: boolean) =>
   const edgeTab = document.createElement('button');
   edgeTab.id = 'fl-edge-tab';
   edgeTab.type = 'button';
-  edgeTab.title = 'ForceLens (click to open, drag vertically)';
-  edgeTab.setAttribute('aria-label', 'Open ForceLens Quick Hub');
+  edgeTab.title = 'SF Scope (click to open, drag vertically)';
+  edgeTab.setAttribute('aria-label', 'Open SF Scope Quick Hub');
 
   const iconUrl =
     typeof chrome !== 'undefined' && chrome.runtime?.getURL

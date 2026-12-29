@@ -1,7 +1,7 @@
 {
   "name": "forcelens",
-  "version": "1.0.0",
-  "description": "ForceLens - Salesforce Intelligence Suite Chrome Extension",
+  "version": "1.0.1",
+  "description": "SF Scope - Salesforce Intelligence Suite Chrome Extension",
   "type": "module",
   "scripts": {
     "dev": "vite",

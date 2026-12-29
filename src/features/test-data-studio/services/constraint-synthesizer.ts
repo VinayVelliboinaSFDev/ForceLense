@@ -438,7 +438,7 @@ export async function seedBlueprintFromRecordId(
 }
 
 /**
- * Enhances a deterministic RecordBlueprint using the configured ForceLens AI provider.
+ * Enhances a deterministic RecordBlueprint using the configured SF Scope AI provider.
  * Sends ONLY structural metadata (ConstraintProfile) — never customer record values.
  */
 export async function synthesizeBlueprintWithAi(
@@ -472,7 +472,7 @@ export async function synthesizeBlueprintWithAi(
     }
 
     const prompt = [
-      'You are ForceLens Test Data Studio AI Synthesizer.',
+      'You are SF Scope Test Data Studio AI Synthesizer.',
       'Given ONLY the Salesforce metadata ConstraintProfile below (no production data), return a JSON object with:',
       '{ "fieldValues": { ... }, "ruleExplanations": { "<Field>": { "badge": "REQ|VR|FLOW|APEX|LOOKUP", "ruleName": "...", "text": "..." } } }',
       'Preserve any "@{tds_ref_...}" lookup placeholders. Return ONLY valid JSON.',

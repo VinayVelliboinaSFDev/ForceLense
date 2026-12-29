@@ -176,7 +176,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           <div className="flex items-center space-x-2">
             <Sliders className="w-5 h-5 text-blue-600" />
             <div>
-              <h3 className="text-sm font-bold text-slate-900">ForceLens Settings</h3>
+              <h3 className="text-sm font-bold text-slate-900">SF Scope Settings</h3>
               <p className="text-[11px] text-slate-500 font-medium">Salesforce Session & AI Architecture</p>
             </div>
           </div>
@@ -330,7 +330,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     Demo / Sample Data Mode
                   </span>
                   <p className="text-[10px] text-slate-500">
-                    Explore ForceLens with simulated Case and permissions
+                    Explore SF Scope with simulated Case and permissions
                   </p>
                 </div>
                 <button

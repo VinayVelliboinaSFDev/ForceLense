@@ -131,8 +131,8 @@ export const HubApp: React.FC = () => {
         />
         <button
           onClick={handleCloseHub}
-          title="Close ForceLens Drawer (Esc)"
-          aria-label="Close ForceLens Drawer"
+          title="Close SF Scope Drawer (Esc)"
+          aria-label="Close SF Scope Drawer"
           className="absolute top-2.5 right-2.5 p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md transition-colors z-40"
         >
           <X className="w-4 h-4" />
@@ -214,7 +214,7 @@ export const HubApp: React.FC = () => {
         <section className="space-y-2.5">
           <div className="flex items-center justify-between px-0.5">
             <h2 className="text-xs font-bold text-slate-600 uppercase tracking-wider">
-              ForceLens Features
+              SF Scope Features
             </h2>
             <span className="text-[10px] text-slate-400 font-medium">
               Opens in new workspace tab
@@ -279,7 +279,7 @@ export const HubApp: React.FC = () => {
       </main>
 
       <footer className="px-3.5 py-2 bg-white border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-400">
-        <span>ForceLens Companion</span>
+        <span>SF Scope Companion</span>
         <span>Drag right-edge tab to reposition</span>
       </footer>
 

@@ -245,7 +245,7 @@ export const MOCK_ANALYSIS_RESULT: AnalysisResult = {
       category: 'restriction',
       status: 'unavailable',
       title: 'Lightning Dynamic Forms & Restriction Rules',
-      explanation: 'Lightning page component visibility rules and Restriction Rules are evaluated dynamically at runtime. ForceLens executes via the connected admin session and does not impersonate the target user.',
+      explanation: 'Lightning page component visibility rules and Restriction Rules are evaluated dynamically at runtime. SF Scope executes via the connected admin session and does not impersonate the target user.',
       source: 'Salesforce Platform Architecture',
       retrievedAt: new Date().toISOString(),
       limitation: 'Simulating target user UI filter expressions requires session impersonation which is out of scope.',

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "ForceLens — Salesforce Intelligence Suite",
-  "version": "1.0.0",
+  "name": "SF Scope",
+  "version": "1.0.1",
   "description": "All-in-one Salesforce intelligence suite for Record Access Analysis, Test Data Studio, and Org Diagnostics.",
   "permissions": [
     "storage",
@@ -28,7 +28,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "ForceLens — Salesforce Intelligence Suite",
+    "default_title": "SF Scope",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

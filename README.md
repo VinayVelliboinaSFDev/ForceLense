@@ -1,8 +1,8 @@
-# ForceLens — Salesforce Intelligence & Automation Suite
+# SF Scope — Salesforce Intelligence & Automation Suite
 
 > **100% Free & Open-Source** | Chrome Extension (Manifest V3) | React 19 • TypeScript • Vite • Tailwind CSS
 
-**ForceLens** is an evidence-backed browser companion engineered for Salesforce Administrators, Certified Technical Architects (CTAs), Developers, and Security Engineers. Embedded directly alongside Salesforce Lightning in the Chrome Side Panel or Popup, ForceLens explains **why a selected user can or cannot view, edit, or delete a specific record, object, or field** — with zero manual guesswork, zero speculative hallucinations, and zero Connected App friction.
+**SF Scope** is an evidence-backed browser companion engineered for Salesforce Administrators, Certified Technical Architects (CTAs), Developers, and Security Engineers. Embedded directly alongside Salesforce Lightning in the Chrome Side Panel or Popup, SF Scope explains **why a selected user can or cannot view, edit, or delete a specific record, object, or field** — with zero manual guesswork, zero speculative hallucinations, and zero Connected App friction.
 
 ---
 
@@ -39,7 +39,7 @@
 
 ### 3. Unified Sharing Architecture & Access Provenance
 
-ForceLens implements a consolidated, non-redundant **Sharing Architecture & Access Provenance** engine that pairs evaluated sharing rules directly with share table evidence:
+SF Scope implements a consolidated, non-redundant **Sharing Architecture & Access Provenance** engine that pairs evaluated sharing rules directly with share table evidence:
 
 ```
   Tier 1: Administrative Bypasses
@@ -105,8 +105,8 @@ Powered by a flexible **Dual-Tier AI Architecture**:
 
 ### 6. In-Page Right-Edge Hover Launcher & Full-Page Feature Tabs
 
-- **Draggable Right-Edge Tab**: Whenever any Salesforce page is open, ForceLens injects an isolated Shadow DOM **ForceLens** hover tab docked to the right edge of the viewport that can be dragged vertically and remembers its position (`fl_floating_btn_top`).
-- **Hovering Hub Drawer (`hub.html`)**: Clicking the right-edge tab slides open a hovering hub over the Salesforce page displaying the ForceLens header, active org/session details, detected record context, and one-click feature buttons.
+- **Draggable Right-Edge Tab**: Whenever any Salesforce page is open, SF Scope injects an isolated Shadow DOM **SF Scope** hover tab docked to the right edge of the viewport that can be dragged vertically and remembers its position (`fl_floating_btn_top`).
+- **Hovering Hub Drawer (`hub.html`)**: Clicking the right-edge tab slides open a hovering hub over the Salesforce page displaying the SF Scope header, active org/session details, detected record context, and one-click feature buttons.
 - **Dedicated Full-Page Workspaces (`app.html`)**: Clicking **Record Access Explainer** or **Test Data Studio** in the hovering hub opens that feature in a dedicated full-page browser tab with shared org and record context.
 
 ---
@@ -202,8 +202,8 @@ Built for Salesforce Admins, Developers, and QA Engineers to synthesize rule-com
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/VinayVelliboinaSFDev/ForceLense.git
-   cd ForceLense
+   git clone https://github.com/VinayVelliboinaSFDev/SF Scopee.git
+   cd SF Scopee
    ```
 2. Install dependencies and build the extension bundle (if building from source):
    ```bash
@@ -214,14 +214,14 @@ Built for Salesforce Admins, Developers, and QA Engineers to synthesize rule-com
 4. Enable **Developer mode** via the toggle switch in the top right.
 5. Click **Load unpacked** and select the `dist/` directory in this repository.
 6. Open any Salesforce Lightning page.
-7. Use the draggable **ForceLens** hover tab on the right edge of the Salesforce page to open the Quick Hub and launch **Record Access Explainer** or **Test Data Studio** in a new workspace tab (or use the Chrome toolbar popup / Side Panel).
+7. Use the draggable **SF Scope** hover tab on the right edge of the Salesforce page to open the Quick Hub and launch **Record Access Explainer** or **Test Data Studio** in a new workspace tab (or use the Chrome toolbar popup / Side Panel).
 
 ---
 
 ## 📁 Repository Structure
 
 ```
-ForceLense/
+SF Scopee/
 ├── app.html                   # Full-page feature workspace HTML entrypoint
 ├── hub.html                   # Hovering drawer Quick Hub HTML entrypoint
 ├── popup.html                 # Chrome Toolbar Popup HTML entrypoint
@@ -291,4 +291,4 @@ ForceLense/
 
 ## 📄 License
 
-ForceLens is open-source software licensed under the [MIT License](LICENSE).
+SF Scope is open-source software licensed under the [MIT License](LICENSE).

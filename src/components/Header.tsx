@@ -63,7 +63,7 @@ export const Header: React.FC<HeaderProps> = ({
         <ForceLensLogo className="w-8 h-8" />
         <div>
           <h1 className="text-base font-bold text-slate-900 tracking-tight leading-tight">
-            ForceLens
+            SF Scope
           </h1>
           <p className="text-[11px] text-slate-500 font-medium leading-none mt-0.5">
             Salesforce Intelligence Suite

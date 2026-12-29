@@ -421,7 +421,7 @@ export const AccessExplainerWorkspace: React.FC<AccessExplainerWorkspaceProps> =
                 <span>Coverage & Platform Boundaries</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Per the ForceLens technical specification, we explicitly distinguish confirmed
+                Per the SF Scope technical specification, we explicitly distinguish confirmed
                 Salesforce API results from unavailable evidence so that no false conclusions are drawn.
               </p>
               <ul className="space-y-2 text-xs">
@@ -447,7 +447,7 @@ export const AccessExplainerWorkspace: React.FC<AccessExplainerWorkspaceProps> =
           </div>
           <h3 className="text-xs font-bold text-slate-800">Evidence-Backed Access Analysis</h3>
           <p className="text-xs text-slate-500 max-w-xs mx-auto">
-            ForceLens independently checks effective record flags, object-level CRUD,
+            SF Scope independently checks effective record flags, object-level CRUD,
             field-level security, and sharing rows to explain why a user can or cannot see a record.
           </p>
         </div>

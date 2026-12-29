@@ -1185,7 +1185,7 @@ export async function analyzeSharingEvidence(
     status: 'unavailable',
     title: 'Restriction Rules & UI Dynamic Forms',
     explanation:
-      'Restriction Rules and Lightning Dynamic Forms / Component Visibility rules are evaluated at user runtime. Because ForceLens executes via the connected admin identity and does not impersonate the target user, UI filters cannot be guaranteed.',
+      'Restriction Rules and Lightning Dynamic Forms / Component Visibility rules are evaluated at user runtime. Because SF Scope executes via the connected admin identity and does not impersonate the target user, UI filters cannot be guaranteed.',
     source: 'Salesforce Platform Security Architecture',
     retrievedAt: new Date().toISOString(),
     limitation: 'Simulating target user UI filter expressions requires session impersonation which is out of scope.',

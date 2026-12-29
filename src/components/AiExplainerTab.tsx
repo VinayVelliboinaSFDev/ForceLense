@@ -258,12 +258,12 @@ export const AiExplainerTab: React.FC<AiExplainerTabProps> = ({
     const systemCapabilityNotice: ChatMessage = {
       id: 'system-capability',
       role: 'system',
-      content: `You are ForceLens Copilot, an expert Salesforce security assistant.
+      content: `You are SF Scope Copilot, an expert Salesforce security assistant.
 Verified record access evidence is provided above.
 If answering the user's question requires additional details from the connected Salesforce org (e.g. looking up a User, UserRole, Group, GroupMember, Share tables, ObjectPermissions, or PermissionSets), you have read-only access!
 To query Salesforce, output:
 [SALESFORCE_QUERY: SELECT <fields> FROM <sobject> WHERE <condition>]
-ForceLens will automatically execute your read-only SOQL query against Salesforce and supply the live records to you to formulate your final answer.`,
+SF Scope will automatically execute your read-only SOQL query against Salesforce and supply the live records to you to formulate your final answer.`,
       timestamp: '',
     };
 
@@ -559,7 +559,7 @@ ForceLens will automatically execute your read-only SOQL query against Salesforc
                     {isAssistant ? (
                       <>
                         <Bot className="w-3 h-3 text-indigo-600" />
-                        <span className="font-bold text-slate-700">ForceLens Copilot</span>
+                        <span className="font-bold text-slate-700">SF Scope Copilot</span>
                         {msg.modelUsed && (
                           <span className="font-mono text-[9px] bg-slate-200/70 text-slate-700 px-1.5 py-0.2 rounded font-medium">
                             {msg.modelUsed}
@@ -624,7 +624,7 @@ ForceLens will automatically execute your read-only SOQL query against Salesforc
               <div className="flex items-center space-x-2 p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-900 text-xs animate-pulse">
                 <Database className="w-4 h-4 animate-bounce text-emerald-600 shrink-0" />
                 <span className="font-medium text-[11px]">
-                  ForceLens is querying your Salesforce org with read-only SOQL for live verification...
+                  SF Scope is querying your Salesforce org with read-only SOQL for live verification...
                 </span>
               </div>
             )}
@@ -634,7 +634,7 @@ ForceLens will automatically execute your read-only SOQL query against Salesforc
               <div className="flex items-center space-x-2 p-2.5 bg-indigo-50/60 border border-indigo-100 rounded-lg text-indigo-900 text-xs animate-pulse">
                 <Loader2 className="w-4 h-4 animate-spin text-indigo-600 shrink-0" />
                 <span className="font-medium text-[11px]">
-                  ForceLens Copilot is analyzing Salesforce security rules and drafting remediation...
+                  SF Scope Copilot is analyzing Salesforce security rules and drafting remediation...
                 </span>
               </div>
             )}

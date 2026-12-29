@@ -131,7 +131,7 @@ export const PopupApp: React.FC = () => {
               onClick={handleOpenSidePanel}
               className="w-full py-2 px-3 bg-white hover:bg-blue-50 text-blue-700 font-bold text-xs rounded-md shadow flex items-center justify-center transition-colors"
             >
-              Open ForceLens in Side Panel
+              Open SF Scope in Side Panel
               <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
             </button>
           </div>
@@ -160,7 +160,7 @@ export const PopupApp: React.FC = () => {
       </div>
 
       <footer className="p-2.5 bg-white border-t border-slate-200 text-center text-[10px] text-slate-400">
-        ForceLens v1.0 • Salesforce Intelligence Suite • Open &amp; Free Edition
+        SF Scope v1.0.1 • Salesforce Intelligence Suite • Open &amp; Free Edition
       </footer>
 
       {/* Modals */}
